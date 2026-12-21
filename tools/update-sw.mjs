@@ -22,7 +22,7 @@ const assets = [
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
 ];
-for (const sub of ['bg', 'ui', 'ic', 'wiki/i', 'items', 'game']) {
+for (const sub of ['fonts', 'bg', 'ui', 'ic', 'wiki/i', 'items', 'game']) {
   const dir = path.join(ROOT, 'assets', ...sub.split('/'));
   if (!existsSync(dir)) continue;
   for (const f of readdirSync(dir).sort()) assets.push(`./assets/${sub}/${f}`);

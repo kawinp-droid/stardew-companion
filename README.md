@@ -21,7 +21,7 @@
 - 🌙 **Dark mode + มือถือก่อน**: ปุ่มสูงอย่างน้อย ~42–44px, รองรับ safe-area ของ iPhone, ใช้ได้ทั้งจอเล็กและเดสก์ท็อป
 - 💾 **ข้อมูลอยู่ในเครื่อง**: เก็บใน `localStorage` ของเบราว์เซอร์ (ไม่มีการส่งข้อมูลออกไปไหน) — มีปุ่มสำรอง/นำเข้าไว้ย้ายเครื่อง
 - ☁️ **เซฟบนคลาวด์ (ไม่บังคับ ไม่ต้องล็อกอิน)**: สร้างเซฟ → จำวันที่ในเกมและทุกอย่างที่ติ๊กไว้ บันทึกอัตโนมัติ เครื่องอื่นเปิดต่อได้ด้วยลิงก์หรือรหัสเซฟ
-- 🧩 **ไม่มี build step**: Vanilla JS + CSS ล้วน ไม่มีเฟรมเวิร์ก ไม่มีฟอนต์/CDN ภายนอก เปิดจาก `file://` ก็ได้ (ยกเว้นโหมดออฟไลน์ที่ต้องผ่าน http/https)
+- 🧩 **ไม่มี build step**: Vanilla JS + CSS ล้วน ไม่มีเฟรมเวิร์ก ไม่มี CDN ภายนอก (ฟอนต์เก็บในแอป) เปิดจาก `file://` ก็ได้ (ยกเว้นโหมดออฟไลน์ที่ต้องผ่าน http/https)
 
 ---
 
@@ -81,7 +81,8 @@ data/                   ข้อมูลเกมที่แปลงแล�
   schedules.js          ตารางเวลาชาวเมือง (SDV.schedules) — สร้างโดยสคริปต์
 assets/                 ไฟล์ภาพที่โหลดจากแคช Service Worker
   bg/                   ภาพพื้นหลังฤดู 4 ภาพ (1280×720 JPG) สำหรับฉาก hero
-  ui/                   กรอบไม้/กระดาษ/ปุ่มไม้/ปุ่มทอง/ริบบิ้น (9-slice PNG), ปุ่มลูกศร
+  fonts/                ฟอนต์พิกเซล Silver ตัวปกติ/ตัวหนา (woff2)
+  ui/                   กรอบ/ปุ่ม/ม้วนกระดาษ/ช่องติ๊ก/ลูกศร จากไฟล์เกม (9-slice PNG)
   ic/                   ไอคอน pixel art (ฤดู, แท็บ, ปลา, ดาว, หัวใจ, ของขวัญ, Junimo, ฯลฯ)
   wiki/i/               รูปจริงจาก Stardew Valley Wiki 336 ไฟล์ (NPC 34, พืช 47, ปลา 72, อาคาร 25, ของพิพิธภัณฑ์ 95, ไอเทมในบันเดิล 119 รายการ)
   items/                รูปไอเทม/สัตว์ 516 ไฟล์จาก stardew-valley-data (เฉพาะที่ไม่มีใน wiki/i)
@@ -146,13 +147,13 @@ node tools/smoke-test.mjs
 
 ```bash
 python tools/build-visual-assets.py
-# → assets/bg/*.jpg (4 ฤดู), assets/ui/*.png (กรอบ/ปุ่ม/ลูกศร 9-slice), assets/ic/*.png (ไอคอน pixel art)
+# → assets/bg/*.jpg (4 ฤดู), assets/ic/*.png (ไอคอน pixel art)
 node tools/update-sw.mjs v5   # อัปเดตรายการแคช + CACHE_VERSION
 node tools/smoke-test.mjs
 ```
 
 - `scene-spring.jpg`, `scene-fall.jpg` → ภาพพื้นหลังฤดูใบไม้ผลิ/ใบไม้ร่วงโดยตรง; ฤดูร้อนและฤดูหนาวสร้างจากการปรับสีภาพฤดูใบไม้ผลิ (เปลี่ยนดอกซากุระชมพูเป็นใบไม้เขียวสำหรับฤดูร้อน / ลดสีและลงหิมะสำหรับฤดูหนาว) — บรรยากาศกลางคืน/อาทิตย์ตก/ฝนตก ทำด้วย CSS filter/overlay บนภาพเดียวกัน
-- `sheet-ui.jpg` → กรอบไม้การ์ด (`frame-wood.png`), กระดาษ parchment (`paper.png`), ปุ่มไม้/ปุ่มทอง, ริบบิ้นแท็บย่อย, ปุ่มลูกศร, กล่องติ๊ก, Junimo
+- `sheet-ui.jpg` → Junimo และไอคอนกล่องติ๊กของแท็บ (กรอบ ปุ่ม และพื้นหญ้าตอนนี้ตัดจากไฟล์เกมด้วย `tools/extract-game-ui.py`)
 - `sheet-icons.jpg` → ไอคอนฤดูและไอเทมต่าง ๆ (ตัดพื้นหลังออกด้วย flood-fill จากขอบภาพ)
 
 ---
@@ -182,6 +183,8 @@ node tools/update-sw.mjs v5                # เพิ่ม/อัปรูป�
 ```bash
 node tools/fetch-dataset-images.mjs <source-dir>   # → assets/items/*.png + data/item-images.js
 python tools/build-schedules.py "<โฟลเดอร์เกม>"      # → data/schedules.js (อ่านไฟล์เกมอย่างเดียว)
+python tools/build-font.py "<Silver.ttf>"           # → assets/fonts/*.woff2 (ต้องมี pip install fonttools brotli)
+python tools/extract-game-ui.py "<โฟลเดอร์เกม>"      # → assets/ui/*.png + assets/bg/ground-*.png
 python tools/extract-game-images.py "<โฟลเดอร์เกม>"  # → assets/game/*.png + data/game-images.js
 node tools/update-sw.mjs v5
 ```
@@ -222,7 +225,9 @@ Supabase → SQL Editor → วาง `supabase/stardew_saves.sql` ทั้ง�
 
 - **Stardew Valley** และชื่อไอเทม/ตัวละคร/ตัวเลขทั้งหมดเป็นลิขสิทธิ์ของ **ConcernedApe** — โปรเจกต์นี้เป็นแฟนเมดเพื่อการใช้งานส่วนตัว ไม่มีส่วนเกี่ยวข้องกับ ConcernedApe และไม่ได้จำหน่าย
 - ข้อมูลเกมแปลงจากชุดข้อมูลโอเพนซอร์ส **[chiefpansancolt/stardew-valley-data](https://github.com/chiefpansancolt/stardew-valley-data)** (สัญญาอนุญาต MIT) ดูรายละเอียดใน [`data/README.md`](data/README.md)
-- ภาพพื้นหลังฉากฟาร์ม กรอบไม้/กระดาษ และชุดไอคอน pixel art ใน `assets/{bg,ui,ic}/` สร้างจากภาพต้นฉบับใน `assets-src/` ที่ออกแบบไว้สำหรับโปรเจกต์นี้ โดยสคริปต์ `tools/build-visual-assets.py`
+- ฟอนต์ **[Silver](https://poppyworks.itch.io/silver)** โดย **Poppy Works** ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) — ดัดแปลงด้วย `tools/build-font.py`: ตัดเหลือตัวอักษรที่ใช้ ปรับตำแหน่งสระ/วรรณยุกต์ไทย และเพิ่มตัวหนา
+- กรอบ ปุ่ม และพื้นหญ้าใน `assets/ui/`, `assets/bg/ground-*.png`, `assets/ic/{s,w}-*.png` ตัดจากไฟล์เกม — ภาพเป็นลิขสิทธิ์ของ ConcernedApe
+- ภาพพื้นหลังฉากฟาร์มและชุดไอคอน pixel art ที่เหลือใน `assets/{bg,ic}/` สร้างจากภาพต้นฉบับใน `assets-src/` ที่ออกแบบไว้สำหรับโปรเจกต์นี้ โดยสคริปต์ `tools/build-visual-assets.py`
 - รูปตัวละคร พืช ปลา อาคาร ของสะสม และไอเทมใน `assets/wiki/i/` ดาวน์โหลดจาก **Stardew Valley Wiki** (stardewvalleywiki.com) มาเก็บไว้ใช้ส่วนตัวแบบออฟไลน์ — ภาพและชื่อทั้งหมดเป็นลิขสิทธิ์ของ ConcernedApe เช่นกัน รายการที่มา/URL ของทุกไฟล์อยู่ใน `assets/wiki/manifest.json`
 - รูปใน `assets/items/` มาจาก stardew-valley-data (MIT) — ตัวภาพเป็นลิขสิทธิ์ของ ConcernedApe เช่นกัน
 - ดูรายละเอียดสถาปัตยกรรมและสูตรคำนวณทั้งหมดใน [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)

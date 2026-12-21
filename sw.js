@@ -1,7 +1,7 @@
 /* Service Worker — แคชทุกไฟล์ไว้ใช้แบบออฟไลน์ (cache-first)
  * เวลาแก้ไขไฟล์ในแอป ให้เปลี่ยนเลข CACHE_VERSION ด้านล่างเพื่อให้เครื่องผู้ใช้โหลดเวอร์ชันใหม่ */
-const CACHE_VERSION = 'v10';
-const IMG_VERSION = '43cb6e97';
+const CACHE_VERSION = 'v11';
+const IMG_VERSION = 'c7fd2241';
 const IMG_CACHE = 'sdv-companion-img-' + IMG_VERSION;
 const CACHE = 'sdv-companion-' + CACHE_VERSION;
 
@@ -46,7 +46,13 @@ const ASSETS = [
   './icons/logo.jpg',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
+  './assets/fonts/silver-bold.woff2',
+  './assets/fonts/silver.woff2',
   './assets/bg/fall.jpg',
+  './assets/bg/ground-fall.png',
+  './assets/bg/ground-spring.png',
+  './assets/bg/ground-summer.png',
+  './assets/bg/ground-winter.png',
   './assets/bg/spring.jpg',
   './assets/bg/summer.jpg',
   './assets/bg/winter.jpg',
@@ -54,17 +60,22 @@ const ASSETS = [
   './assets/ui/arrow-left.png',
   './assets/ui/arrow-right.png',
   './assets/ui/arrow-up.png',
-  './assets/ui/btn-gold.png',
-  './assets/ui/btn-wood.png',
-  './assets/ui/frame-wood.png',
-  './assets/ui/paper.png',
-  './assets/ui/tab-ribbon.png',
+  './assets/ui/btn-cream.png',
+  './assets/ui/btn.png',
+  './assets/ui/check-on.png',
+  './assets/ui/check.png',
+  './assets/ui/close.png',
+  './assets/ui/drop.png',
+  './assets/ui/frame.png',
+  './assets/ui/plank.png',
+  './assets/ui/scroll.png',
+  './assets/ui/slot.png',
+  './assets/ui/tab.png',
   './assets/ic/backpack.png',
   './assets/ic/book.png',
   './assets/ic/bowl-green.png',
   './assets/ic/bowl.png',
   './assets/ic/box-on.png',
-  './assets/ic/box.png',
   './assets/ic/bread.png',
   './assets/ic/cheese.png',
   './assets/ic/coffee.png',
@@ -86,6 +97,10 @@ const ASSETS = [
   './assets/ic/pot.png',
   './assets/ic/potato.png',
   './assets/ic/rod.png',
+  './assets/ic/s-fall.png',
+  './assets/ic/s-spring.png',
+  './assets/ic/s-summer.png',
+  './assets/ic/s-winter.png',
   './assets/ic/scythe.png',
   './assets/ic/seeds.png',
   './assets/ic/spring.png',
@@ -94,6 +109,8 @@ const ASSETS = [
   './assets/ic/stone.png',
   './assets/ic/summer.png',
   './assets/ic/tab-today.png',
+  './assets/ic/w-rainy.png',
+  './assets/ic/w-sunny.png',
   './assets/ic/watering.png',
   './assets/ic/winter.png',
   './assets/wiki/i/abigail.png',

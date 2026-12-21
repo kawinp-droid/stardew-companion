@@ -10,8 +10,8 @@
     { id: 'db', label: 'ข้อมูล', icon: 'assets/ic/book.png' },
   ];
 
-  // สีแถบเบราว์เซอร์ (theme-color) ของมือถือ ให้กลืนกับธีมฤดู/อากาศ
-  const SEASON_THEME_COLOR = { spring: '#14261e', summer: '#152a1f', fall: '#261d14', winter: '#13212b' };
+  // สีแถบเบราว์เซอร์ (theme-color) ของมือถือ ให้กลืนกับแถบไม้
+  const THEME_COLOR = '#6b3f12'; // สีแผ่นไม้ของแถบบน
 
   const viewEl = document.getElementById('view');
   const datebarEl = document.getElementById('datebar');
@@ -47,7 +47,7 @@
   function renderDateBar() {
     const d = Store.date;
     const seasonBtn = L.SEASONS.map(
-      (s) => '<button type="button" class="season-btn' + (s.id === d.season ? ' active' : '') + '" data-season="' + s.id + '" aria-pressed="' + (s.id === d.season) + '"><img class="season-ic" src="assets/ic/' + s.id + '.png" alt="" width="22" height="22" aria-hidden="true"><span class="lbl">' + s.name + '</span></button>'
+      (s) => '<button type="button" class="season-btn' + (s.id === d.season ? ' active' : '') + '" data-season="' + s.id + '" aria-pressed="' + (s.id === d.season) + '"><img class="season-ic" src="assets/ic/s-' + s.id + '.png" alt="" width="24" height="16" aria-hidden="true"><span class="lbl">' + s.name + '</span></button>'
     ).join('');
     const sub = d.day === 28 ? L.weekdayName(d) + ' · วันสุดท้ายของฤดู' : L.weekdayName(d) + ' · ปลูกได้อีก ' + L.plantDaysLeft(d) + ' วัน';
     datebarEl.innerHTML =
@@ -65,8 +65,8 @@
             '<button type="button" class="step-btn sm ico-right" data-act="year-inc" aria-label="ปีถัดไป">›</button>' +
           '</div>' +
           '<div class="weather-seg" role="group" aria-label="สภาพอากาศ">' +
-            '<button type="button" class="' + (d.weather === 'sunny' ? 'active' : '') + '" data-weather="sunny" aria-pressed="' + (d.weather === 'sunny') + '">☀️ แดดออก</button>' +
-            '<button type="button" class="' + (d.weather === 'rainy' ? 'active' : '') + '" data-weather="rainy" aria-pressed="' + (d.weather === 'rainy') + '">🌧️ ฝนตก</button>' +
+            '<button type="button" class="' + (d.weather === 'sunny' ? 'active' : '') + '" data-weather="sunny" aria-pressed="' + (d.weather === 'sunny') + '"><img class="weather-ic" src="assets/ic/w-sunny.png" alt="" width="24" height="16" aria-hidden="true">แดดออก</button>' +
+            '<button type="button" class="' + (d.weather === 'rainy' ? 'active' : '') + '" data-weather="rainy" aria-pressed="' + (d.weather === 'rainy') + '"><img class="weather-ic" src="assets/ic/w-rainy.png" alt="" width="24" height="16" aria-hidden="true">ฝนตก</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -116,7 +116,7 @@
     body.dataset.themeSeason = d.season;
     body.dataset.themeWeather = d.weather;
     body.dataset.themeTod = tod;
-    if (themeMeta) themeMeta.setAttribute('content', d.weather === 'rainy' ? '#0f1c26' : (SEASON_THEME_COLOR[d.season] || '#0d1815'));
+    if (themeMeta) themeMeta.setAttribute('content', THEME_COLOR);
     if (window.Fx) window.Fx.apply(d.season, d.weather, tod);
   }
 

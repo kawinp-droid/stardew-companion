@@ -291,7 +291,7 @@ silverRoll = min(0.75, 2·goldRoll)
 - `manifest.webmanifest`: `start_url: "./"`, `scope: "./"`, `display: "standalone"`, `theme_color`/`background_color` `#0d1815`, ไอคอน 192/512 (any + maskable)
 - `index.html` มี `apple-touch-icon`, `theme-color`, `apple-mobile-web-app-*`
 - `sw.js`:
-  - `CACHE_VERSION` (ปัจจุบัน `v10`) → ชื่อ cache `sdv-companion-v10`, `ASSETS` มี 980 ไฟล์ (รวม `assets/**` ทั้งหมด รวม `assets/wiki/i/` 336 รูป, `assets/items/` 516 รูป); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v5` (ระบุเลขเวอร์ชันใหม่) เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน; สคริปต์จะไล่ไฟล์ใน `assets/{bg,ui,ic,wiki/i,items}/` ให้อัตโนมัติ
+  - `CACHE_VERSION` (ปัจจุบัน `v11`) → ชื่อ cache `sdv-companion-v11`, `ASSETS` มี 997 ไฟล์ (รวม `assets/**` ทั้งหมด รวม `assets/wiki/i/` 336 รูป, `assets/items/` 516 รูป); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v5` (ระบุเลขเวอร์ชันใหม่) เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน; สคริปต์จะไล่ไฟล์ใน `assets/{bg,ui,ic,wiki/i,items}/` ให้อัตโนมัติ
   - `install`: `cache.addAll(ASSETS)` (ทุกไฟล์ของแอปแบบ relative) → `skipWaiting()`
   - `activate`: ลบ cache เวอร์ชันเก่าที่ขึ้นต้น `sdv-companion-` → `clients.claim()`
   - `fetch`: cache-first (จับกับ `ignoreSearch`) → ถ้าไม่มีค่อย fetch แล้วเก็บเข้า cache; ถ้าออฟไลน์และเป็นการ navigate จะ fallback เป็น `index.html`
@@ -330,15 +330,16 @@ silverRoll = min(0.75, 2·goldRoll)
 
 - **ที่มาของภาพ**: `tools/build-visual-assets.py` อ่าน `assets-src/` แล้วสร้าง `assets/` ทั้งหมด (ไม่มีการแก้ไฟล์ใน `assets/` ด้วยมือ)
   - `assets/bg/{spring,summer,fall,winter}.jpg` — 1280×720; spring/fall มาจาก `scene-spring.jpg` / `scene-fall.jpg`; summer เกิดจากสลับ hue กลีบซากุระชมพู → ใบไม้เขียว + เพิ่มความสด; winter เกิดจากลดความอิ่มสี ลงโทนฟ้าเย็น + หิมะบนส่วนสว่าง
-  - `assets/ui/` — 9-slice PNG: `frame-wood.png` (62px slice, เติมพื้นแผงเขียวเข้มตรงกลางให้เข้ากับธีมมืด), `paper.png` (56px), `btn-wood.png` (22px), `btn-gold.png` (18/22/18/46px), `tab-ribbon.png` (20/46px), ปุ่มลูกศร `arrow-{left,right,up,down}.png`
+  - `assets/fonts/silver*.woff2` — ฟอนต์พิกเซล Silver (CC BY 4.0) จาก `tools/build-font.py`; 13px = 1 พิกเซลฟอนต์ต่อ 1px จึงใช้ขนาด 13 / 15 / 17 / 19.5 / 26 / 39 และไม่ใช้ต่ำกว่า 13px; อีโมจิ/สัญลักษณ์ใช้ฟอนต์ของเครื่อง
+  - `assets/ui/`, `assets/bg/ground-*.png`, `assets/ic/{s,w}-*.png` — ตัดจากไฟล์เกมด้วย `tools/extract-game-ui.py` ขนาดพิกเซลจริง แล้วขยายด้วย CSS (`image-rendering: pixelated`): `frame.png` (slice 8), `slot.png` (5), `btn.png`/`btn-cream.png` (3), `scroll.png` (3 8 4), `tab.png` (6), `plank.png`, `check*.png`, `drop.png`, `close.png`, `arrow-*.png`; พื้นหญ้า `ground-{ฤดู}.png` 256×256 ปูต่อกันได้ (ถ้ารัน `build-visual-assets.py` ใหม่ ต้องรัน `extract-game-ui.py` ตามหลัง)
   - `assets/ic/` — ไอคอน pixel art 96×96 (ตัดพื้นหลังด้วย flood-fill จากขอบภาพ, ครอบเฉพาะพื้นที่ว่างที่เชื่อมกับขอบ; ประมาณสีพื้นหลังจากมุมภาพ/ขอบภาพอัตโนมัติ)
 - **ธีมตามฤดู/อากาศ/ช่วงเวลา** (`applyTheme()` ใน `js/app.js`):
   - `<body data-theme-season="spring|summer|fall|winter" data-theme-weather="sunny|rainy" data-theme-tod="day|sunset|night">` — ใช้ชื่อ `data-theme-*` เพื่อไม่ชนกับ selector ของปุ่มใน Date Bar (`[data-season]`, `[data-weather]`, `[data-tod]`)
-  - CSS variables `--s-1`, `--s-2` (แสงเรืองพื้นหลัง), `--s-line` (เส้นขอบ), `--s-on-a/--s-on-b` (สีปุ่มฤดูที่เลือก) เปลี่ยนตาม `data-theme-season`; ฝนตกเปลี่ยนสี Date Bar และเส้นขอบเป็นโทนเย็น
-  - `<meta name="theme-color" id="theme-color">` อัปเดตตามฤดู/อากาศ
+  - CSS variables `--ground`/`--grass` (พื้นหญ้าตามฤดู) และ `--tint` (สีทับพื้นตอนฝนตก/อาทิตย์ตก/กลางคืน) เปลี่ยนตาม `data-theme-*`; ข้อความที่ไม่ได้อยู่ในการ์ดต้องมีพื้นกระดาษ (ดูกฎ `.view > .fine …` ใน `css/style.css`) เพราะอ่านไม่ออกบนหญ้า
+  - `<meta name="theme-color" id="theme-color">` เป็นสีแผ่นไม้ของแถบบน
   - `prefs.tod` (`day|sunset|night`, ค่าเริ่มต้น `day`) เก็บใน `localStorage` เดิม (ไม่ bump schema) — ปุ่ม ☀️/🌇/🌙 อยู่ในฉาก hero ของหน้า "วันนี้" (`[data-tod]`); กลางวัน = ภาพปกติ, อาทิตย์ตก = CSS filter sepia/warm + overlay ส้ม-ม่วง, กลางคืน = filter มืดลง + overlay น้ำเงินเข้ม
 - **ฉาก hero** (`js/dashboard.js`): `.hero > .hero-scene` (`.hero-bg` พื้นหลังตาม `body[data-theme-season]`, `.hero-tint`, `.hero-tod`, `.hero-plaque` ป้ายกระดาษ 9-slice ที่ยังคง `.hero-date`/`.hero-sub` ไว้ข้างใน) + `.hero-body` (`.hero-bar`, `.hero-stats .stat`) — selector เดิมทั้งหมดยังอยู่
-- **9-slice และ CSS**: ใช้ `border-image` (ไม่ใช้ `border-radius` ร่วมกัน) — `.card` ใช้ `frame-wood.png` ความหนา `--px` (18px มือถือ / 22px เดสก์ท็อป), `.btn` = ปุ่มไม้, `.btn.primary` = ปุ่มทอง, `.subnav-btn.active` = ริบบิ้น, `.step-btn.ico-*` = รูปปุ่มลูกศร (ซ่อนตัวอักษรด้วย `font-size: 0` แต่คง `aria-label`), `.check-btn`/`.box`/checkbox = `box.png` / `box-on.png`
+- **9-slice และ CSS**: ใช้ `border-image` (ไม่ใช้ `border-radius` ร่วมกัน) — `.card`/`.use-dlg` ใช้ `frame.png` ความหนา `--px` (16px มือถือ / 24px เดสก์ท็อป), ปุ่มทั่วไป = `btn-cream.png`, ปุ่มหลักและตัวที่เลือกอยู่ = `btn.png` (ส้ม), หัวข้อ = `scroll.png`, `.step-btn.ico-*` = รูปลูกศร (ซ่อนตัวอักษรด้วย `font-size: 0` แต่คง `aria-label`), `.check-btn`/`.box`/checkbox = `check.png` / `check-on.png`
 - **เอฟเฟกต์อนุภาค** (`js/fx.js`): `Fx.apply(season, weather, tod)` สร้าง `<span class="fx-p fx-*">` ภายใน `#fx` (`position: fixed; z-index: 35; pointer-events: none;` — อยู่ใต้ Date Bar 40 / Tab Bar 60) โดยใช้ตัวแปร CSS ต่ออนุภาค (`--x, --s, --dur, --delay, --wind, --sway, --rot`) และ keyframes `fx-drift` (ร่วง), `fx-rise` (หิ่งห้อยลอยขึ้น), `fx-rain` (ฝนเอียง) — จำนวน 15–28 อนุภาค, ฝนตกใช้เฉพาะเส้นฝน, สร้างใหม่เฉพาะเมื่อฤดู/อากาศเปลี่ยน, และ **ไม่สร้างเลยถ้า `prefers-reduced-motion: reduce`**
 - **ข้อควรระวัง**: อย่าตั้ง `data-season`/`data-weather`/`data-tod` บน `<body>` หรือ element ที่เป็นบรรพบุรุษของ Date Bar/หน้าเว็บ เพราะ handler ใช้ `e.target.closest('[data-season]')` — ให้ใช้ `data-theme-*` เท่านั้น
 
