@@ -12,7 +12,7 @@
 | ออฟไลน์ได้ + ติดตั้งเป็นแอป | PWA: `manifest.webmanifest` + Service Worker cache-first (`sw.js`) |
 | Host บน GitHub Pages ที่ subpath `/stardew-companion/` | ทุก path เป็น **relative** (`./`, `icons/...`) ไม่มี absolute `/...` |
 | ไม่มี build step / ไม่มี dependency ตอนรัน | Vanilla JS, classic `<script>` เรียงลำดับ, เปิด `file://` ได้ |
-| ข้อมูลผู้เล่นไม่หลุดออกจากเครื่อง | เก็บใน `localStorage` คีย์เดียว + ปุ่มสำรอง/นำเข้า JSON |
+| ข้อมูลผู้เล่นไม่หลุดออกจากเครื่อง เว้นแต่เลือกเซฟบนคลาวด์ | เก็บใน `localStorage` คีย์เดียว + ปุ่มสำรอง/นำเข้า JSON |
 
 ## 2. แผนผังไฟล์และลำดับการโหลด
 
@@ -25,6 +25,8 @@ index.html
  ├─ js/logic.js      → window.Logic   (ตรรกะเกมล้วน ไม่แตะ DOM)
  ├─ js/store.js      → window.Store   (สถานะ + localStorage + event emitter)
  ├─ js/ui.js         → window.UI      (toast, progress bar, empty state, ico/wimg)
+ ├─ js/cloud.js      → window.Cloud   (เซฟบนคลาวด์ ฟัง Store "*")
+ ├─ js/cloud-ui.js   → window.CloudUI (หน้าเซฟ + ปุ่มบนหัวแอป)
  ├─ js/dashboard.js  → window.Views.today
  ├─ js/checklists.js → window.Views.checklists
  ├─ js/crops.js      → window.Views.crops
@@ -183,6 +185,18 @@ index.html
 `importJSON` ตรวจโครงสร้าง (`date`, `checks`) และ normalize ใหม่; ถ้าผิดจะ `throw Error` ข้อความภาษาไทย (view แสดงใน toast)
 `resetAll` คืนค่าเริ่มต้น (spring 1 ปี 1, แดดออก) และปล่อย event `import`
 
+### เซฟบนคลาวด์ (`js/cloud.js`)
+
+- ไม่มีล็อกอิน เซฟแต่ละอันมีรหัสสุ่ม 4 ตัว (ราว 1 ล้านแบบ สั้นตามที่เจ้าของเลือก จึงเดาได้ถ้าตั้งใจยิงสุ่ม) เป็นกุญแจ ใครมีรหัสก็เปิด แก้ และลบได้
+- ตาราง `public.stardew_code_saves` (`supabase/stardew_saves.sql`) อ่านตรงไม่ได้ ต้องเรียกฟังก์ชัน `stardew_save_create/get/update/rename/delete` ซึ่งรับรหัส จึงขอรายการเซฟทั้งหมดไม่ได้ และจำกัดรวม 200 เซฟ
+- `localStorage['sdv-companion:cloud']` = `{id, name, rev, dirty, syncedAt}` คือเซฟที่เลือกอยู่, `sdv-companion:cloud-saves` คือรายการเซฟที่เครื่องนี้รู้รหัส
+- ลิงก์ `#/db/cloud/<รหัส>` เปิดเซฟนั้นเลย
+- ทุก event ของ Store → `dirty` → ส่งขึ้นหลังหยุดแก้ 1.5 วินาที, ตอนซ่อนแอป และตอนเน็ตกลับมา ถ้าพลาดจะลองใหม่ทุก 30 วินาที
+- ตอนเปิดแอปหรือสลับกลับมา จะอ่านแถวบนคลาวด์ก่อน: คลาวด์ใหม่กว่าและเครื่องไม่มีของค้าง → โหลดลงมา, มีของค้างทั้งคู่ → แถบให้เลือก (ไม่ทับให้เอง)
+- `update` ใส่เงื่อนไข `rev` เสมอ และเพิ่ม `rev` ทุกครั้งที่บันทึก จึงไม่ทับของอีกเครื่องโดยไม่รู้ตัว
+- “ล้างข้อมูลทั้งหมด” จะเลิกผูกกับเซฟก่อน เซฟบนคลาวด์ยังอยู่
+- เปิดผ่าน `file://` จะปิดส่วนนี้
+
 ## 5. ตรรกะเกม (`js/logic.js`)
 
 ### 5.1 ปฏิทินและสัปดาห์
@@ -273,7 +287,7 @@ silverRoll = min(0.75, 2·goldRoll)
 - `manifest.webmanifest`: `start_url: "./"`, `scope: "./"`, `display: "standalone"`, `theme_color`/`background_color` `#0d1815`, ไอคอน 192/512 (any + maskable)
 - `index.html` มี `apple-touch-icon`, `theme-color`, `apple-mobile-web-app-*`
 - `sw.js`:
-  - `CACHE_VERSION` (ปัจจุบัน `v4`) → ชื่อ cache `sdv-companion-v4`, `ASSETS` มี 707 ไฟล์ (รวม `assets/**` ทั้งหมด รวม `assets/wiki/i/` 336 รูป, `assets/items/` 290 รูป); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v5` (ระบุเลขเวอร์ชันใหม่) เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน; สคริปต์จะไล่ไฟล์ใน `assets/{bg,ui,ic,wiki/i,items}/` ให้อัตโนมัติ
+  - `CACHE_VERSION` (ปัจจุบัน `v5`) → ชื่อ cache `sdv-companion-v5`, `ASSETS` มี 709 ไฟล์ (รวม `assets/**` ทั้งหมด รวม `assets/wiki/i/` 336 รูป, `assets/items/` 290 รูป); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v5` (ระบุเลขเวอร์ชันใหม่) เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน; สคริปต์จะไล่ไฟล์ใน `assets/{bg,ui,ic,wiki/i,items}/` ให้อัตโนมัติ
   - `install`: `cache.addAll(ASSETS)` (ทุกไฟล์ของแอปแบบ relative) → `skipWaiting()`
   - `activate`: ลบ cache เวอร์ชันเก่าที่ขึ้นต้น `sdv-companion-` → `clients.claim()`
   - `fetch`: cache-first (จับกับ `ignoreSearch`) → ถ้าไม่มีค่อย fetch แล้วเก็บเข้า cache; ถ้าออฟไลน์และเป็นการ navigate จะ fallback เป็น `index.html`
@@ -306,7 +320,6 @@ silverRoll = min(0.75, 2·goldRoll)
 
 - ตัวกรองบันเดิลแบบ Remixed / เส้นทาง Joja
 - ตั้งเตือนวันเกิด/เทศกาลผ่าน Notification
-- หลายเซฟ (multi-profile) ในเครื่องเดียว
 
 ## 11. ชั้นภาพและธีม (Visual / Theme layer)
 

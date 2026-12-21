@@ -75,6 +75,22 @@ h1, h2, h3, p { margin: 0; }
 .brand-text h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.2px; line-height: 1.2; }
 .brand-text span { font-size: 11.5px; color: var(--muted); }
 
+/* ---------- cloud save ---------- */
+.brand-text { min-width: 0; flex: 1; }
+.brand-text span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 400px) { .brand-text h1 { font-size: 16.5px; } }
+.cloud-chip { display: inline-flex; align-items: center; gap: 5px; flex: none; max-width: 116px; min-height: 40px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--card-3); color: var(--text); font-size: 12.5px; }
+.cloud-chip[hidden] { display: none; }
+.cloud-chip.bad { border-color: var(--red); }
+.cloud-chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cloud-banner { max-width: 880px; margin: 0 auto; padding: 0 14px; }
+.cloud-conflict { margin-top: 10px; border-color: var(--red); }
+.cloud-err { color: var(--red); font-size: 13px; margin-top: 8px; }
+.cloud-row-name { overflow-wrap: anywhere; }
+.cloud-name { margin-top: 10px; }
+.cloud-code { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.cloud-code b { color: var(--gold); letter-spacing: 1px; user-select: all; -webkit-user-select: all; }
+
 /* ---------- date bar ---------- */
 .datebar {
   position: sticky; top: 0; z-index: 40;

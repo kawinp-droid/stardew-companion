@@ -170,6 +170,10 @@
   function exportJSON() {
     return JSON.stringify(state, null, 2);
   }
+  /** ข้อมูลของเซฟเปล่า */
+  function blankJSON() {
+    return JSON.stringify(defaults());
+  }
   function importJSON(text) {
     let p;
     try { p = JSON.parse(text); } catch (e) { throw new Error('JSON ไม่ถูกต้อง: ' + e.message); }
@@ -205,6 +209,6 @@
     getCounter, setCounter,
     currentWeek, giftsFor, addGift, removeGift,
     getPref, setPref,
-    exportJSON, importJSON, resetAll,
+    exportJSON, blankJSON, importJSON, resetAll,
   };
 })();

@@ -201,6 +201,8 @@
   renderDateBar();
   window.addEventListener('hashchange', onRoute);
   onRoute();
+  if (window.Cloud.boot) window.Cloud.boot();
+  window.CloudUI.openFromLink();
 
   // service worker (ต้องเปิดผ่าน http/https — ถ้าเปิดไฟล์ตรง ๆ จะข้ามไปเงียบ ๆ)
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {

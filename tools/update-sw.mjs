@@ -13,7 +13,7 @@ const assets = [
   './index.html',
   './manifest.webmanifest',
   './css/style.css',
-  ...['logic', 'store', 'ui', 'dashboard', 'checklists', 'crops', 'builder', 'database', 'fx', 'app'].map((n) => `./js/${n}.js`),
+  ...['logic', 'store', 'ui', 'cloud', 'cloud-ui', 'dashboard', 'checklists', 'crops', 'builder', 'database', 'fx', 'app'].map((n) => `./js/${n}.js`),
   ...['meta', 'npcs', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'perfection', 'calendar', 'wiki', 'item-images'].map((n) => `./data/${n}.js`),
   './icons/icon-192.png',
   './icons/icon-512.png',

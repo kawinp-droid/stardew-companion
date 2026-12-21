@@ -1,6 +1,6 @@
 /* Service Worker — แคชทุกไฟล์ไว้ใช้แบบออฟไลน์ (cache-first)
  * เวลาแก้ไขไฟล์ในแอป ให้เปลี่ยนเลข CACHE_VERSION ด้านล่างเพื่อให้เครื่องผู้ใช้โหลดเวอร์ชันใหม่ */
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const CACHE = 'sdv-companion-' + CACHE_VERSION;
 
 const ASSETS = [
@@ -11,6 +11,8 @@ const ASSETS = [
   './js/logic.js',
   './js/store.js',
   './js/ui.js',
+  './js/cloud.js',
+  './js/cloud-ui.js',
   './js/dashboard.js',
   './js/checklists.js',
   './js/crops.js',

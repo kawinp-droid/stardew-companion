@@ -25,12 +25,14 @@
           <h1>Stardew Companion</h1>
           <span>คู่มือส่วนตัวสำหรับ Nintendo Switch</span>
         </div>
+        <button type="button" id="cloud-chip" class="cloud-chip" hidden></button>
       </div>
     </header>
 
     <!-- Date Bar: อยู่นอก header เพื่อให้ sticky ติดขอบบนได้ตลอดการเลื่อนหน้า -->
     <div id="datebar" class="datebar" role="region" aria-label="ตั้งค่าวันที่ในเกม"></div>
 
+    <div id="cloud-banner" class="cloud-banner"></div>
     <main id="view" class="view" aria-live="polite">
       <noscript>
         <div class="card">แอปนี้ต้องเปิดใช้งาน JavaScript ครับ</div>
@@ -60,6 +62,8 @@
   <script src="js/logic.js"></script>
   <script src="js/store.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/cloud-ui.js"></script>
   <script src="js/dashboard.js"></script>
   <script src="js/checklists.js"></script>
   <script src="js/crops.js"></script>

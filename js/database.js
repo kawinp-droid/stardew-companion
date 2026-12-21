@@ -9,6 +9,7 @@
   const SUBS = [
     { id: 'fish', label: 'ปลาทั้งหมด', ic: 'fish' },
     { id: 'npc', label: 'ชาวเมือง', ic: 'heart' },
+    { id: 'cloud', label: 'เซฟ', emoji: '☁️' },
     { id: 'settings', label: 'ตั้งค่า', emoji: '⚙️' },
   ];
   const ui = { fishSeason: '', fishWeather: 'any', fishMissing: false, fishQuery: '', npcQuery: '' };
@@ -109,7 +110,7 @@
     const m = SDV.meta || {};
     const counts = m.counts || {};
     return '<section class="card summary-card">' +
-        '<div class="summary-top"><div><b>💾 สำรองข้อมูล</b><div class="muted small">ข้อมูลความคืบหน้าทั้งหมดเก็บในเบราว์เซอร์เครื่องนี้ (localStorage) — สำรองไว้ก่อนเปลี่ยนเครื่อง/ล้างเบราว์เซอร์</div></div></div>' +
+        '<div class="summary-top"><div><b>💾 สำรองข้อมูล</b><div class="muted small">ข้อมูลความคืบหน้าเก็บในเบราว์เซอร์เครื่องนี้ ถ้าใช้หลายเครื่องให้เปิดหน้า “เซฟ” หรือสำรองเป็นไฟล์ไว้ก็ได้</div></div></div>' +
         '<div class="btn-row">' +
           '<button type="button" class="btn primary" id="export-download">⬇️ ดาวน์โหลดไฟล์สำรอง (.json)</button>' +
           '<button type="button" class="btn" id="export-copy">📋 คัดลอก JSON</button>' +
@@ -120,7 +121,7 @@
         '</details>' +
       '</section>' +
       '<section class="card summary-card danger-card">' +
-        '<div class="summary-top"><div><b>🧹 ล้างข้อมูลทั้งหมด</b><div class="muted small">ลบเช็กลิสต์ ของขวัญ วันที่ และการตั้งค่าทั้งหมดในเครื่องนี้ — ย้อนกลับไม่ได้</div></div></div>' +
+        '<div class="summary-top"><div><b>🧹 ล้างข้อมูลทั้งหมด</b><div class="muted small">ลบเช็กลิสต์ ของขวัญ วันที่ และการตั้งค่าทั้งหมดในเครื่องนี้ — ย้อนกลับไม่ได้ (เซฟบนคลาวด์ยังอยู่)</div></div></div>' +
         '<div class="btn-row"><button type="button" class="btn danger" id="reset-all">ล้างข้อมูลทั้งหมด</button></div>' +
       '</section>' +
       '<section class="card summary-card">' +
@@ -129,7 +130,7 @@
           '<li><b>iPhone / iPad (Safari):</b> เปิดหน้านี้ → ปุ่ม Share (แชร์) → <i>Add to Home Screen</i> → เปิดใช้ได้เหมือนแอปจริง</li>' +
           '<li><b>Android (Chrome):</b> เมนู ⋮ → <i>Add to Home screen / Install app</i></li>' +
           '<li>หลังเปิดครั้งแรก แอปจะแคชข้อมูลไว้ทั้งหมด ใช้งานตอนออฟไลน์ได้ (ต้องเปิดผ่าน https หรือ localhost)</li>' +
-          '<li>ข้อมูลผู้เล่นผูกกับเบราว์เซอร์แต่ละเครื่อง — จะย้ายไปอีกเครื่องให้ใช้ปุ่มสำรองข้อมูลด้านบน</li>' +
+          '<li>ข้อมูลผู้เล่นผูกกับเบราว์เซอร์แต่ละเครื่อง — จะใช้หลายเครื่องให้เปิดเซฟเดียวกันที่หน้า “เซฟ” หรือใช้ปุ่มสำรองข้อมูลด้านบน</li>' +
         '</ul>' +
       '</section>' +
       '<section class="card summary-card">' +
@@ -154,6 +155,7 @@
     let body = '';
     if (sub === 'fish') body = fishHtml();
     else if (sub === 'npc') body = npcHtml();
+    else if (sub === 'cloud') body = window.CloudUI.html();
     else body = settingsHtml();
     root.innerHTML = subnav + '<div class="subbody">' + body + '</div>';
     bind();
@@ -183,6 +185,7 @@
       const ns = root.querySelector('#npc-db-search');
       if (ns) ns.addEventListener('input', () => { ui.npcQuery = ns.value; paint(); refocus('#npc-db-search'); });
     }
+    if (sub === 'cloud') window.CloudUI.bind(root);
     if (sub === 'settings') {
       const dl = root.querySelector('#export-download');
       if (dl) dl.addEventListener('click', () => {
@@ -214,8 +217,11 @@
         }
       });
       const rs = root.querySelector('#reset-all');
-      if (rs) rs.addEventListener('click', () => {
+      if (rs) rs.addEventListener('click', async () => {
         if (window.confirm('ล้างข้อมูลความคืบหน้าทั้งหมด? (เช็กลิสต์ ของขวัญ วันที่ และการตั้งค่า) — ย้อนกลับไม่ได้')) {
+          // เลิกผูกกับเซฟก่อน ไม่งั้นข้อมูลว่างจะถูกบันทึกทับบนคลาวด์
+          await Cloud.flush();
+          await Cloud.close();
           Store.resetAll();
           UI.toast('ล้างข้อมูลทั้งหมดแล้ว');
         }

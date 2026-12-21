@@ -359,6 +359,81 @@ Store.setPref('farmProf', 'rancher');
 check('Rancher excludes Tiller', !L.cropPrefs().tiller && !L.cropPrefs().artisan);
 Store.resetAll();
 
+// ---------- เซฟบนคลาวด์ (เซิร์ฟเวอร์จำลอง) ----------
+{
+  load('js/cloud.js');
+  const { Cloud } = sandbox;
+  const db = new Map();
+  let n = 0, down = false, loseReply = false;
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+  const net = () => { if (down) throw new Error('offline'); };
+  const strip = ({ data, ...r }) => clone(r);
+  Cloud._useApi({
+    get: async (id) => { net(); return db.has(id) ? clone(db.get(id)) : null; },
+    insert: async (name, data) => { net(); const r = { id: 's' + ++n, name, rev: 1, updated_at: 't', data: clone(data) }; db.set(r.id, r); return strip(r); },
+    update: async (id, rev, data) => {
+      net();
+      const r = db.get(id);
+      if (!r || r.rev !== rev) return null;
+      r.data = clone(data); r.rev++;
+      if (loseReply) { loseReply = false; throw new Error('lost'); }
+      return strip(r);
+    },
+    rename: async (id, name) => { net(); db.get(id).name = name; },
+    remove: async (id) => { net(); db.delete(id); },
+  });
+  const day = (id) => db.get(id).data.date.day;
+  const otherDevice = (id, d) => { const r = db.get(id); r.data.date.day = d; r.rev++; };
+  const warn = console.warn;
+  console.warn = () => {};
+
+  Store.resetAll();
+  check('cloud: untouched device has nothing unsaved', !Cloud.unsaved);
+  Store.setDate({ year: 2, season: 'fall', day: 9 });
+  Store.toggle('m:Amethyst');
+  check('cloud: progress without a save counts as unsaved', Cloud.unsaved);
+  await Cloud.create('A');
+  check('cloud: new save holds the date and ticks', day('s1') === 9 && db.get('s1').data.checks['m:Amethyst'] && !Cloud.unsaved);
+
+  Store.setDate({ day: 10 });
+  check('cloud: a change marks the save dirty', Cloud.active.dirty);
+  await new Promise((r) => setTimeout(r, 1800));
+  check('cloud: autosaves by itself', day('s1') === 10 && !Cloud.active.dirty);
+  otherDevice('s1', 15); await Cloud.sync();
+  check('cloud: newer save from another device is loaded', Store.date.day === 15 && !Cloud.active.dirty);
+
+  down = true; Store.setDate({ day: 16 });
+  check('cloud: offline change stays pending', !(await Cloud.flush()) && Cloud.status === 'error' && Store.date.day === 16);
+  down = false;
+  check('cloud: pending change goes up when back online', await Cloud.flush() && day('s1') === 16);
+  loseReply = true; Store.setDate({ day: 17 }); await Cloud.flush(); await Cloud.sync();
+  check('cloud: a lost reply is not a conflict', !Cloud.conflict && !Cloud.active.dirty && day('s1') === 17);
+  const p = Cloud.sync(); Store.setDate({ day: 14 }); await p; await Cloud.flush();
+  check('cloud: change made during a sync is kept', Store.date.day === 14 && day('s1') === 14);
+
+  Store.setDate({ day: 18 }); otherDevice('s1', 25); await Cloud.flush();
+  check('cloud: both changed -> conflict, nothing overwritten', Cloud.conflict && Store.date.day === 18 && day('s1') === 25);
+  await Cloud.resolve('local');
+  check('cloud: conflict, keep this device', day('s1') === 18 && !Cloud.conflict && !Cloud.active.dirty);
+  Store.setDate({ day: 19 }); otherDevice('s1', 26); await Cloud.flush(); await Cloud.resolve('cloud');
+  check('cloud: conflict, keep the cloud copy', Store.date.day === 26 && !Cloud.conflict && !Cloud.active.dirty);
+
+  await Cloud.create('B', true);
+  check('cloud: blank save starts empty, first save untouched', Store.date.day === 1 && !Store.isChecked('m:Amethyst') && day('s1') === 26);
+  await Cloud.open('s1');
+  check('cloud: opening a save restores it', Store.date.day === 26 && Store.date.season === 'fall' && Store.isChecked('m:Amethyst') && Cloud.active.id === 's1');
+  await Cloud.rename('s1', 'Farm');
+  check('cloud: device remembers both saves', Cloud.saves.map((s) => s.id).join() === 's1,s2' && Cloud.saves[0].date.day === 26);
+  check('cloud: rename', Cloud.active.name === 'Farm' && db.get('s1').name === 'Farm');
+  await Cloud.close(); Store.resetAll(); await Cloud.sync();
+  check('cloud: reset on this device leaves the cloud save', day('s1') === 26);
+  await Cloud.open('s1'); db.delete('s1'); await Cloud.sync();
+  check('cloud: save code from typing or a link', Cloud.parseCode(' ab2c ') === 'AB2C' && Cloud.parseCode('https://x.io/a/#/db/cloud/AB2C') === 'AB2C' && !Cloud.parseCode('ABC'));
+  check('cloud: save deleted elsewhere keeps local data', !Cloud.active && Cloud.saves.length === 1 && Store.date.day === 26);
+  console.warn = warn;
+  Store.resetAll();
+}
+
 // ---------- summary ----------
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length}/${results.length} checks passed`);
