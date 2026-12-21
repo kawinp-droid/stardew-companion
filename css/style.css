@@ -108,6 +108,7 @@ body[data-theme-weather="rainy"] .datebar { background: rgba(11, 21, 31, 0.94); 
 .season-ic { width: 21px; height: 21px; object-fit: contain; flex: none; filter: saturate(0.5) brightness(0.88); transition: filter 0.15s ease, transform 0.15s ease; }
 .season-btn.active .season-ic { filter: none; transform: scale(1.1); }
 .season-btn.active { background: linear-gradient(180deg, var(--s-on-a), var(--s-on-b)); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 6px rgba(0, 0, 0, 0.25); }
+@media (max-width: 350px) { .season-btn { gap: 3px; font-size: 11px; } .season-btn .season-ic { width: 14px; height: 14px; } }
 .date-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .stepper { display: flex; align-items: center; gap: 4px; flex: 1 1 190px; min-width: 0; }
 /* ปุ่มปรับค่า = ปุ่มลูกศรไม้ pixel art (assets/ui/arrow-*.png) — ตัวอักษร − + ‹ › ถูกซ่อนไว้ให้ screen reader อ่าน aria-label */
@@ -462,6 +463,20 @@ html:has(.use-dlg[open]) { overflow: hidden; }
 .use-dlg .use-list { font-size: 15.5px; gap: 6px; }
 .use-dlg .use-io-row { font-size: 15px; }
 .use-dlg .use-io-note { font-size: 13.5px; }
+.shop-info { margin: 0 2px 4px; }
+.shop-group { margin: 12px 2px 2px; font-size: 13px; color: var(--gold); }
+.shop-list { list-style: none; margin: 0; padding: 0; }
+.shop-row { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 2px; border-top: 1px solid var(--line-soft); }
+.shop-name { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+.shop-price { flex: none; max-width: 42%; display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-size: 14px; font-weight: 700; color: var(--gold); }
+.shop-price .small { font-weight: 400; }
+.shop-recipe { padding: 1px 6px; border-radius: 6px; background: rgba(244, 201, 93, 0.16); color: var(--gold); font-size: 11.5px; }
+.shop-shut { margin-left: auto; flex: none; font-size: 12px; color: #ffb4a8; }
+.shop-shut + .use-count { margin-left: 0; }
+.shop > summary::after { margin-left: 0; }
+.shop > summary .use-title { flex: 1; }
+.shop-today { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13.5px; }
+.shop-today input { width: 20px; height: 20px; accent-color: var(--gold); }
 .textarea { width: 100%; margin-top: 4px; padding: 10px; border-radius: 10px; border: 1px solid var(--line-soft); background: rgba(0, 0, 0, 0.22); color: var(--text); font-family: ui-monospace, Consolas, monospace; font-size: 12px; resize: vertical; }
 .help-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
 .help-list li::marker { color: var(--gold); }

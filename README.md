@@ -67,12 +67,14 @@ js/
   checklists.js         หน้า "เช็กลิสต์" (bundles / museum / perfection / npc)
   crops.js              หน้า "ปลูกพืช"
   guide.js              รายการ “ใช้ทำอะไร” แบบกางหุบ (หน้าข้อมูล) + modal ในการ์ดก่อสร้าง
+  shops.js              ราคาสินค้าแต่ละร้าน (หน้าข้อมูล)
   builder.js            หน้า "ก่อสร้าง"
   database.js           หน้า "ข้อมูล" (fish / npc / settings)
   fx.js                 เอฟเฟกต์อนุภาคตามฤดู/อากาศ (กลีบซากุระ, หิ่งห้อย, ใบไม้, หิมะ, ฝน)
   app.js                hash router, Date Bar, Tab Bar, ธีมสีตามฤดู/อากาศ (data-theme-* บน <body>)
 data/                   ข้อมูลเกมที่แปลงแล้ว (window.SDV.*) — ดู data/README.md
   uses.js               คำอธิบาย “ใช้ทำอะไร” (เขียนมือ แก้ได้)
+  shops.js              ร้านค้าและราคา (เขียนมือ แก้ได้ รูปแบบอยู่หัวไฟล์)
   wiki.js               แผนที่รูปจริงจาก Wiki (window.SDV_WIKI: กลุ่ม → คีย์ → path) — สร้างโดยสคริปต์ อย่าแก้มือ
   item-images.js        แผนที่รูปที่เสริมจากชุดข้อมูล (window.SDV_IMG) — สร้างโดยสคริปต์ อย่าแก้มือ
 assets/                 ไฟล์ภาพที่โหลดจากแคช Service Worker
@@ -80,7 +82,7 @@ assets/                 ไฟล์ภาพที่โหลดจากแ�
   ui/                   กรอบไม้/กระดาษ/ปุ่มไม้/ปุ่มทอง/ริบบิ้น (9-slice PNG), ปุ่มลูกศร
   ic/                   ไอคอน pixel art (ฤดู, แท็บ, ปลา, ดาว, หัวใจ, ของขวัญ, Junimo, ฯลฯ)
   wiki/i/               รูปจริงจาก Stardew Valley Wiki 336 ไฟล์ (NPC 34, พืช 47, ปลา 72, อาคาร 25, ของพิพิธภัณฑ์ 95, ไอเทมในบันเดิล 119 รายการ)
-  items/                รูปไอเทม/สัตว์ 290 ไฟล์จาก stardew-valley-data (เฉพาะที่ไม่มีใน wiki/i)
+  items/                รูปไอเทม/สัตว์ 516 ไฟล์จาก stardew-valley-data (เฉพาะที่ไม่มีใน wiki/i)
   wiki/manifest.json    ที่มา/URL/ขนาดของรูป Wiki แต่ละไฟล์ (สำหรับตรวจสอบที่มา)
 assets-src/             ไฟล์ต้นฉบับภาพ (sprite sheet / ฉากฟาร์ม) ที่ผู้ใช้ออกแบบไว้
 icons/                  ไอคอนแอป (PNG หลายขนาด) + โลโก้หัวแอป

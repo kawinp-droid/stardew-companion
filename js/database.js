@@ -10,6 +10,7 @@
     { id: 'fish', label: 'ปลาทั้งหมด', ic: 'fish' },
     { id: 'npc', label: 'ชาวเมือง', ic: 'heart' },
     { id: 'guide', label: 'ใช้ทำอะไร', emoji: '🧰' },
+    { id: 'shops', label: 'ร้านค้า', emoji: '🏪' },
     { id: 'cloud', label: 'เซฟ', emoji: '☁️' },
     { id: 'settings', label: 'ตั้งค่า', emoji: '⚙️' },
   ];
@@ -157,6 +158,7 @@
     if (sub === 'fish') body = fishHtml();
     else if (sub === 'npc') body = npcHtml();
     else if (sub === 'guide') body = window.Guide.html();
+    else if (sub === 'shops') body = window.Shops.html();
     else if (sub === 'cloud') body = window.CloudUI.html();
     else body = settingsHtml();
     root.innerHTML = subnav + '<div class="subbody">' + body + '</div>';
@@ -188,6 +190,7 @@
       if (ns) ns.addEventListener('input', () => { ui.npcQuery = ns.value; paint(); refocus('#npc-db-search'); });
     }
     if (sub === 'guide') window.Guide.bind(root);
+    if (sub === 'shops') window.Shops.bind(root);
     if (sub === 'cloud') window.CloudUI.bind(root);
     if (sub === 'settings') {
       const dl = root.querySelector('#export-download');

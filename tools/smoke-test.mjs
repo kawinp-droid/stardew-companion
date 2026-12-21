@@ -9,7 +9,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA = ['meta', 'npcs', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'uses', 'perfection', 'calendar'];
+const DATA = ['meta', 'npcs', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'uses', 'shops', 'perfection', 'calendar'];
 
 // ---------- minimal browser-ish environment ----------
 const storage = new Map();
@@ -34,6 +34,8 @@ load('js/logic.js');
 load('js/store.js');
 load('js/ui.js');
 load('js/guide.js');
+load('data/item-images.js');
+load('js/shops.js');
 
 const { Logic: L, Store, SDV } = sandbox;
 const results = [];
@@ -324,7 +326,6 @@ Store.setCounter(shipCat.id, 0);
 check('after clearing the old count only ticks are counted', L.perfCategoryDone(shipCat) === 1);
 
 // ---------- รูปของในหน้า Perfection ----------
-load('data/item-images.js');
 const noImg = ['shipped', 'cooking', 'crafting', 'fish'].flatMap((s) => L.perfNameList(s)).filter((n) => !sandbox.UI.wimg('item', n));
 check('every shipped/cooking/crafting/fish entry has an image', noImg.length === 0, noImg.join(', '));
 check('every animal and its products have an image', SDV.animals.every((a) => sandbox.UI.wimg('animal', a.img) && [a.raw, a.rawLarge, a.good, a.goodLarge].filter(Boolean).every((p) => sandbox.UI.wimg('item', p.name))));
@@ -459,6 +460,28 @@ Store.resetAll();
   check('uses: no name listed twice', new Set(named).size === named.length);
   check('uses: every row says what it does', items.every((i) => i.d && i.d.length));
   check('uses: Mill turns wheat into flour', /Wheat Flour/.test(sandbox.Guide.dialogHtml('mill')) && /data-use-card="mill"/.test(sandbox.Guide.buildingHtml('mill')) && /mill/.test(sandbox.Guide.html()));
+}
+
+// ---------- shops ----------
+{
+  const S = sandbox.Shops;
+  const all = S.list.flatMap((s) => s.groups.flatMap((g) => g.i.map((it) => ({ shop: s.id, it }))));
+  const find = (shop, name, recipe) => all.find((x) => x.shop === shop && x.it.name === name && !!x.it.o.r === !!recipe).it;
+  check('shops: every row has a price', all.every(({ it }) => (Array.isArray(it.price) ? it.price : [it.price]).every((p) => typeof p === 'string' || p > 0)));
+  check('shops: no repeated row in a shop', new Set(all.map(({ shop, it }) => shop + it.name + !!it.o.r)).size === all.length);
+  const diff = all.filter(({ shop, it }) => ['pierre', 'oasis'].includes(shop) && it.o.d == null).filter(({ it }) => { const c = SDV.crops.find((x) => x.seedName === it.name); return c && c.seedCost !== it.price; });
+  check('shops: seed prices match the crop planner', diff.length === 0, diff.map((x) => x.it.name + ' ' + x.it.price).join());
+  const wrongSeason = all.filter(({ it }) => it.o.s).filter(({ it }) => { const c = SDV.crops.find((x) => x.seedName === it.name); return !c || c.seasons.slice().sort().join() !== it.o.s.split(' ').sort().join(); });
+  check('shops: seed seasons match the crop planner', wrongSeason.length === 0, wrongSeason.map((x) => x.it.name).join());
+  const sold = SDV.shops.flatMap((s) => s.groups.flatMap((g) => g.i)).filter((x) => x.b).map((x) => x.b);
+  check('shops: every building sold once', sold.length === SDV.buildings.length && new Set(sold).size === sold.length, sold.length);
+  const mon = { year: 1, season: 'spring', day: 1, weather: 'sunny' };
+  check('shops: season / year / weekday filter', S.sellsToday(find('pierre', 'Parsnip Seeds'), mon) && !S.sellsToday(find('pierre', 'Melon Seeds'), mon) && !S.sellsToday(find('pierre', 'Garlic Seeds'), mon) && S.sellsToday(find('krobus', 'Slime'), mon) && !S.sellsToday(find('krobus', 'Bat Wing'), mon));
+  const shop = (id) => S.list.find((s) => s.id === id);
+  check('shops: odd / even / last-day goods', S.sellsToday(find('desert-trader', 'Magic Cowboy Hat'), mon) && !S.sellsToday(find('desert-trader', 'Magic Turban'), mon) && !S.sellsToday(find('island-trader', 'Galaxy Soul'), mon) && !S.sellsToday(find('pierre', 'Speed-Gro'), mon));
+  check('shops: Bookseller hidden outside his days', S.closedToday(S.list.find((s) => s.id === 'bookseller'), mon) && !S.closedToday(S.list.find((s) => s.id === 'bookseller'), { ...mon, day: L.booksellerInfo(mon).candidates[0] }));
+  check('shops: page renders', (S.html().match(/data-shop=/g) || []).length === SDV.shops.length);
+  check('shops: closed days', S.closedToday(shop('marnie'), mon) && !S.closedToday(shop('pierre'), mon) && S.closedToday(shop('robin'), { ...mon, day: 2 }) && !S.closedToday(shop('robin'), { ...mon, day: 2, weather: 'rainy' }));
 }
 
 // ---------- summary ----------
