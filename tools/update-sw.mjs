@@ -14,15 +14,15 @@ const assets = [
   './index.html',
   './manifest.webmanifest',
   './css/style.css',
-  ...['logic', 'store', 'ui', 'cloud', 'cloud-ui', 'dashboard', 'checklists', 'crops', 'guide', 'shops', 'builder', 'database', 'fx', 'app'].map((n) => `./js/${n}.js`),
-  ...['meta', 'npcs', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'uses', 'shops', 'perfection', 'calendar', 'wiki', 'item-images'].map((n) => `./data/${n}.js`),
+  ...['logic', 'store', 'ui', 'cloud', 'cloud-ui', 'dashboard', 'checklists', 'crops', 'guide', 'shops', 'schedule', 'builder', 'database', 'fx', 'app'].map((n) => `./js/${n}.js`),
+  ...['meta', 'npcs', 'schedules', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'uses', 'shops', 'perfection', 'calendar', 'wiki', 'item-images', 'game-images'].map((n) => `./data/${n}.js`),
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/logo.jpg',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
 ];
-for (const sub of ['bg', 'ui', 'ic', 'wiki/i', 'items']) {
+for (const sub of ['bg', 'ui', 'ic', 'wiki/i', 'items', 'game']) {
   const dir = path.join(ROOT, 'assets', ...sub.split('/'));
   if (!existsSync(dir)) continue;
   for (const f of readdirSync(dir).sort()) assets.push(`./assets/${sub}/${f}`);

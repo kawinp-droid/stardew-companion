@@ -463,6 +463,18 @@ html:has(.use-dlg[open]) { overflow: hidden; }
 .use-dlg .use-list { font-size: 15.5px; gap: 6px; }
 .use-dlg .use-io-row { font-size: 15px; }
 .use-dlg .use-io-note { font-size: 13.5px; }
+.sch-h { margin: 18px 0 6px; font-size: 16px; color: var(--gold); }
+.sch-today { padding: 10px 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.2); }
+.sch { list-style: none; margin: 0; padding: 0; }
+.sch li { display: flex; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line-soft); font-size: 15px; line-height: 1.45; }
+.sch li:first-child { border-top: 0; }
+.sch-t { flex: none; width: 46px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+.sch-p { min-width: 0; }
+.sch-spot::before, .sch-act::before { content: ' · '; }
+.sch-act { color: var(--muted); }
+.sch-alt { display: block; font-size: 13.5px; color: var(--muted); }
+.sch-cond { margin: 10px 0 4px; font-size: 14px; font-weight: 700; color: #ffd98a; }
+.sch-today > .sch-cond:first-child, .use-body > .sch-cond:first-child { margin-top: 0; }
 .shop-info { margin: 0 2px 4px; }
 .shop-group { margin: 12px 2px 2px; font-size: 13px; color: var(--gold); }
 .shop-list { list-style: none; margin: 0; padding: 0; }

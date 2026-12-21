@@ -1,7 +1,7 @@
 /* Service Worker — แคชทุกไฟล์ไว้ใช้แบบออฟไลน์ (cache-first)
  * เวลาแก้ไขไฟล์ในแอป ให้เปลี่ยนเลข CACHE_VERSION ด้านล่างเพื่อให้เครื่องผู้ใช้โหลดเวอร์ชันใหม่ */
-const CACHE_VERSION = 'v9';
-const IMG_VERSION = 'c93bd299';
+const CACHE_VERSION = 'v10';
+const IMG_VERSION = '43cb6e97';
 const IMG_CACHE = 'sdv-companion-img-' + IMG_VERSION;
 const CACHE = 'sdv-companion-' + CACHE_VERSION;
 
@@ -20,12 +20,14 @@ const ASSETS = [
   './js/crops.js',
   './js/guide.js',
   './js/shops.js',
+  './js/schedule.js',
   './js/builder.js',
   './js/database.js',
   './js/fx.js',
   './js/app.js',
   './data/meta.js',
   './data/npcs.js',
+  './data/schedules.js',
   './data/crops.js',
   './data/fish.js',
   './data/bundles.js',
@@ -38,6 +40,7 @@ const ASSETS = [
   './data/calendar.js',
   './data/wiki.js',
   './data/item-images.js',
+  './data/game-images.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/logo.jpg',
@@ -945,6 +948,44 @@ const ASSETS = [
   './assets/items/work-boots.png',
   './assets/items/worm-bin.png',
   './assets/items/yam-seeds.png',
+  './assets/game/axe.png',
+  './assets/game/basilisk-paw.png',
+  './assets/game/book-of-mysteries.png',
+  './assets/game/broken-glasses.png',
+  './assets/game/cat.png',
+  './assets/game/deluxe-fish-tank.png',
+  './assets/game/dragon-tooth.png',
+  './assets/game/driftwood.png',
+  './assets/game/fairy-box.png',
+  './assets/game/frog-egg.png',
+  './assets/game/furniture-catalogue.png',
+  './assets/game/geode.png',
+  './assets/game/gold.png',
+  './assets/game/golden-scythe.png',
+  './assets/game/hoe.png',
+  './assets/game/iridium-scythe.png',
+  './assets/game/jack-be-nimble-jack-be-thick.png',
+  './assets/game/jewels-of-the-sea.png',
+  './assets/game/mini-fridge.png',
+  './assets/game/mystery-box.png',
+  './assets/game/oak-chair.png',
+  './assets/game/pan.png',
+  './assets/game/parrot-egg.png',
+  './assets/game/pickaxe.png',
+  './assets/game/pina-colada.png',
+  './assets/game/scythe.png',
+  './assets/game/soggy-newspaper.png',
+  './assets/game/stardrop-tea.png',
+  './assets/game/telephone.png',
+  './assets/game/trash-can.png',
+  './assets/game/trash.png',
+  './assets/game/tree-maple.png',
+  './assets/game/tree-mystic.png',
+  './assets/game/tree-oak.png',
+  './assets/game/tree-pine.png',
+  './assets/game/turtle.png',
+  './assets/game/watering-can.png',
+  './assets/game/workbench.png',
 ];
 
 const isImage = (url) => url.indexOf('/assets/') !== -1;

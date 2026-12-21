@@ -36,9 +36,11 @@
    */
   /** รูปที่ไม่มีใน wiki group 'item' → ชุดรูปจากชุดข้อมูล แล้วค่อยยืมรูปพืช/ปลา/พิพิธภัณฑ์ */
   function itemImage(group, key) {
+    const w = window.SDV_WIKI;
+    const alias = group === 'item' && window.SDV_IMG_ALIAS && window.SDV_IMG_ALIAS[key];
+    if (alias) return (w && w.item && w.item[alias]) || itemImage(group, alias);
     const own = window.SDV_IMG && window.SDV_IMG[group];
     if (own && own[key]) return own[key];
-    const w = window.SDV_WIKI;
     if (group !== 'item' || !w) return '';
     const g = ['crop', 'fish', 'museum'].find((n) => w[n] && w[n][key]);
     return g ? w[g][key] : '';

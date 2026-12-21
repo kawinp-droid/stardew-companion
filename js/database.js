@@ -98,6 +98,7 @@
           '<div class="npc-bday' + (x.days === 0 ? ' today' : '') + '">🎂 ' + E(L.birthdayText(n.birthday)) + '<span>' + E(L.countdownText(x.days)) + '</span></div></div>' +
         '<div class="label-sm">❤️ ชอบที่สุด (Loved)</div><div class="chips">' + (n.loves || []).map((g) => '<span class="chip love-chip">' + E(g) + '</span>').join('') + '</div>' +
         '<div class="label-sm">💚 ชอบ (Liked)</div><div class="chips">' + (n.likes || []).map((g) => '<span class="chip">' + E(g) + '</span>').join('') + '</div>' +
+        '<button type="button" class="btn ghost use-more" data-npc-card="' + E(n.id) + '" aria-haspopup="dialog">🕒 เวลาไหนอยู่ตรงไหน</button>' +
       '</div>';
     }).join('');
     return '<div class="search-wrap"><input type="search" id="npc-db-search" class="search-input" placeholder="ค้นหาชื่อชาวเมือง…" value="' + E(ui.npcQuery) + '" data-focus-id="npc-db-search" autocomplete="off"></div>' +
@@ -188,6 +189,7 @@
     if (sub === 'npc') {
       const ns = root.querySelector('#npc-db-search');
       if (ns) ns.addEventListener('input', () => { ui.npcQuery = ns.value; paint(); refocus('#npc-db-search'); });
+      window.Schedule.bindCards(root);
     }
     if (sub === 'guide') window.Guide.bind(root);
     if (sub === 'shops') window.Shops.bind(root);

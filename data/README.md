@@ -26,6 +26,8 @@
 | `calendar.js` | `SDV.calendar` | 4 ฤดู | เทศกาล, วันที่ Bookseller *มีโอกาส* มา (เกมสุ่ม 2 วันต่อเซฟ), อีเวนต์ตามฤดู (Salmonberry, Blackberry) |
 | `wiki.js` | `SDV_WIKI` | 392 รายการ (336 ไฟล์) | แผนที่รูปจริงจาก Stardew Valley Wiki: กลุ่ม `npc` 34 · `crop` 47 · `fish` 72 · `building` 25 · `museum` 95 · `item` 119 → path `assets/wiki/i/...` (สร้างโดย `tools/fetch-wiki-assets.mjs`; ภาพ © ConcernedApe ใช้ส่วนตัว/ออฟไลน์) |
 | `item-images.js` | `SDV_IMG` | 505 ไอเทม + 11 สัตว์ | รูปเสริมใน `assets/items/` สำหรับชื่อที่ไม่มีใน `wiki.js` (สร้างโดย `tools/fetch-dataset-images.mjs`) |
+| `game-images.js` | `SDV_IMG` (ต่อเพิ่ม), `SDV_IMG_ALIAS` | 38 รูป | ตัดจากไฟล์เกมด้วย `tools/extract-game-images.py` สำหรับชื่อที่สองชุดข้างบนไม่มี |
+| `schedules.js` | `SDV.schedules` | 32 ชุด 403 ตาราง | เวลาและสถานที่ของชาวเมือง อ่านจากไฟล์เกม 1.6.15 ด้วย `tools/build-schedules.py` |
 
 ## วิธีสร้างใหม่
 

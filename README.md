@@ -77,12 +77,15 @@ data/                   ข้อมูลเกมที่แปลงแล�
   shops.js              ร้านค้าและราคา (เขียนมือ แก้ได้ รูปแบบอยู่หัวไฟล์)
   wiki.js               แผนที่รูปจริงจาก Wiki (window.SDV_WIKI: กลุ่ม → คีย์ → path) — สร้างโดยสคริปต์ อย่าแก้มือ
   item-images.js        แผนที่รูปที่เสริมจากชุดข้อมูล (window.SDV_IMG) — สร้างโดยสคริปต์ อย่าแก้มือ
+  game-images.js        รูปที่ตัดจากไฟล์เกม + ชื่อรวม (ต่อเข้า SDV_IMG) — สร้างโดยสคริปต์
+  schedules.js          ตารางเวลาชาวเมือง (SDV.schedules) — สร้างโดยสคริปต์
 assets/                 ไฟล์ภาพที่โหลดจากแคช Service Worker
   bg/                   ภาพพื้นหลังฤดู 4 ภาพ (1280×720 JPG) สำหรับฉาก hero
   ui/                   กรอบไม้/กระดาษ/ปุ่มไม้/ปุ่มทอง/ริบบิ้น (9-slice PNG), ปุ่มลูกศร
   ic/                   ไอคอน pixel art (ฤดู, แท็บ, ปลา, ดาว, หัวใจ, ของขวัญ, Junimo, ฯลฯ)
   wiki/i/               รูปจริงจาก Stardew Valley Wiki 336 ไฟล์ (NPC 34, พืช 47, ปลา 72, อาคาร 25, ของพิพิธภัณฑ์ 95, ไอเทมในบันเดิล 119 รายการ)
   items/                รูปไอเทม/สัตว์ 516 ไฟล์จาก stardew-valley-data (เฉพาะที่ไม่มีใน wiki/i)
+  game/                 รูป 38 ไฟล์ที่ตัดจากไฟล์เกมในเครื่อง (ภาพเป็นของ ConcernedApe)
   wiki/manifest.json    ที่มา/URL/ขนาดของรูป Wiki แต่ละไฟล์ (สำหรับตรวจสอบที่มา)
 assets-src/             ไฟล์ต้นฉบับภาพ (sprite sheet / ฉากฟาร์ม) ที่ผู้ใช้ออกแบบไว้
 icons/                  ไอคอนแอป (PNG หลายขนาด) + โลโก้หัวแอป
@@ -178,6 +181,8 @@ node tools/update-sw.mjs v5                # เพิ่ม/อัปรูป�
 
 ```bash
 node tools/fetch-dataset-images.mjs <source-dir>   # → assets/items/*.png + data/item-images.js
+python tools/build-schedules.py "<โฟลเดอร์เกม>"      # → data/schedules.js (อ่านไฟล์เกมอย่างเดียว)
+python tools/extract-game-images.py "<โฟลเดอร์เกม>"  # → assets/game/*.png + data/game-images.js
 node tools/update-sw.mjs v5
 ```
 

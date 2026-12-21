@@ -22,6 +22,8 @@ index.html
  │       buildings.js, perfection.js, animals.js, calendar.js  → ผูกกับ window.SDV.*
  ├─ data/wiki.js      → window.SDV_WIKI (กลุ่ม → คีย์ → path ของรูปจริงใน assets/wiki/i/)
  ├─ data/item-images.js → window.SDV_IMG ({ item, animal } → รูปเสริมใน assets/items/)
+ ├─ data/game-images.js → ต่อเพิ่มใน SDV_IMG.item + SDV_IMG_ALIAS (รูปใน assets/game/)
+ ├─ data/schedules.js → SDV.schedules (ใช้โดย js/schedule.js)
  ├─ js/logic.js      → window.Logic   (ตรรกะเกมล้วน ไม่แตะ DOM)
  ├─ js/store.js      → window.Store   (สถานะ + localStorage + event emitter)
  ├─ js/ui.js         → window.UI      (toast, progress bar, empty state, ico/wimg)
@@ -289,7 +291,7 @@ silverRoll = min(0.75, 2·goldRoll)
 - `manifest.webmanifest`: `start_url: "./"`, `scope: "./"`, `display: "standalone"`, `theme_color`/`background_color` `#0d1815`, ไอคอน 192/512 (any + maskable)
 - `index.html` มี `apple-touch-icon`, `theme-color`, `apple-mobile-web-app-*`
 - `sw.js`:
-  - `CACHE_VERSION` (ปัจจุบัน `v9`) → ชื่อ cache `sdv-companion-v9`, `ASSETS` มี 939 ไฟล์ (รวม `assets/**` ทั้งหมด รวม `assets/wiki/i/` 336 รูป, `assets/items/` 516 รูป); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v5` (ระบุเลขเวอร์ชันใหม่) เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน; สคริปต์จะไล่ไฟล์ใน `assets/{bg,ui,ic,wiki/i,items}/` ให้อัตโนมัติ
+  - `CACHE_VERSION` (ปัจจุบัน `v10`) → ชื่อ cache `sdv-companion-v10`, `ASSETS` มี 980 ไฟล์ (รวม `assets/**` ทั้งหมด รวม `assets/wiki/i/` 336 รูป, `assets/items/` 516 รูป); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v5` (ระบุเลขเวอร์ชันใหม่) เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน; สคริปต์จะไล่ไฟล์ใน `assets/{bg,ui,ic,wiki/i,items}/` ให้อัตโนมัติ
   - `install`: `cache.addAll(ASSETS)` (ทุกไฟล์ของแอปแบบ relative) → `skipWaiting()`
   - `activate`: ลบ cache เวอร์ชันเก่าที่ขึ้นต้น `sdv-companion-` → `clients.claim()`
   - `fetch`: cache-first (จับกับ `ignoreSearch`) → ถ้าไม่มีค่อย fetch แล้วเก็บเข้า cache; ถ้าออฟไลน์และเป็นการ navigate จะ fallback เป็น `index.html`

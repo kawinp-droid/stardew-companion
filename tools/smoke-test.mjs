@@ -9,7 +9,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA = ['meta', 'npcs', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'uses', 'shops', 'perfection', 'calendar'];
+const DATA = ['meta', 'npcs', 'schedules', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'uses', 'shops', 'perfection', 'calendar'];
 
 // ---------- minimal browser-ish environment ----------
 const storage = new Map();
@@ -35,7 +35,9 @@ load('js/store.js');
 load('js/ui.js');
 load('js/guide.js');
 load('data/item-images.js');
+load('data/game-images.js');
 load('js/shops.js');
+load('js/schedule.js');
 
 const { Logic: L, Store, SDV } = sandbox;
 const results = [];
@@ -44,6 +46,30 @@ function check(name, cond, detail) {
   if (!cond) console.error('  ✗ ' + name + (detail !== undefined ? '  → ' + JSON.stringify(detail) : ''));
 }
 function near(a, b, eps = 1e-6) { return Math.abs(a - b) <= eps; }
+
+// ---------- ตารางเดินของชาวเมือง ----------
+{
+  const S = SDV.schedules.npc;
+  const go = (id, season, day, weather, year) => sandbox.Schedule.forDate(S[id], { season, day, weather: weather || 'sunny', year: year || 1 });
+  const where = (r) => r.steps.map((x) => x[0] + ' ' + (x[1] < 0 ? 'bed' : SDV.schedules.places[x[1]].join('/'))).join('|');
+  const ids = Object.keys(S);
+  let bad = '';
+  for (const id of ids) for (const season of ['spring', 'summer', 'fall', 'winter']) for (let day = 1; day <= 28; day++) for (const w of ['sunny', 'rainy']) {
+    const r = go(id, season, day, w);
+    if (!r.length || r.some((v) => v.steps.some((x) => !Array.isArray(x) || !(x[1] < SDV.schedules.places.length) || x[0] > 2600))) bad = bad || [id, season, day, w].join(' ');
+    if (r.some((v, i) => v.steps.some((x, j) => j && x[0] < v.steps[j - 1][0]))) bad = bad || 'order ' + [id, season, day, w].join(' ');
+  }
+  check('schedule: every villager resolves on every day', !bad, bad);
+  check('schedule: npc without schedule = wizard, dwarf, krobus', SDV.npcs.filter((n) => !S[n.id]).map((n) => n.id).sort().join() === 'dwarf,krobus,wizard');
+  check('schedule: Wed follows Tue for Penny', where(go('penny', 'spring', 2)[0]) === where(go('penny', 'spring', 3)[0]) && /พิพิธภัณฑ์/.test(where(go('penny', 'spring', 2)[0])));
+  check('schedule: fixed date beats rain', /คลินิก/.test(where(go('pam', 'spring', 25, 'rainy')[0])));
+  check('schedule: rain has two versions for Penny', go('penny', 'spring', 4, 'rainy').length === 2);
+  check('schedule: Pam changes after the bus', go('pam', 'spring', 1).length === 2 && /ป้ายรถบัส/.test(where(go('pam', 'spring', 1)[0])));
+  check('schedule: hearts branch on day 9 for Penny', go('penny', 'spring', 9).length > 1);
+  check('schedule: Desert Festival', /ทะเลทราย/.test(where(go('penny', 'spring', 16)[0])));
+  Store.setPref && SDV.npcs.forEach((n) => { const h = sandbox.Schedule.dialogHtml(n.id); if (/undefined|NaN|\[object/.test(h)) bad = n.id; });
+  check('schedule: dialogs render', !bad, bad);
+}
 
 // ---------- data integrity ----------
 check('npcs = 34', SDV.npcs.length === 34, SDV.npcs.length);
@@ -332,7 +358,18 @@ check('every animal and its products have an image', SDV.animals.every((a) => sa
 const imgPaths = Object.values(sandbox.SDV_IMG).flatMap((g) => Object.values(g));
 check('item images exist and are all cached by sw.js', swText.includes("'./data/item-images.js'") && swText.includes("'./data/animals.js'") &&
   imgPaths.every((p) => fs.existsSync(path.join(ROOT, p)) && swText.includes("'./" + p + "'")));
+check('no stray files in assets/game/', fs.readdirSync(path.join(ROOT, 'assets/game')).every((f) => imgPaths.includes('assets/game/' + f)));
 check('no stray files in assets/items/', fs.readdirSync(path.join(ROOT, 'assets/items')).every((f) => imgPaths.includes('assets/items/' + f)));
+
+// ---------- รูปในหน้าอื่น ----------
+const hasImg = (n) => !!sandbox.UI.wimg('item', n);
+const giftNoImg = [...new Set(SDV.npcs.flatMap((n) => (n.loves || []).concat(n.likes || [])))].filter((n) => !hasImg(n));
+check('every named gift has an image', giftNoImg.length === 0, giftNoImg.join(', '));
+const guideNoImg = [...new Set(SDV.uses.flatMap((g) => g.items.flatMap((x) => [].concat(x.n || []).concat((x.io || []).flatMap((r) => r.slice(0, 2))))))].filter((n) => !hasImg(n));
+check('every item in the guide has an image', guideNoImg.length === 0, guideNoImg.join(', '));
+const shopNoImg = SDV.shops.flatMap((s) => s.groups.flatMap((g) => g.i)).filter(Array.isArray).map((r) => (r[2] && r[2].img) || r[0]).filter((n) => !hasImg(n) && !SDV.crops.some((c) => c.seedName === n));
+check('every shop row has an image', shopNoImg.length === 0, shopNoImg.join(', '));
+check('wednesday/friday 6-heart days are listed', ['alex', 'haley', 'elliott'].every((id) => sandbox.Schedule.dialogHtml(id).includes('6 หัวใจ')));
 
 // ---------- ของแปรรูป ----------
 const cropBy = (n) => SDV.crops.find((c) => c.name === n);

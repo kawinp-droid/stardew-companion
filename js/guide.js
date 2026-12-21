@@ -100,7 +100,7 @@
   }
 
   let dlg = null; // อยู่นอก #view จึงไม่หายตอนวาดหน้าใหม่
-  function openDialog(id) {
+  function openDialog(html) {
     if (!dlg) {
       dlg = document.createElement('dialog');
       dlg.className = 'use-dlg';
@@ -109,13 +109,15 @@
       window.addEventListener('hashchange', () => { if (dlg.open) dlg.close(); });
       document.body.appendChild(dlg);
     }
-    dlg.innerHTML = dialogHtml(id);
+    dlg.innerHTML = html;
     dlg.showModal();
     dlg.scrollTop = 0;
   }
-  function bindCards(root) {
-    root.querySelectorAll('[data-use-card]').forEach((b) => b.addEventListener('click', () => openDialog(b.dataset.useCard)));
+  /** ปุ่มที่มี attr → เปิดหน้าต่างรายละเอียดจาก build(ค่าของ attr) */
+  function bindDialog(root, attr, build) {
+    root.querySelectorAll('[' + attr + ']').forEach((b) => b.addEventListener('click', () => openDialog(build(b.getAttribute(attr)))));
   }
+  const bindCards = (root) => bindDialog(root, 'data-use-card', dialogHtml);
 
-  window.Guide = { html, bind, buildingHtml, dialogHtml, bindCards };
+  window.Guide = { html, bind, buildingHtml, dialogHtml, bindCards, bindDialog };
 })();
