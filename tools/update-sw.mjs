@@ -14,14 +14,14 @@ const assets = [
   './manifest.webmanifest',
   './css/style.css',
   ...['logic', 'store', 'ui', 'dashboard', 'checklists', 'crops', 'builder', 'database', 'fx', 'app'].map((n) => `./js/${n}.js`),
-  ...['meta', 'npcs', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'perfection', 'calendar', 'wiki'].map((n) => `./data/${n}.js`),
+  ...['meta', 'npcs', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'perfection', 'calendar', 'wiki', 'item-images'].map((n) => `./data/${n}.js`),
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/logo.jpg',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
 ];
-for (const sub of ['bg', 'ui', 'ic', 'wiki/i']) {
+for (const sub of ['bg', 'ui', 'ic', 'wiki/i', 'items']) {
   const dir = path.join(ROOT, 'assets', ...sub.split('/'));
   if (!existsSync(dir)) continue;
   for (const f of readdirSync(dir).sort()) assets.push(`./assets/${sub}/${f}`);

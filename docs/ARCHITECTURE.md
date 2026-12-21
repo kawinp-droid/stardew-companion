@@ -19,8 +19,9 @@
 ```
 index.html
  ├─ data/meta.js, npcs.js, crops.js, fish.js, bundles.js, museum.js,
- │       buildings.js, perfection.js, calendar.js     → ผูกกับ window.SDV.*
+ │       buildings.js, perfection.js, animals.js, calendar.js  → ผูกกับ window.SDV.*
  ├─ data/wiki.js      → window.SDV_WIKI (กลุ่ม → คีย์ → path ของรูปจริงใน assets/wiki/i/)
+ ├─ data/item-images.js → window.SDV_IMG ({ item, animal } → รูปเสริมใน assets/items/)
  ├─ js/logic.js      → window.Logic   (ตรรกะเกมล้วน ไม่แตะ DOM)
  ├─ js/store.js      → window.Store   (สถานะ + localStorage + event emitter)
  ├─ js/ui.js         → window.UI      (toast, progress bar, empty state, ico/wimg)
@@ -110,11 +111,16 @@ index.html
 
 ### `SDV.perfection`
 ```js
-{ categories: [{ id, name, nameTh, kind: 'counter'|'list', source: 'cooking'|'crafting'|'fish'|null,
+{ categories: [{ id, name, nameTh, kind: 'counter'|'list', source: 'cooking'|'crafting'|'fish'|'shipped'|null,
                  count, weight, emoji }],
   cooking: [string],   // 81 สูตร
-  crafting: [string] } // 149 สูตร (ไม่รวม Wedding Ring)
+  crafting: [string],  // 149 สูตร (ไม่รวม Wedding Ring)
+  shipped: [string] }  // 154 ชนิดที่ต้องส่งขาย (แปลง id → ชื่อใน tools/shipped-items.mjs)
 ```
+
+### `SDV.animals`
+สัตว์ 11 ชนิด เขียนมือใน `tools/build-data.mjs` (ราคาซื้อในชุดข้อมูลต้นทางเป็นครึ่งหนึ่งของราคาจริง จึงไม่ใช้)
+ฟิลด์หลัก: `price` (`null` = ซื้อไม่ได้), `mature`, `every` (ทุกกี่วัน), `raw`/`good` และ `rawLarge`/`goodLarge` (ของสด/ของแปรรูป), `noWinter`, `noRancher`
 
 ### `SDV.calendar`
 ```js
@@ -139,7 +145,10 @@ index.html
     hideDoneBundles: false,
     cropFert: 'none',          // 'none'|'basic'|'quality'|'deluxe'|'speedgro'|'deluxespeedgro'|'hyperspeedgro'
     cropLevel: 5,              // 0..10
-    cropTiller: false,
+    cropTiller: false,         // เวอร์ชันเก่า — ใช้เมื่อยังไม่มี farmProf
+    farmProf: 'none',          // 'none'|'tiller'|'artisan'|'rancher'
+    cropSell: 'raw',           // 'raw'|'best'|'keg'|'jar'|'dehydrator'
+    animalSell: 'best', animalLarge: false, animalHay: false,
     cropHideNotFit: true,
     builder: { [buildingId]: quantity }
   }
@@ -156,7 +165,7 @@ index.html
 | Perfection (นับจำนวน) | เก็บใน `counters` แทน | `counters['farmer-level'] = 50` |
 
 - รายการที่ **ไม่ติ๊ก** จะถูกลบออกจาก object (ไม่เก็บ `false`)
-- Perfection หมวด `produce-forage-shipped` ไม่มีรายชื่อไอเทมครบในชุดข้อมูล จึงเป็นแบบ `counter` (นับจำนวนชนิดที่ส่งแล้ว)
+- Perfection หมวด `produce-forage-shipped` เคยเป็น `counter` ตอนนี้เป็น `list` 154 ชนิด — ตัวเลขเดิมที่ผู้ใช้กรอกไว้ไม่ถูกลบ (`perfLegacyCount`) และนับเป็น `max(จำนวนที่ติ๊ก, ตัวเลขเดิม)` จนกว่าจะกดล้าง
 
 ### API ของ `Store`
 
@@ -213,7 +222,7 @@ silverRoll = min(0.75, 2·goldRoll)
 ```
 (ตรงกับตาราง Wiki: Lv10 ไม่ใส่ปุ๋ย → 1.18795; Deluxe Lv10 → 1.6742375)
 
-### 5.4 วางแผนปลูกพืช (`planCrop(crop, date, { fert, level, tiller })`)
+### 5.4 วางแผนปลูกพืช (`planCrop(crop, date, { fert, level, tiller, artisan, sell })`)
 - **สารเร่งโต** (ใช้ได้อย่างเดียวกับปุ๋ยคุณภาพ): `g = max(1, growDays − ceil(growDays × speed))`
   โดย `speed` = 0.10 (Speed-Gro), 0.25 (Deluxe Speed-Gro), 0.33 (Hyper Speed-Gro) — เป็นการประมาณแบบปัดขึ้น
 - ปลูกได้ถ้า `season ∈ crop.seasons` และ `g ≤ 28 − day`
@@ -225,6 +234,16 @@ silverRoll = min(0.75, 2·goldRoll)
 - `profit = revenue − (seedCost ?? 0)`; `hasSeedCost = seedCost != null`
 - `daysUsed = regrowDays ? (29 − day) : g` (พืชเก็บซ้ำใช้ดินจนถึงสิ้นฤดู), `perDay = profit / daysUsed`
 - วันเก็บเกี่ยว: `firstDay = day + g`, `lastDay = regrowDays ? firstDay + (harvests − 1)·regrowDays : firstDay`
+- **แปรรูป** (`sell`: `raw|best|keg|jar|dehydrator`, `processOptions()`): คิดจากราคาฐาน คุณภาพพืชไม่มีผล; Artisan ×1.4 (ปัดลง)
+  - Wine `3p`, Juice `2.25p`, Jelly/Pickles `2p + 50`, ผลไม้แห้ง `7.5p + 25` ต่อ 5 ผล, Raisins 600 ต่อ 5 ผล
+  - ราคาตายตัว: Pale Ale 300, Beer 200, Green Tea 100, Coffee 150 ต่อ 5 เมล็ด (Coffee ไม่คิดโบนัส Artisan)
+  - `perHarvest = ราคาต่อชิ้น × expectedYield`; พืชที่ทำแบบที่เลือกไม่ได้ใช้ราคาขายสด; `best` แปรรูปเฉพาะเมื่อได้มากกว่าขายสด
+  - ไม่รวมค่าเครื่อง เวลารอเครื่อง และ Cask
+
+### 5.4.1 ปศุสัตว์ (`planAnimal(a, { season, prof, sell, large, hay })`)
+- `perDay = ราคา × จำนวน / every − ค่าหญ้า` (หญ้าแห้ง 50g/วัน ถ้าเปิด); ของสด ×1.2 เมื่อเป็น Rancher (ยกเว้น Truffle), ของแปรรูป ×1.4 เมื่อเป็น Artisan
+- `noWinter` (หมู) ในฤดูหนาวได้ 0 เหลือแต่ค่าหญ้า
+- `payback = ceil(mature + (price + mature × ค่าหญ้า) / กำไรต่อวัน)`
 
 ### 5.5 ความคืบหน้า
 - **บันเดิล**: `bundleCheckedCount(b)` = จำนวน item ที่ติ๊ก; เสร็จเมื่อ `checked ≥ itemsRequired`; `bundleProgress()` รวมทุกบันเดิลและแยกตามห้อง
@@ -245,6 +264,7 @@ silverRoll = min(0.75, 2·goldRoll)
 - Error boundary: ถ้า `Views[tab].render` โยน error จะถูกจับและแสดงการ์ดแจ้งเตือนแทนหน้าจอขาว
 
 ### หน้าย่อย
+- `crops`: พืช (ค่าเริ่มต้น) · `animals`
 - `checklists`: `bundles` (ค่าเริ่มต้น) · `museum` · `perfection` · `npc`
 - `db`: `fish` (ค่าเริ่มต้น) · `npc` · `settings`
 
@@ -253,7 +273,7 @@ silverRoll = min(0.75, 2·goldRoll)
 - `manifest.webmanifest`: `start_url: "./"`, `scope: "./"`, `display: "standalone"`, `theme_color`/`background_color` `#0d1815`, ไอคอน 192/512 (any + maskable)
 - `index.html` มี `apple-touch-icon`, `theme-color`, `apple-mobile-web-app-*`
 - `sw.js`:
-  - `CACHE_VERSION` (ปัจจุบัน `v3`) → ชื่อ cache `sdv-companion-v3`, `ASSETS` มี 415 ไฟล์ (รวม `assets/**` ทั้งหมด รวม `assets/wiki/i/` 336 รูป และ `data/wiki.js`); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v4` (ระบุเลขเวอร์ชันใหม่) เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน; สคริปต์จะไล่ไฟล์ใน `assets/{bg,ui,ic,wiki/i}/` ให้อัตโนมัติ
+  - `CACHE_VERSION` (ปัจจุบัน `v4`) → ชื่อ cache `sdv-companion-v4`, `ASSETS` มี 707 ไฟล์ (รวม `assets/**` ทั้งหมด รวม `assets/wiki/i/` 336 รูป, `assets/items/` 290 รูป); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v5` (ระบุเลขเวอร์ชันใหม่) เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน; สคริปต์จะไล่ไฟล์ใน `assets/{bg,ui,ic,wiki/i,items}/` ให้อัตโนมัติ
   - `install`: `cache.addAll(ASSETS)` (ทุกไฟล์ของแอปแบบ relative) → `skipWaiting()`
   - `activate`: ลบ cache เวอร์ชันเก่าที่ขึ้นต้น `sdv-companion-` → `clients.claim()`
   - `fetch`: cache-first (จับกับ `ignoreSearch`) → ถ้าไม่มีค่อย fetch แล้วเก็บเข้า cache; ถ้าออฟไลน์และเป็นการ navigate จะ fallback เป็น `index.html`
@@ -279,17 +299,14 @@ silverRoll = min(0.75, 2·goldRoll)
 
 | ชุดทดสอบ | คำสั่ง | ครอบคลุม |
 | --- | --- | --- |
-| Smoke test (ไม่ต้องใช้เบราว์เซอร์) | `node tools/smoke-test.mjs` | ความสมบูรณ์ของข้อมูล, weekKey/วันเกิด/อีเวนต์, ตัวกรองปลา, สูตรคุณภาพ/แผนปลูกพืช, ความคืบหน้า bundle/museum/perfection, ของขวัญรายสัปดาห์, export/import/reset — 113 checks (รันใน CI ก่อน deploy) |
+| Smoke test (ไม่ต้องใช้เบราว์เซอร์) | `node tools/smoke-test.mjs` | ความสมบูรณ์ของข้อมูล, weekKey/วันเกิด/อีเวนต์, ตัวกรองปลา, สูตรคุณภาพ/แผนปลูกพืช, ความคืบหน้า bundle/museum/perfection, ของขวัญรายสัปดาห์, export/import/reset — 147 checks (รันใน CI ก่อน deploy) |
 | E2E เบราว์เซอร์ (ไม่ commit ไว้ใน repo) | Playwright + Chrome | คลิกจริงทุกแท็บ, persistence หลัง reload, Service Worker + โหมดออฟไลน์, เปิดผ่าน `file://`, ตรวจไม่มี console error / horizontal overflow, ตรวจ Screenshot |
 
 ## 10. การต่อยอดในอนาคต (ยังไม่ทำ)
 
-- คำนวณของแปรรูป (Keg/Jar/Preserves Jar) และปศุสัตว์
 - ตัวกรองบันเดิลแบบ Remixed / เส้นทาง Joja
-- รายการครบของ "Produce & Forage Shipped" (154 ชนิด) สำหรับ Perfection
 - ตั้งเตือนวันเกิด/เทศกาลผ่าน Notification
 - หลายเซฟ (multi-profile) ในเครื่องเดียว
-- รูปไอเทมครบสำหรับหน้า Perfection (cooking 81 / crafting 149) — ปัจจุบันมีเฉพาะชื่อที่อยู่ในบันเดิล/ของป่า (กลุ่ม `item` 119 รายการ) ส่วนที่เหลือจะไม่มีรูปและแสดงเป็นข้อความเฉย ๆ
 
 ## 11. ชั้นภาพและธีม (Visual / Theme layer)
 
@@ -316,7 +333,7 @@ silverRoll = min(0.75, 2·goldRoll)
   - `--probe` = ตรวจว่ามี/ไม่มีบน Wiki โดยไม่ดาวน์โหลด; `--force` = ดาวน์โหลดใหม่ทั้งหมด (ปกติข้ามไฟล์ที่มีอยู่แล้ว)
 - **การใช้งานใน UI**: `UI.wimg(group, key, cls, size)` → `<img class="wiki-ic ..." src="assets/wiki/i/..." alt="" width height loading="lazy" decoding="async" aria-hidden="true">` หรือ `''` ถ้าไม่มีรูป (ทุกจุดจึงมี fallback เป็น emoji/ข้อความได้)
   - Today (`dashboard.js`): ภาพ NPC ใน `.npc-bday-card`, ภาพปลาใน `.fish-row`, ไอคอนพืชใน `.crop-mini`
-  - เช็กลิสต์ (`checklists.js`): ไอเทมในแถวบันเดิล (`.check-row`), ไทล์พิพิธภัณฑ์ (`.tile` — แทน emoji `.tile-kind` เมื่อมีรูป), ภาพ NPC ใน `.npc-card`; แถว Perfection แสดงรูปเฉพาะชื่อที่มีในกลุ่ม `item`
+  - เช็กลิสต์ (`checklists.js`): ไอเทมในแถวบันเดิล (`.check-row`), ไทล์พิพิธภัณฑ์ (`.tile` — แทน emoji `.tile-kind` เมื่อมีรูป), ภาพ NPC ใน `.npc-card`; แถว Perfection มีรูปครบ (ชื่อที่ไม่มีในกลุ่มของ Wiki ใช้ `SDV_IMG.item`)
   - ปลูกพืช (`crops.js`): ไอคอนพืช 48px ใน `.crop-name` (ทั้งการ์ดปกติและ notfit)
   - ก่อสร้าง (`builder.js`): ภาพอาคาร 64px หน้า `.build-info` (`.wiki-bldg`), รูปวัสดุใน `.mat-tile` และ `.mat-chip`
   - ข้อมูล (`database.js`): ภาพปลาใน `.fish-row`, ภาพ NPC ใน `.npc-ref-card`, ข้อความเครดิตที่มาของภาพในหน้า `settings`

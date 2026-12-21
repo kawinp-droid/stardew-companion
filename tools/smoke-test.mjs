@@ -9,7 +9,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA = ['meta', 'npcs', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'perfection', 'calendar'];
+const DATA = ['meta', 'npcs', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'perfection', 'calendar'];
 
 // ---------- minimal browser-ish environment ----------
 const storage = new Map();
@@ -296,6 +296,68 @@ const notCached = [...new Set(wikiPaths)].filter((p) => !swText.includes("'./" +
 check('sw.js ASSETS caches data/wiki.js and every wiki image', swText.includes("'./data/wiki.js'") && notCached.length === 0);
 check('no stray files in assets/wiki/i/ missing from ASSETS',
   fs.readdirSync(path.join(ROOT, 'assets/wiki/i')).every((f) => swText.includes("'./assets/wiki/i/" + f + "'")));
+
+// ---------- ส่งของครบ 154 ชิ้น ----------
+const shipCat = SDV.perfection.categories.find((c) => c.id === 'produce-forage-shipped');
+const shipped = L.perfNameList('shipped');
+check('shipped list has 154 unique names matching the category count', shipCat.kind === 'list' && shipped.length === 154 && new Set(shipped).size === 154 && shipCat.count === 154);
+check('shipped ids resolved to items, not achievements/recipes', ['Wild Horseradish', 'Leek', 'Parsnip', 'Truffle Oil', 'Large Brown Egg'].every((n) => shipped.includes(n)));
+Store.resetAll();
+Store.setCounter(shipCat.id, 40, 154);
+Store.setChecked(L.keyPerf('shipped', 'Leek'), true);
+check('old hand-typed shipped count is kept until ticks pass it', L.perfCategoryDone(shipCat) === 40);
+Store.setCounter(shipCat.id, 0);
+check('after clearing the old count only ticks are counted', L.perfCategoryDone(shipCat) === 1);
+
+// ---------- รูปของในหน้า Perfection ----------
+load('data/item-images.js');
+const noImg = ['shipped', 'cooking', 'crafting', 'fish'].flatMap((s) => L.perfNameList(s)).filter((n) => !sandbox.UI.wimg('item', n));
+check('every shipped/cooking/crafting/fish entry has an image', noImg.length === 0, noImg.join(', '));
+check('every animal and its products have an image', SDV.animals.every((a) => sandbox.UI.wimg('animal', a.img) && [a.raw, a.rawLarge, a.good, a.goodLarge].filter(Boolean).every((p) => sandbox.UI.wimg('item', p.name))));
+const imgPaths = Object.values(sandbox.SDV_IMG).flatMap((g) => Object.values(g));
+check('item images exist and are all cached by sw.js', swText.includes("'./data/item-images.js'") && swText.includes("'./data/animals.js'") &&
+  imgPaths.every((p) => fs.existsSync(path.join(ROOT, p)) && swText.includes("'./" + p + "'")));
+check('no stray files in assets/items/', fs.readdirSync(path.join(ROOT, 'assets/items')).every((f) => imgPaths.includes('assets/items/' + f)));
+
+// ---------- ของแปรรูป ----------
+const cropBy = (n) => SDV.crops.find((c) => c.name === n);
+const optBy = (n, id, art) => L.processOptions(cropBy(n), art).find((o) => o.id === id);
+check('Starfruit wine 2250 / Artisan 3150', optBy('Starfruit', 'keg').price === 2250 && optBy('Starfruit', 'keg', true).price === 3150);
+check('Starfruit jelly 1550, dried 5650 per 5', optBy('Starfruit', 'jar').price === 1550 && optBy('Starfruit', 'dehydrator').price === 5650 && optBy('Starfruit', 'dehydrator').perItem === 1130);
+check('Pumpkin juice 720, pickles 690, no dehydrator', optBy('Pumpkin', 'keg').price === 720 && optBy('Pumpkin', 'jar').price === 690 && !optBy('Pumpkin', 'dehydrator'));
+check('Keg specials: Pale Ale 300, Beer 200, Green Tea 100, Coffee 30/bean', optBy('Hops', 'keg').price === 300 && optBy('Wheat', 'keg').price === 200 && optBy('Tea Leaves', 'keg').price === 100 && optBy('Coffee Bean', 'keg', true).perItem === 30);
+check('Raisins 600 per 5 grapes', optBy('Grape', 'dehydrator').price === 600);
+check('flowers cannot be processed', L.processOptions(cropBy('Tulip'), true).length === 0);
+const sp1 = { year: 1, season: 'spring', day: 1 };
+const caul = (o) => L.planCrop(cropBy('Cauliflower'), sp1, Object.assign({ level: 0 }, o));
+check('planCrop sells raw by default', caul({}).profit === caul({ sell: 'raw' }).profit && caul({}).process === null);
+check('planCrop jar uses 2x+50 minus seed', Math.abs(caul({ sell: 'jar' }).profit - (400 - 80)) < 0.001);
+check('planCrop best >= every single mode', ['raw', 'keg', 'jar', 'dehydrator'].every((s) => SDV.crops.filter((c) => c.seasons.length).every((c) => {
+  const d = { year: 1, season: c.seasons[0], day: 1 };
+  return L.planCrop(c, d, { level: 10, sell: 'best' }).profit >= L.planCrop(c, d, { level: 10, sell: s }).profit - 1e-6;
+})));
+check('unprocessable crop falls back to raw price', (() => { const t = cropBy('Tulip'); const p = L.planCrop(t, sp1, { sell: 'keg' }); return p.process === null && p.profit === L.planCrop(t, sp1, {}).profit; })());
+
+// ---------- ปศุสัตว์ ----------
+const an = (id, o) => L.planAnimal(SDV.animals.find((a) => a.id === id), Object.assign({ season: 'spring', sell: 'best' }, o));
+check('chicken: mayo 190/day, pays back in 8 days', an('chicken').perDay === 190 && an('chicken').payback === 8);
+check('chicken raw with Rancher 60, large + Artisan 399', an('chicken', { sell: 'raw', prof: 'rancher' }).perDay === 60 && an('chicken', { large: true, prof: 'artisan' }).perDay === 399);
+check('goat produces every other day', an('goat').perDay === 200);
+check('truffle gets no Rancher bonus', an('pig', { sell: 'raw', prof: 'rancher' }).perDay === 625);
+check('pig earns nothing in winter, hay still costs', an('pig', { season: 'winter' }).perDay === 0 && an('pig', { season: 'winter', hay: true }).perDay === -50 && an('pig', { season: 'winter' }).payback === null);
+check('ostrich egg -> 10 mayo, golden egg -> 3 gold mayo', an('ostrich').revenue === 1900 && an('golden-chicken').revenue === 855);
+check('hay lowers income and lengthens payback', an('cow', { hay: true }).perDay === 180 && an('cow', { hay: true }).payback > an('cow').payback);
+check('hatch-only animals have no payback', an('dinosaur').payback === null);
+
+// ---------- อาชีพ ----------
+Store.resetAll();
+Store.setPref('cropTiller', true);
+check('old Tiller setting carries over', L.farmProf() === 'tiller' && L.cropPrefs().tiller === true);
+Store.setPref('farmProf', 'artisan');
+check('Artisan implies Tiller', L.cropPrefs().tiller && L.cropPrefs().artisan);
+Store.setPref('farmProf', 'rancher');
+check('Rancher excludes Tiller', !L.cropPrefs().tiller && !L.cropPrefs().artisan);
+Store.resetAll();
 
 // ---------- summary ----------
 const failed = results.filter((r) => !r.ok);

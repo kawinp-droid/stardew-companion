@@ -363,6 +363,8 @@ body[data-theme-weather="rainy"] .hero-tint { background: linear-gradient(180deg
 .crop-note { margin-top: 6px; padding: 6px 9px; border-radius: 8px; background: rgba(244, 201, 93, 0.08); color: #e9d7a8; font-size: 11.5px; line-height: 1.5; }
 .crop-card.notfit { padding: 4px 4px; opacity: 0.78; }
 .crop-card.notfit .crop-foot { margin-top: 5px; }
+.animal-foot { display: flex; align-items: center; gap: 8px; }
+.animal-foot .wiki-ic { flex: none; }
 
 /* ---------- builder ---------- */
 .build-totals { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }

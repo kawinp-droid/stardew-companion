@@ -7,10 +7,12 @@
  *
  * source-dir ต้องมีไฟล์: crops.json fish.json villagers.json bundles.json seasons.json
  * buildings.json artifacts.json minerals.json perfection.json cooking.json crafting.json
+ * collections.json และไฟล์ JSON อื่นของชุดข้อมูล (ใช้แปลง id ของ 154 ชิ้นที่ต้องส่งขาย)
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolveShipped } from './shipped-items.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const srcDir = process.argv[2];
@@ -197,8 +199,9 @@ buildings.push(
 // ---------- Perfection ----------
 const cooking = load('cooking').map((c) => c.name).sort((a, b) => a.localeCompare(b));
 const crafting = load('crafting').map((c) => c.name).filter((n) => n !== 'Wedding Ring').sort((a, b) => a.localeCompare(b));
+const shipped = resolveShipped(srcDir).map((x) => x.name).sort((a, b) => a.localeCompare(b));
 const perfMeta = {
-  'produce-forage-shipped': { kind: 'counter', nameTh: 'ส่งของครบ (ผลผลิต & ของป่า)', emoji: '📦' },
+  'produce-forage-shipped': { kind: 'list', source: 'shipped', nameTh: 'ส่งของครบ (ผลผลิต & ของป่า)', emoji: '📦' },
   'obelisks-on-farm': { kind: 'counter', nameTh: 'สร้างเสาโอลิเบล็ดส์ครบ 4 ต้น', emoji: '🗿' },
   'golden-clock-on-farm': { kind: 'counter', nameTh: 'สร้างนาฬิกาทองคำ', emoji: '🕰️' },
   'monster-slayer-hero': { kind: 'counter', nameTh: 'ล่ามอนสเตอร์ครบทุกเป้าหมาย', emoji: '⚔️' },
@@ -224,6 +227,25 @@ const perfection = load('perfection').map((p) => {
     source: m.source || null,
   };
 });
+
+// ---------- Animals ----------
+// เขียนมือ: ราคาซื้อในชุดข้อมูล (purchasePrice) เป็นครึ่งหนึ่งของราคาจริงที่ Marnie จึงไม่ใช้
+// price null = ซื้อจาก Marnie ไม่ได้ (ฟักจากไข่) · mature = วันโต · every = ออกของทุกกี่วัน
+// good.qty = จำนวนที่ได้ต่อวัตถุดิบ 1 ชิ้น
+const P = (name, price, qty) => (qty ? { name, price, qty } : { name, price });
+const animals = [
+  { id: 'chicken', name: 'Chicken', nameTh: 'ไก่', img: 'White Chicken', building: 'Coop', price: 800, mature: 3, every: 1, raw: P('Egg', 50), rawLarge: P('Large Egg', 95), good: P('Mayonnaise', 190), goodLarge: P('Mayonnaise', 285), goodLargeQuality: 'ทอง', machine: 'Mayonnaise Machine' },
+  { id: 'duck', name: 'Duck', nameTh: 'เป็ด', img: 'Duck', building: 'Big Coop', price: 1200, mature: 5, every: 2, raw: P('Duck Egg', 95), good: P('Duck Mayonnaise', 375), machine: 'Mayonnaise Machine', bonus: 'Duck Feather 250g' },
+  { id: 'rabbit', name: 'Rabbit', nameTh: 'กระต่าย', img: 'Rabbit', building: 'Deluxe Coop', price: 8000, mature: 6, every: 4, raw: P('Wool', 340), good: P('Cloth', 470), machine: 'Loom', bonus: "Rabbit's Foot 565g" },
+  { id: 'void-chicken', name: 'Void Chicken', nameTh: 'ไก่วอยด์', img: 'Void Chicken', building: 'Big Coop', price: null, mature: 3, every: 1, raw: P('Void Egg', 65), good: P('Void Mayonnaise', 275), machine: 'Mayonnaise Machine' },
+  { id: 'golden-chicken', name: 'Golden Chicken', nameTh: 'ไก่ทอง', img: 'Golden Chicken', building: 'Big Coop', price: null, mature: 3, every: 1, raw: P('Golden Egg', 500), good: P('Mayonnaise', 285, 3), goodQuality: 'ทอง', machine: 'Mayonnaise Machine' },
+  { id: 'dinosaur', name: 'Dinosaur', nameTh: 'ไดโนเสาร์', img: 'Dinosaur', building: 'Big Coop', price: null, mature: 0, every: 7, raw: P('Dinosaur Egg', 350), good: P('Dinosaur Mayonnaise', 800), machine: 'Mayonnaise Machine' },
+  { id: 'cow', name: 'Cow', nameTh: 'วัว', img: 'White Cow', building: 'Barn', price: 1500, mature: 5, every: 1, raw: P('Milk', 125), rawLarge: P('Large Milk', 190), good: P('Cheese', 230), goodLarge: P('Cheese', 345), goodLargeQuality: 'ทอง', machine: 'Cheese Press' },
+  { id: 'goat', name: 'Goat', nameTh: 'แพะ', img: 'Goat', building: 'Big Barn', price: 4000, mature: 5, every: 2, raw: P('Goat Milk', 225), rawLarge: P('Large Goat Milk', 345), good: P('Goat Cheese', 400), goodLarge: P('Goat Cheese', 600), goodLargeQuality: 'ทอง', machine: 'Cheese Press' },
+  { id: 'sheep', name: 'Sheep', nameTh: 'แกะ', img: 'Sheep', building: 'Deluxe Barn', price: 8000, mature: 4, every: 3, raw: P('Wool', 340), good: P('Cloth', 470), machine: 'Loom' },
+  { id: 'pig', name: 'Pig', nameTh: 'หมู', img: 'Pig', building: 'Deluxe Barn', price: 16000, mature: 10, every: 1, raw: P('Truffle', 625), good: P('Truffle Oil', 1065), machine: 'Oil Maker', noWinter: true, noRancher: true },
+  { id: 'ostrich', name: 'Ostrich', nameTh: 'นกกระจอกเทศ', img: 'Ostrich', building: 'Barn', price: null, mature: 7, every: 7, raw: P('Ostrich Egg', 600), good: P('Mayonnaise', 190, 10), machine: 'Mayonnaise Machine' },
+];
 
 // ---------- Calendar ----------
 const seasons = load('seasons').map((s) => ({
@@ -256,7 +278,8 @@ write('fish.js', 'fish', fish);
 write('bundles.js', 'bundles', { rooms: bundleRooms, list: bundles });
 write('museum.js', 'museum', museum);
 write('buildings.js', 'buildings', buildings);
-write('perfection.js', 'perfection', { categories: perfection, cooking, crafting });
+write('animals.js', 'animals', animals);
+write('perfection.js', 'perfection', { categories: perfection, cooking, crafting, shipped });
 write('calendar.js', 'calendar', calendar);
 write('meta.js', 'meta', meta);
 

@@ -230,10 +230,105 @@
    * วางแผน planting วันนี้:
    * opts = { fert: id, level: 0..10, tiller: boolean }
    */
+  // ---------- อาชีพสาย Farming (Lv5 เลือก Rancher/Tiller · Artisan อยู่ใต้ Tiller จึงมี Tiller ด้วยเสมอ) ----------
+  const FARM_PROFS = [
+    { id: 'none', name: 'ไม่มี' },
+    { id: 'tiller', name: 'Tiller (พืชผลสด +10%)' },
+    { id: 'artisan', name: 'Tiller + Artisan (ของแปรรูป +40%)' },
+    { id: 'rancher', name: 'Rancher (ของจากสัตว์ +20%)' },
+  ];
+  const SELL_MODES = [
+    { id: 'raw', name: 'ขายผลสด' },
+    { id: 'best', name: 'แบบที่กำไรสูงสุด' },
+    { id: 'keg', name: 'หมักใน Keg (ไวน์/น้ำผัก/เบียร์)' },
+    { id: 'jar', name: 'Preserves Jar (แยม/ผักดอง)' },
+    { id: 'dehydrator', name: 'Dehydrator (ผลไม้แห้ง)' },
+  ];
+  function farmProf() {
+    const v = Store.getPref('farmProf', null);
+    if (FARM_PROFS.some((p) => p.id === v)) return v;
+    return Store.getPref('cropTiller', false) ? 'tiller' : 'none'; // ค่าจากเวอร์ชันก่อน
+  }
+  /** ตั้งค่าหน้าปลูกพืชที่บันทึกไว้ (ใช้ร่วมกันระหว่างหน้า "วันนี้" กับ "ปลูกพืช") */
+  function cropPrefs() {
+    const prof = farmProf();
+    const sell = Store.getPref('cropSell', 'raw');
+    return {
+      fert: Store.getPref('cropFert', 'none'),
+      level: clamp(Number(Store.getPref('cropLevel', 5)) || 0, 0, 10),
+      prof,
+      tiller: prof === 'tiller' || prof === 'artisan',
+      artisan: prof === 'artisan',
+      sell: SELL_MODES.some((m) => m.id === sell) ? sell : 'raw',
+    };
+  }
+
+  // ---------- แปรรูปพืช ----------
+  // พืชที่ Keg ให้ของเฉพาะตัว: per = จำนวนพืชต่อของ 1 ชิ้น · noArtisan = อาชีพ Artisan ไม่เพิ่มราคา
+  const KEG_SPECIAL = {
+    'Hops': { product: 'Pale Ale', price: 300, days: 1.41 },
+    'Wheat': { product: 'Beer', price: 200, days: 1.09 },
+    'Tea Leaves': { product: 'Green Tea', price: 100, days: 0.11 },
+    'Coffee Bean': { product: 'Coffee', price: 150, days: 0.08, per: 5, noArtisan: true },
+  };
+  /** วิธีแปรรูปที่พืชนี้ทำได้ — ราคาคิดจากราคาฐาน (คุณภาพพืชไม่มีผลกับของแปรรูป) */
+  function processOptions(crop, artisan) {
+    const a = crop.artisan || {};
+    const p = crop.sellPrice;
+    const out = [];
+    const add = (id, product, price, days, per, noArtisan) => {
+      const sale = Math.floor(price * (artisan && !noArtisan ? 1.4 : 1) + 1e-9);
+      out.push({ id, product, price: sale, days, per: per || 1, perItem: sale / (per || 1) });
+    };
+    const s = KEG_SPECIAL[crop.name];
+    if (s) add('keg', s.product, s.price, s.days, s.per, s.noArtisan);
+    else if (a.wine) add('keg', crop.name + ' Wine', Math.floor(p * 3), 6.25);
+    else if (a.juice) add('keg', crop.name + ' Juice', Math.floor(p * 2.25), 3.75);
+    if (a.jelly) add('jar', crop.name + ' Jelly', p * 2 + 50, 2.5);
+    else if (a.pickles) add('jar', 'Pickled ' + crop.name, p * 2 + 50, 2.5);
+    if (a.wine) {
+      if (crop.name === 'Grape') add('dehydrator', 'Raisins', 600, 1, 5);
+      else add('dehydrator', 'Dried ' + crop.name, Math.floor(p * 7.5 + 25), 1, 5);
+    }
+    return out;
+  }
+
+  // ---------- ปศุสัตว์ ----------
+  const HAY_COST = 50;
+  /**
+   * รายได้ต่อวันของสัตว์ 1 ตัวเมื่อโตแล้ว
+   * opts: { season, prof, sell: 'raw'|'processed'|'best', large, hay }
+   */
+  function planAnimal(a, opts = {}) {
+    const large = !!opts.large && !!a.rawLarge;
+    const raw = large ? a.rawLarge : a.raw;
+    const good = large ? a.goodLarge : a.good;
+    const rawUnit = Math.floor(raw.price * (opts.prof === 'rancher' && !a.noRancher ? 1.2 : 1) + 1e-9);
+    const goodUnit = Math.floor(good.price * (opts.prof === 'artisan' ? 1.4 : 1) + 1e-9);
+    const goodQty = good.qty || 1;
+    const processed = opts.sell === 'processed' || (opts.sell === 'best' && goodUnit * goodQty > rawUnit);
+    const unit = processed ? goodUnit : rawUnit;
+    const qty = processed ? goodQty : 1;
+    const resting = !!a.noWinter && opts.season === 'winter';
+    const hay = opts.hay ? HAY_COST : 0;
+    const normalNet = (unit * qty) / a.every - hay;
+    const perDay = resting ? 0 - hay : normalNet;
+    // คืนทุน = วันโต + (ค่าตัว + ค่าหญ้าช่วงโต) ÷ กำไรต่อวัน
+    const payback = a.price != null && !resting && normalNet > 0 ? Math.ceil(a.mature + (a.price + a.mature * hay) / normalNet) : null;
+    return {
+      processed, resting, large, unit, qty, hay, perDay, payback,
+      product: processed ? good.name : raw.name,
+      quality: processed ? ((large ? a.goodLargeQuality : a.goodQuality) || '') : '',
+      input: raw.name,
+      revenue: unit * qty,
+    };
+  }
+
   function planCrop(crop, date, opts = {}) {
     const fert = fertilizerById(opts.fert || 'none');
     const level = Number(opts.level) || 0;
-    const tiller = !!opts.tiller;
+    const tiller = !!opts.tiller || !!opts.artisan;
+    const sell = opts.sell || 'raw';
     const g = effectiveGrowDays(crop, fert.speed);
     const avail = plantDaysLeft(date); // คืนที่เหลือถึงวันที่ 28
     const base = { growDays: g, fits: false, harvests: 0, profit: 0, perDay: 0, revenue: 0, qualityMult: 1 };
@@ -243,7 +338,16 @@
     const mult = qualityMultiplier(level, fert.fertLevel);
     const y = crop.expectedYield || 1;
     const extra = Math.max(0, y - 1); // ผลผลิตเสริมเป็นคุณภาพปกติ (เศษส่วนได้ เช่น มันฝรั่ง 0.2)
-    const perHarvest = (crop.sellPrice * mult + extra * crop.sellPrice) * (tiller ? 1.1 : 1);
+    const rawPerHarvest = (crop.sellPrice * mult + extra * crop.sellPrice) * (tiller ? 1.1 : 1);
+    // แปรรูป: ทุกชิ้นได้ราคาเท่ากัน · ทำแบบที่เลือกไม่ได้ → ใช้ราคาขายสด (process = null)
+    let process = null;
+    if (sell !== 'raw') {
+      process = processOptions(crop, !!opts.artisan)
+        .filter((o) => sell === 'best' || o.id === sell)
+        .sort((a, b) => b.perItem - a.perItem)[0] || null;
+      if (sell === 'best' && process && process.perItem * y <= rawPerHarvest) process = null;
+    }
+    const perHarvest = process ? process.perItem * y : rawPerHarvest;
     const revenue = perHarvest * harvests;
     const hasSeedCost = crop.seedCost != null;
     const seedCost = hasSeedCost ? crop.seedCost : 0;
@@ -253,6 +357,7 @@
     const firstDay = date.day + g;
     return {
       fits: true,
+      process,
       growDays: g,
       harvests,
       qualityMult: mult,
@@ -309,6 +414,7 @@
     if (source === 'fish') return (SDV.fish || []).map((f) => f.name).sort((a, b) => a.localeCompare(b));
     if (source === 'cooking') return SDV.perfection.cooking;
     if (source === 'crafting') return SDV.perfection.crafting;
+    if (source === 'shipped') return SDV.perfection.shipped;
     return [];
   }
   function perfCategoryDone(cat) {
@@ -319,7 +425,11 @@
     const list = perfNameList(cat.source);
     let n = 0;
     for (const name of list) if (Store.isChecked(keyPerf(cat.source, name))) n++;
-    return Math.min(n, cat.count);
+    return Math.min(Math.max(n, perfLegacyCount(cat)), cat.count);
+  }
+  /** จำนวนที่เคยกรอกเองก่อนหมวดนี้จะมีเช็กลิสต์ — ใช้ค่าที่มากกว่าจนกว่าจะติ๊กเกินหรือผู้ใช้ล้าง */
+  function perfLegacyCount(cat) {
+    return cat.source === 'shipped' ? clamp(Number(Store.getCounter(cat.id)) || 0, 0, cat.count) : 0;
   }
   function perfectionSummary() {
     const cats = (SDV.perfection && SDV.perfection.categories) || [];
@@ -347,8 +457,9 @@
     eventsFor,
     parseClock, parseTimeWindows, overlapsPeriod, fishWeatherLabel, fishForDate,
     fertilizerById, qualityBreakdown, qualityMultiplier, effectiveGrowDays, planCrop, cropsForDate,
+    FARM_PROFS, SELL_MODES, farmProf, cropPrefs, processOptions, planAnimal, HAY_COST,
     keyBundle, keyMuseum, keyPerf,
     bundleCheckedCount, isBundleDone, bundleProgress, museumProgress,
-    perfNameList, perfCategoryDone, perfectionSummary, giftCountThisWeek,
+    perfNameList, perfCategoryDone, perfLegacyCount, perfectionSummary, giftCountThisWeek,
   };
 })();

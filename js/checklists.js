@@ -162,7 +162,13 @@
             '<span class="box" aria-hidden="true">' + (on ? '✓' : '') + '</span>' + UI.wimg('item', n, 'wiki-item sm', 26) + '<span class="item-name">' + E(n) + '</span></button>';
         }).join('')
       : '<div class="empty small">ไม่พบรายการ</div>';
-    return '<div class="perf-tools">' +
+    const old = L.perfLegacyCount(cat);
+    const checked = names.filter((n) => Store.isChecked(L.keyPerf(cat.source, n))).length;
+    const legacy = old > checked
+      ? '<div class="fine perf-legacy">เคยกรอกไว้ ' + old + ' ชิ้น (ติ๊กแล้ว ' + checked + ') — ยังนับตามเลขเดิมจนกว่าจะติ๊กเกิน ' +
+        '<button type="button" class="link-btn" data-perf-legacy="' + E(cat.id) + '">ใช้เฉพาะที่ติ๊ก</button></div>'
+      : '';
+    return legacy + '<div class="perf-tools">' +
         '<label class="toggle-mini"><input type="checkbox" data-perf-missing' + (ui.perfMissingOnly ? ' checked' : '') + '> ซ่อนที่ทำแล้ว</label>' +
         (ui.perfMissingOnly ? '' : '<input type="search" class="search-input sm" data-perf-query data-focus-id="perf-q" placeholder="ค้นหา…" value="' + E(ui.perfQuery) + '" autocomplete="off">') +
       '</div>' +
@@ -208,7 +214,7 @@
         '<div class="muted small">น้ำหนักที่ได้ ' + L.fmtDec(sum.weighted, 2) + ' / ' + sum.total + '</div>' +
       '</section>' +
       '<div class="stack">' + cats.map((c) => perfCard(c, sum.per[c.id])).join('') + '</div>' +
-      '<p class="fine">รายการแบบนับจำนวน (เช่น Golden Walnut, Stardrop) ให้กรอกตัวเลขเอง · รายการแบบเช็กลิสต์ใช้ติ๊ก ✓ · รายการ "ส่งของครบ (Produce &amp; Forage Shipped)" ไม่มีรายชื่อครบในชุดข้อมูลนี้ จึงให้กรอกจำนวนเอง</p>';
+      '<p class="fine">รายการแบบนับจำนวน (เช่น Golden Walnut, Stardrop) ให้กรอกตัวเลขเอง · รายการแบบเช็กลิสต์ใช้ติ๊ก ✓ · "ส่งของครบ" คือของ 154 ชิ้นในหน้า Collections ที่ต้องขายผ่านกล่องส่งของอย่างน้อยชิ้นละ 1 ครั้ง</p>';
   }
 
   // ============================================================
@@ -311,6 +317,7 @@
       ui.perfOpen[id] = !ui.perfOpen[id];
       paint();
     }));
+    root.querySelectorAll('[data-perf-legacy]').forEach((b) => b.addEventListener('click', () => Store.setCounter(b.dataset.perfLegacy, 0)));
     root.querySelectorAll('[data-perf-missing]').forEach((el) => el.addEventListener('change', () => { ui.perfMissingOnly = el.checked; paint(); }));
     root.querySelectorAll('[data-perf-query]').forEach((el) => el.addEventListener('input', () => { ui.perfQuery = el.value; paint(); refocus('[data-perf-query]'); }));
     root.querySelectorAll('[data-counter-dec],[data-counter-inc]').forEach((b) => b.addEventListener('click', () => {

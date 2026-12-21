@@ -124,11 +124,7 @@
       '</section>';
 
     // ---------- crops that still fit ----------
-    const cropOpts = {
-      fert: Store.getPref('cropFert', 'none'),
-      level: Store.getPref('cropLevel', 5),
-      tiller: Store.getPref('cropTiller', false),
-    };
+    const cropOpts = L.cropPrefs();
     const cropRows = L.cropsForDate(date, cropOpts)
       .filter((r) => r.plan.fits)
       .sort((a, b) => b.plan.perDay - a.plan.perDay);
@@ -138,7 +134,7 @@
           const lastCall = p.growDays === L.plantDaysLeft(date);
           return '<button type="button" class="crop-mini" data-go="crops">' +
             '<div class="crop-mini-top"><b class="crop-mini-name">' + UI.wimg('crop', c.name, 'wiki-mini', 24) + '<span>' + E(c.name) + '</span></b>' + (lastCall ? '<span class="tag warn">วันสุดท้าย!</span>' : '') + '</div>' +
-            '<div class="crop-mini-meta">โต ' + p.growDays + ' วัน · เก็บ ' + p.harvests + ' รอบ' + (c.regrowDays ? ' ♻️' : '') + '</div>' +
+            '<div class="crop-mini-meta">โต ' + p.growDays + ' วัน · เก็บ ' + p.harvests + ' รอบ' + (c.regrowDays ? ' ♻️' : '') + (p.process ? ' · ' + E(p.process.product) : '') + '</div>' +
             '<div class="crop-mini-profit">+' + L.fmt(p.perDay) + 'g<span>/วัน</span></div>' +
           '</button>';
         }).join('') + '</div>'

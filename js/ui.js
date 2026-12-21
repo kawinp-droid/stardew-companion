@@ -34,9 +34,19 @@
    * @param {string} [cls] คลาสเสริม เช่น wiki-fish, wiki-crop
    * @param {number} [size] ขนาด attribute width/height (CSS เป็นตัวกำหนดขนาดจริง)
    */
+  /** รูปที่ไม่มีใน wiki group 'item' → ชุดรูปจากชุดข้อมูล แล้วค่อยยืมรูปพืช/ปลา/พิพิธภัณฑ์ */
+  function itemImage(group, key) {
+    const own = window.SDV_IMG && window.SDV_IMG[group];
+    if (own && own[key]) return own[key];
+    const w = window.SDV_WIKI;
+    if (group !== 'item' || !w) return '';
+    const g = ['crop', 'fish', 'museum'].find((n) => w[n] && w[n][key]);
+    return g ? w[g][key] : '';
+  }
   function wimg(group, key, cls, size) {
     const g = window.SDV_WIKI && window.SDV_WIKI[group];
-    const src = g && g[key];
+    let src = g && g[key];
+    if (!src && (group === 'item' || group === 'animal')) src = itemImage(group, key);
     if (!src) return '';
     const s = size || 40;
     return '<img class="wiki-ic' + (cls ? ' ' + cls : '') + '" src="' + src + '" alt="" width="' + s + '" height="' + s + '" loading="lazy" decoding="async" aria-hidden="true">';
