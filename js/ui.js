@@ -26,5 +26,21 @@
     return '<img class="px-ic' + (cls ? ' ' + cls : '') + '" src="assets/ic/' + name + '.png" alt="" width="24" height="24" aria-hidden="true">';
   }
 
-  window.UI = { toast, bar, empty, ico };
+  /**
+   * รูปจริงจาก Stardew Valley Wiki (data/wiki.js → assets/wiki/i/) — เป็นภาพประดับ ใส่ alt="" + aria-hidden
+   * คืน '' ถ้าไม่มีรูปในกลุ่มนั้น เพื่อให้ผู้เรียกใส่ fallback ได้
+   * @param {'npc'|'crop'|'fish'|'building'|'museum'|'item'} group
+   * @param {string} key  id ของ NPC/อาคาร หรือชื่ออังกฤษของไอเทม
+   * @param {string} [cls] คลาสเสริม เช่น wiki-fish, wiki-crop
+   * @param {number} [size] ขนาด attribute width/height (CSS เป็นตัวกำหนดขนาดจริง)
+   */
+  function wimg(group, key, cls, size) {
+    const g = window.SDV_WIKI && window.SDV_WIKI[group];
+    const src = g && g[key];
+    if (!src) return '';
+    const s = size || 40;
+    return '<img class="wiki-ic' + (cls ? ' ' + cls : '') + '" src="' + src + '" alt="" width="' + s + '" height="' + s + '" loading="lazy" decoding="async" aria-hidden="true">';
+  }
+
+  window.UI = { toast, bar, empty, ico, wimg };
 })();

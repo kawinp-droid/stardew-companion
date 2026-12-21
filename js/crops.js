@@ -17,7 +17,8 @@
     const c = row.crop, p = row.plan;
     if (!p.fits) {
       return '<div class="card crop-card notfit">' +
-        '<div class="crop-head"><div><b>' + E(c.name) + '</b> <span class="tag">❌ ปลูกไม่ทัน</span></div></div>' +
+        '<div class="crop-head"><div class="crop-name">' + UI.wimg('crop', c.name, 'wiki-crop', 44) +
+          '<div><b>' + E(c.name) + '</b> <span class="tag">❌ ปลูกไม่ทัน</span></div></div></div>' +
         '<div class="crop-foot">ใช้เวลาโต ' + p.growDays + ' วัน แต่ฤดูนี้เหลือให้ปลูกแค่ ' + dateAvail + ' คืน (ต้องเก็บเกี่ยวภายในวันที่ 28)</div>' +
       '</div>';
     }
@@ -33,7 +34,7 @@
     const perHarvest = p.revenue / p.harvests;
     return '<div class="card crop-card">' +
       '<div class="crop-head">' +
-        '<div class="crop-title"><b>' + E(c.name) + '</b><div class="crop-tags">' + tags.join('') + '</div></div>' +
+        '<div class="crop-title"><div class="crop-name">' + UI.wimg('crop', c.name, 'wiki-crop', 48) + '<b>' + E(c.name) + '</b></div><div class="crop-tags">' + tags.join('') + '</div></div>' +
         '<div class="crop-profit"><b>+' + L.fmt(p.perDay) + 'g</b><span>/วัน</span></div>' +
       '</div>' +
       '<div class="crop-stats">' +

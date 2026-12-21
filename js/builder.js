@@ -57,7 +57,7 @@
           '</div>' +
           '<div class="mat-grid">' +
             (t.mats.length
-              ? t.mats.map((m) => '<div class="mat-tile"><span class="mat-emoji" aria-hidden="true">' + (MATERIAL_EMOJI[m.item] || '📦') + '</span><span class="mat-name">' + E(m.item) + '</span><b class="mat-qty">×' + L.fmt(m.quantity) + '</b></div>').join('')
+              ? t.mats.map((m) => '<div class="mat-tile">' + (UI.wimg('item', m.item, 'wiki-mat', 24) || '<span class="mat-emoji" aria-hidden="true">' + (MATERIAL_EMOJI[m.item] || '📦') + '</span>') + '<span class="mat-name">' + E(m.item) + '</span><b class="mat-qty">×' + L.fmt(m.quantity) + '</b></div>').join('')
               : '<div class="muted small">รายการนี้ใช้แค่เงิน ไม่ต้องใช้วัสดุ</div>') +
           '</div>'
         : '') +
@@ -81,9 +81,10 @@
 
   function buildingCard(b, qty) {
     const mats = (b.materials || []).length
-      ? (b.materials || []).map((m) => '<span class="chip mat-chip">' + (MATERIAL_EMOJI[m.item] || '📦') + ' ' + E(m.item) + ' ×' + L.fmt(m.quantity) + '</span>').join('')
+      ? (b.materials || []).map((m) => '<span class="chip mat-chip">' + (UI.wimg('item', m.item, 'wiki-chip', 20) || (MATERIAL_EMOJI[m.item] || '📦')) + ' ' + E(m.item) + ' ×' + L.fmt(m.quantity) + '</span>').join('')
       : '<span class="muted small">ไม่ใช้วัสดุ</span>';
     return '<div class="card build-card' + (qty > 0 ? ' picked' : '') + '">' +
+      UI.wimg('building', b.id, 'wiki-bldg', 64) +
       '<div class="build-info">' +
         '<div class="build-title"><b>' + E(b.nameTh || b.name) + '</b>' + (b.nameTh && b.nameTh !== b.name ? ' <span class="muted small">' + E(b.name) + '</span>' : '') + '</div>' +
         (b.note ? '<div class="muted small">' + E(b.note) + '</div>' : '') +

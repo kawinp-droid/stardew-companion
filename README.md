@@ -68,16 +68,20 @@ js/
   fx.js                 เอฟเฟกต์อนุภาคตามฤดู/อากาศ (กลีบซากุระ, หิ่งห้อย, ใบไม้, หิมะ, ฝน)
   app.js                hash router, Date Bar, Tab Bar, ธีมสีตามฤดู/อากาศ (data-theme-* บน <body>)
 data/                   ข้อมูลเกมที่แปลงแล้ว (window.SDV.*) — ดู data/README.md
-assets/                 ไฟล์ภาพที่สร้างจากสคริปต์ (โหลดจากแคช Service Worker)
+  wiki.js               แผนที่รูปจริงจาก Wiki (window.SDV_WIKI: กลุ่ม → คีย์ → path) — สร้างโดยสคริปต์ อย่าแก้มือ
+assets/                 ไฟล์ภาพที่โหลดจากแคช Service Worker
   bg/                   ภาพพื้นหลังฤดู 4 ภาพ (1280×720 JPG) สำหรับฉาก hero
   ui/                   กรอบไม้/กระดาษ/ปุ่มไม้/ปุ่มทอง/ริบบิ้น (9-slice PNG), ปุ่มลูกศร
   ic/                   ไอคอน pixel art (ฤดู, แท็บ, ปลา, ดาว, หัวใจ, ของขวัญ, Junimo, ฯลฯ)
+  wiki/i/               รูปจริงจาก Stardew Valley Wiki 336 ไฟล์ (NPC 34, พืช 47, ปลา 72, อาคาร 25, ของพิพิธภัณฑ์ 95, ไอเทมในบันเดิล 119 รายการ)
+  wiki/manifest.json    ที่มา/URL/ขนาดของรูป Wiki แต่ละไฟล์ (สำหรับตรวจสอบที่มา)
 assets-src/             ไฟล์ต้นฉบับภาพ (sprite sheet / ฉากฟาร์ม) ที่ผู้ใช้ออกแบบไว้
 icons/                  ไอคอนแอป (PNG หลายขนาด) + โลโก้หัวแอป
 tools/
   build-data.mjs        ตัวแปลงข้อมูลจากชุดข้อมูลต้นทาง → data/*.js
   make_icons.py         สร้างไอคอน PWA จาก icons/logo-source.jpg (ต้องมี Pillow)
   build-visual-assets.py  ตัด/ครอป/ปรับสีภาพจาก assets-src/ → assets/ (ต้องมี Pillow, numpy, scipy)
+  fetch-wiki-assets.mjs ดาวน์โหลดรูปจริงจาก Stardew Valley Wiki → assets/wiki/i/ + data/wiki.js
   update-sw.mjs         อัปเดตรายการ ASSETS ใน sw.js ให้ตรงกับไฟล์จริง + เปลี่ยน CACHE_VERSION
   smoke-test.mjs        ชุดทดสอบตรรกะ/ข้อมูล
 docs/ARCHITECTURE.md    สถาปัตยกรรม รูปแบบข้อมูล สูตรคำนวณ และวิธี deploy
@@ -117,7 +121,7 @@ node tools/build-data.mjs <source-dir> data
 node tools/smoke-test.mjs
 ```
 
-ถ้าแก้ไฟล์ใดในแอป **ควรเปลี่ยน `CACHE_VERSION` ใน `sw.js`** (เช่น `'v2'` → `'v3'`) เพื่อให้เครื่องที่เคยเปิดแล้วโหลดเวอร์ชันใหม่จาก cache มาใช้ — และถ้ามีไฟล์ภาพ/สคริปต์ใหม่ ให้รัน `node tools/update-sw.mjs v3` เพื่อสร้างรายการ `ASSETS` ใน `sw.js` ใหม่ให้ครบพร้อมเปลี่ยนเลขเวอร์ชันในครั้งเดียว
+ถ้าแก้ไฟล์ใดในแอป **ควรเปลี่ยน `CACHE_VERSION` ใน `sw.js`** (เช่น `'v3'` → `'v4'`) เพื่อให้เครื่องที่เคยเปิดแล้วโหลดเวอร์ชันใหม่จาก cache มาใช้ — และถ้ามีไฟล์ภาพ/สคริปต์ใหม่ ให้รัน `node tools/update-sw.mjs v4` (ระบุเลขเวอร์ชันใหม่ที่จะใช้) เพื่อสร้างรายการ `ASSETS` ใน `sw.js` ใหม่ให้ครบพร้อมเปลี่ยนเลขเวอร์ชันในครั้งเดียว (ปัจจุบัน cache `v3` มี 415 ไฟล์)
 
 ---
 
@@ -135,6 +139,26 @@ node tools/smoke-test.mjs
 - `scene-spring.jpg`, `scene-fall.jpg` → ภาพพื้นหลังฤดูใบไม้ผลิ/ใบไม้ร่วงโดยตรง; ฤดูร้อนและฤดูหนาวสร้างจากการปรับสีภาพฤดูใบไม้ผลิ (เปลี่ยนดอกซากุระชมพูเป็นใบไม้เขียวสำหรับฤดูร้อน / ลดสีและลงหิมะสำหรับฤดูหนาว) — บรรยากาศกลางคืน/อาทิตย์ตก/ฝนตก ทำด้วย CSS filter/overlay บนภาพเดียวกัน
 - `sheet-ui.jpg` → กรอบไม้การ์ด (`frame-wood.png`), กระดาษ parchment (`paper.png`), ปุ่มไม้/ปุ่มทอง, ริบบิ้นแท็บย่อย, ปุ่มลูกศร, กล่องติ๊ก, Junimo
 - `sheet-icons.jpg` → ไอคอนฤดูและไอเทมต่าง ๆ (ตัดพื้นหลังออกด้วย flood-fill จากขอบภาพ)
+
+---
+
+## 🖼️ รูปจริงจาก Stardew Valley Wiki
+
+รูปตัวละคร (NPC), พืช, ปลา, อาคาร, ของสะสมในพิพิธภัณฑ์ และไอเทมในบันเดิล ดาวน์โหลดจาก **[stardewvalleywiki.com](https://stardewvalleywiki.com)** ผ่าน MediaWiki API มาเก็บไว้ในเครื่องที่ `assets/wiki/i/` (ไม่ hotlink ตอนเล่น — ทำงานออฟไลน์ได้และโหลดเร็วกว่า) แล้วผูกเป็น `data/wiki.js` (`window.SDV_WIKI`)
+
+```bash
+# ตรวจอย่างเดียวว่าชื่อไฟล์ไหนมี/ไม่มีบน Wiki
+node tools/fetch-wiki-assets.mjs --probe
+# ดาวน์โหลดเฉพาะที่ยังไม่มี + เขียน assets/wiki/manifest.json และ data/wiki.js ใหม่
+node tools/fetch-wiki-assets.mjs
+node tools/fetch-wiki-assets.mjs --force   # บังคับดาวน์โหลดใหม่ทั้งหมด
+node tools/update-sw.mjs v4                # เพิ่ม/อัปรูปเข้า cache ของ Service Worker
+```
+
+- **สิ่งที่ต้องมี**: Node 18+, Google Chrome และแพ็กเกจ `playwright-core` (สคริปต์จะหาในโปรเจกต์ก่อน ถ้าไม่ได้ให้ตั้ง env `PLAYWRIGHT_CORE` ชี้ไปที่โฟลเดอร์โมดูล `playwright-core`) — เว็บ Wiki อยู่หลัง Cloudflare ดึงธรรมดาจะโดน 403 สคริปต์จึงใช้ Chrome จริงยิง request, ส่ง User-Agent ระบุโปรเจกต์, เว้นจังหวะระหว่างไฟล์ และดาวน์โหลดทีละไฟล์
+- **ข้อมูลที่ได้**: 392 รายการจาก 336 ไฟล์ (`npc` 34, `crop` 47, `fish` 72, `building` 25, `museum` 95, `item` 119) — ชื่อไฟล์ส่วนใหญ่ตรงกับชื่ออังกฤษในฐานข้อมูล; ชื่อที่ไม่ตรงถูกกำหนดในตาราง `OVERRIDES` ในสคริปต์ (เช่น `house-1` → `House (tier 1)`, `stable` → `Horse Stable`, `Large Egg (Brown)` → `Large Brown Egg`) และถ้ายังไม่พบจะค้นหาชื่อใกล้เคียงบน Wiki ให้อัตโนมัติ
+- **การแสดงผลในแอป**: ใช้ `UI.wimg(group, key, cls, size)` ใน `js/ui.js` — คืน `<img class="wiki-ic" loading="lazy">` หรือ `''` ถ้าไม่มีรูป (ผู้เรียกใส่ fallback เองได้) ปัจจุบันแสดงที่: วันเกิดวันนี้ (Today), การ์ดปลา (Today + ข้อมูล), การ์ดพืช (Today + ปลูกพืช), แถวไอเทมในบันเดิล, ไทล์พิพิธภัณฑ์, การ์ด NPC (ของขวัญ + ข้อมูล), การ์ดอาคาร/วัสดุ (ก่อสร้าง) และรายการไอเทมใน Perfection เท่าที่มีรูป
+- **สิทธิ์การใช้งาน**: ภาพทั้งหมดเป็นลิขสิทธิ์ของ ConcernedApe เก็บไว้เพื่อใช้ส่วนตัวแบบออฟไลน์เท่านั้น ไม่ได้ใช้เชิงพาณิชย์ — ระบุที่มาไว้ใน manifest และหน้า "ตั้งค่า → เกี่ยวกับแอป"
 
 ---
 
@@ -161,5 +185,6 @@ node tools/smoke-test.mjs
 
 - **Stardew Valley** และชื่อไอเทม/ตัวละคร/ตัวเลขทั้งหมดเป็นลิขสิทธิ์ของ **ConcernedApe** — โปรเจกต์นี้เป็นแฟนเมดเพื่อการใช้งานส่วนตัว ไม่มีส่วนเกี่ยวข้องกับ ConcernedApe และไม่ได้จำหน่าย
 - ข้อมูลเกมแปลงจากชุดข้อมูลโอเพนซอร์ส **[chiefpansancolt/stardew-valley-data](https://github.com/chiefpansancolt/stardew-valley-data)** (สัญญาอนุญาต MIT) ดูรายละเอียดใน [`data/README.md`](data/README.md)
-- ภาพพื้นหลังฉากฟาร์ม กรอบไม้/กระดาษ และชุดไอคอน pixel art ใน `assets/` สร้างจากภาพต้นฉบับใน `assets-src/` ที่ออกแบบไว้สำหรับโปรเจกต์นี้ โดยสคริปต์ `tools/build-visual-assets.py`
+- ภาพพื้นหลังฉากฟาร์ม กรอบไม้/กระดาษ และชุดไอคอน pixel art ใน `assets/{bg,ui,ic}/` สร้างจากภาพต้นฉบับใน `assets-src/` ที่ออกแบบไว้สำหรับโปรเจกต์นี้ โดยสคริปต์ `tools/build-visual-assets.py`
+- รูปตัวละคร พืช ปลา อาคาร ของสะสม และไอเทมใน `assets/wiki/i/` ดาวน์โหลดจาก **Stardew Valley Wiki** (stardewvalleywiki.com) มาเก็บไว้ใช้ส่วนตัวแบบออฟไลน์ — ภาพและชื่อทั้งหมดเป็นลิขสิทธิ์ของ ConcernedApe เช่นกัน รายการที่มา/URL ของทุกไฟล์อยู่ใน `assets/wiki/manifest.json`
 - ดูรายละเอียดสถาปัตยกรรมและสูตรคำนวณทั้งหมดใน [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)

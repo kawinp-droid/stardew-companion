@@ -446,6 +446,24 @@ body[data-theme-weather="rainy"] .hero-tint { background: linear-gradient(180deg
 .junimo-note b { color: var(--gold-2); }
 @keyframes junimo-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
 
+/* ---------- รูปจริงจาก Stardew Valley Wiki (assets/wiki/i/ + data/wiki.js) ---------- */
+.wiki-ic { flex: none; display: block; object-fit: contain; pointer-events: none; user-select: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.32)); }
+.wiki-npc { width: 64px; height: 64px; image-rendering: pixelated; border-radius: 12px; border: 1px solid var(--line-soft); background: radial-gradient(circle at 50% 35%, rgba(255, 244, 214, 0.14), rgba(0, 0, 0, 0.28)); }
+.npc-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.npc-who > div { min-width: 0; }
+.wiki-fish { width: 48px; height: 48px; }
+.wiki-crop { width: 48px; height: 48px; }
+.crop-name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.crop-name b { font-size: 15.5px; }
+.wiki-item { width: 30px; height: 30px; }
+.wiki-item.sm { width: 26px; height: 26px; }
+.wiki-tile { width: 32px; height: 32px; }
+.wiki-mini { width: 24px; height: 24px; }
+.wiki-bldg { width: 64px; height: 64px; align-self: flex-start; }
+.wiki-mat { width: 24px; height: 24px; }
+.wiki-chip { width: 20px; height: 20px; display: inline-block; vertical-align: -5px; }
+.crop-mini-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
+
 /* ---------- ambient fx layer (js/fx.js) ---------- */
 .fx { position: fixed; inset: 0; z-index: 35; overflow: hidden; pointer-events: none; contain: strict; }
 .fx-p { position: absolute; top: -12vh; left: var(--x); width: var(--s); height: var(--s); opacity: 0; will-change: transform, opacity; }

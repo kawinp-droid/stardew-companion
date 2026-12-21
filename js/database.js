@@ -54,6 +54,7 @@
       if (f.category === 'other') tags.push('<span class="tag">🌿 อื่นๆ</span>');
       return '<div class="row-card fish-row' + (caught ? ' caught' : '') + '">' +
         '<button type="button" class="check-btn' + (caught ? ' on' : '') + '" data-check="' + E(key) + '" aria-pressed="' + caught + '" aria-label="ทำเครื่องหมายว่าจับ ' + E(f.name) + ' แล้ว">' + (caught ? '✓' : '') + '</button>' +
+        UI.wimg('fish', f.name, 'wiki-fish', 44) +
         '<div class="row-main">' +
           '<div class="row-title"><b>' + E(f.name) + '</b> ' + tags.join('') + '</div>' +
           '<div class="row-meta">' + weatherIcon(f.weather) + ' ' + E(L.fishWeatherLabel(f)) + ' · ⏱ ' + E(f.time || 'ทั้งวัน') + ' · 💰 ' + L.fmt(f.sellPrice) + 'g' + (f.difficulty != null ? ' · 🎯 ' + f.difficulty : '') + '</div>' +
@@ -88,8 +89,9 @@
     const cards = list.map((x) => {
       const n = x.npc;
       return '<div class="card npc-ref-card' + (x.days === 0 ? ' today' : '') + '">' +
-        '<div class="npc-head"><div><b>' + E(n.name) + '</b> <span class="muted">' + E(n.nameTh) + '</span>' +
-          '<div class="muted small">' + E(n.occupation || '') + ' · 📍 ' + E(n.address || '-') + (n.marriageable ? ' · 💍' : '') + '</div></div>' +
+        '<div class="npc-head"><div class="npc-who">' + UI.wimg('npc', n.id, 'wiki-npc', 64) +
+          '<div><b>' + E(n.name) + '</b> <span class="muted">' + E(n.nameTh) + '</span>' +
+          '<div class="muted small">' + E(n.occupation || '') + ' · 📍 ' + E(n.address || '-') + (n.marriageable ? ' · 💍' : '') + '</div></div></div>' +
           '<div class="npc-bday' + (x.days === 0 ? ' today' : '') + '">🎂 ' + E(L.birthdayText(n.birthday)) + '<span>' + E(L.countdownText(x.days)) + '</span></div></div>' +
         '<div class="label-sm">❤️ ชอบที่สุด (Loved)</div><div class="chips">' + (n.loves || []).map((g) => '<span class="chip love-chip">' + E(g) + '</span>').join('') + '</div>' +
         '<div class="label-sm">💚 ชอบ (Liked)</div><div class="chips">' + (n.likes || []).map((g) => '<span class="chip">' + E(g) + '</span>').join('') + '</div>' +
@@ -139,6 +141,7 @@
           '<div><span>อัปเดตข้อมูล</span><b>' + E(m.builtAt || '-') + '</b></div>' +
         '</div>' +
         '<p class="fine">แอปแฟนเมดสำหรับใช้งานส่วนตัว ไม่ได้เกี่ยวข้องกับ ConcernedApe · ชื่อไอเทม/ตัวเลขทั้งหมดเป็นของ ConcernedApe · ข้อมูลจากชุดข้อมูลโอเพนซอร์สแบบ MIT (stardew-valley-data)</p>' +
+        '<p class="fine">รูปภาพตัวละคร/พืช/ปลา/อาคาร/ของสะสม/ไอเทม ดาวน์โหลดจาก <b>Stardew Valley Wiki</b> (stardewvalleywiki.com) มาเก็บไว้ออฟไลน์ในเครื่องสำหรับใช้ส่วนตัว · ภาพและชื่อทั้งหมดเป็นลิขสิทธิ์ของ ConcernedApe · ไม่ได้ใช้เชิงพาณิชย์</p>' +
       '</section>';
   }
 

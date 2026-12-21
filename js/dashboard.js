@@ -65,8 +65,10 @@
       bdayHtml = todayBday.map((n) =>
         '<div class="card npc-bday-card">' +
           '<div class="npc-bday-head">' +
-            '<div><b>' + E(n.name) + '</b> <span class="muted">(' + E(n.nameTh) + ')</span>' +
-            '<div class="muted small">' + E(n.occupation || '') + (n.address ? ' · ' + E(n.address) : '') + '</div></div>' +
+            '<div class="npc-who">' + UI.wimg('npc', n.id, 'wiki-npc', 64) +
+              '<div><b>' + E(n.name) + '</b> <span class="muted">(' + E(n.nameTh) + ')</span>' +
+              '<div class="muted small">' + E(n.occupation || '') + (n.address ? ' · ' + E(n.address) : '') + '</div></div>' +
+            '</div>' +
             '<span class="badge gold">🎉 วันนี้!</span>' +
           '</div>' +
           '<div class="label-sm">ของขวัญที่ชอบที่สุด (Loved)</div>' +
@@ -94,6 +96,7 @@
       return (
         '<div class="row-card fish-row' + (caught ? ' caught' : '') + '">' +
           '<button type="button" class="check-btn' + (caught ? ' on' : '') + '" data-check="' + E(key) + '" aria-pressed="' + caught + '" aria-label="ทำเครื่องหมายว่าจับ ' + E(f.name) + ' แล้ว">' + (caught ? '✓' : '') + '</button>' +
+          UI.wimg('fish', f.name, 'wiki-fish', 44) +
           '<div class="row-main">' +
             '<div class="row-title"><b>' + E(f.name) + '</b> ' + tags.join('') + '</div>' +
             '<div class="row-meta">' + weatherIcon(f.weather) + ' ' + E(L.fishWeatherLabel(f)) + ' · ⏱ ' + E(f.time || 'ทั้งวัน') + ' · 💰 ' + L.fmt(f.sellPrice) + 'g' + (f.difficulty != null ? ' · 🎯 ' + f.difficulty : '') + '</div>' +
@@ -134,7 +137,7 @@
           const c = r.crop, p = r.plan;
           const lastCall = p.growDays === L.plantDaysLeft(date);
           return '<button type="button" class="crop-mini" data-go="crops">' +
-            '<div class="crop-mini-top"><b>' + E(c.name) + '</b>' + (lastCall ? '<span class="tag warn">วันสุดท้าย!</span>' : '') + '</div>' +
+            '<div class="crop-mini-top"><b class="crop-mini-name">' + UI.wimg('crop', c.name, 'wiki-mini', 24) + '<span>' + E(c.name) + '</span></b>' + (lastCall ? '<span class="tag warn">วันสุดท้าย!</span>' : '') + '</div>' +
             '<div class="crop-mini-meta">โต ' + p.growDays + ' วัน · เก็บ ' + p.harvests + ' รอบ' + (c.regrowDays ? ' ♻️' : '') + '</div>' +
             '<div class="crop-mini-profit">+' + L.fmt(p.perDay) + 'g<span>/วัน</span></div>' +
           '</button>';

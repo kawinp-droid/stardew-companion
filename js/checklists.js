@@ -44,6 +44,7 @@
       const on = Store.isChecked(key);
       return '<button type="button" class="check-row' + (on ? ' on' : '') + '" data-check="' + E(key) + '" aria-pressed="' + on + '">' +
         '<span class="box" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
+        UI.wimg('item', it.name, 'wiki-item', 30) +
         '<span class="item-name">' + E(it.name) + '</span>' +
         (it.quantity > 1 ? '<span class="qty">×' + it.quantity + '</span>' : '') +
       '</button>';
@@ -123,10 +124,12 @@
       ? '<div class="tile-grid">' + items.map((x) => {
           const key = L.keyMuseum(x.n);
           const on = Store.isChecked(key);
+          const pic = UI.wimg('museum', x.n, 'wiki-tile', 34);
           return '<button type="button" class="tile' + (on ? ' on' : '') + '" data-check="' + E(key) + '" aria-pressed="' + on + '">' +
             '<span class="box" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
+            (pic || '') +
             '<span class="tile-name">' + E(x.n) + '</span>' +
-            '<span class="tile-kind">' + (x.type === 'artifact' ? '🏺' : '💎') + '</span>' +
+            (pic ? '' : '<span class="tile-kind">' + (x.type === 'artifact' ? '🏺' : '💎') + '</span>') +
           '</button>';
         }).join('') + '</div>'
       : UI.empty('🔍', 'ไม่พบรายการที่ตรงกับตัวกรอง');
@@ -156,7 +159,7 @@
           const key = L.keyPerf(cat.source, n);
           const on = Store.isChecked(key);
           return '<button type="button" class="check-row' + (on ? ' on' : '') + '" data-check="' + E(key) + '" aria-pressed="' + on + '">' +
-            '<span class="box" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="item-name">' + E(n) + '</span></button>';
+            '<span class="box" aria-hidden="true">' + (on ? '✓' : '') + '</span>' + UI.wimg('item', n, 'wiki-item sm', 26) + '<span class="item-name">' + E(n) + '</span></button>';
         }).join('')
       : '<div class="empty small">ไม่พบรายการ</div>';
     return '<div class="perf-tools">' +
@@ -247,8 +250,10 @@
         : '<span class="muted small">ให้ครบ 2 ชิ้นในสัปดาห์นี้แล้ว — รีเซ็ตอัตโนมัติวันอาทิตย์</span>';
       return '<div class="card npc-card' + (today ? ' today' : '') + '">' +
         '<div class="npc-head">' +
-          '<div><b>' + E(n.name) + '</b> <span class="muted">' + E(n.nameTh) + '</span>' +
+          '<div class="npc-who">' + UI.wimg('npc', n.id, 'wiki-npc', 64) +
+            '<div><b>' + E(n.name) + '</b> <span class="muted">' + E(n.nameTh) + '</span>' +
             '<div class="muted small">' + E(n.occupation || '') + (n.marriageable ? ' · 💍 สมรสได้' : '') + '</div></div>' +
+          '</div>' +
           '<div class="npc-bday' + (today ? ' today' : '') + '">🎂 ' + E(L.birthdayText(n.birthday)) + '<span>' + E(L.countdownText(x.days)) + '</span></div>' +
         '</div>' +
         '<div class="chips">' + (n.loves || []).map((g) => '<span class="chip love-chip">❤️ ' + E(g) + '</span>').join('') + '</div>' +

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const version = process.argv[2] || 'v2';
+const version = process.argv[2] || 'v3';
 
 const assets = [
   './',
@@ -14,15 +14,15 @@ const assets = [
   './manifest.webmanifest',
   './css/style.css',
   ...['logic', 'store', 'ui', 'dashboard', 'checklists', 'crops', 'builder', 'database', 'fx', 'app'].map((n) => `./js/${n}.js`),
-  ...['meta', 'npcs', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'perfection', 'calendar'].map((n) => `./data/${n}.js`),
+  ...['meta', 'npcs', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'perfection', 'calendar', 'wiki'].map((n) => `./data/${n}.js`),
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/logo.jpg',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
 ];
-for (const sub of ['bg', 'ui', 'ic']) {
-  const dir = path.join(ROOT, 'assets', sub);
+for (const sub of ['bg', 'ui', 'ic', 'wiki/i']) {
+  const dir = path.join(ROOT, 'assets', ...sub.split('/'));
   if (!existsSync(dir)) continue;
   for (const f of readdirSync(dir).sort()) assets.push(`./assets/${sub}/${f}`);
 }

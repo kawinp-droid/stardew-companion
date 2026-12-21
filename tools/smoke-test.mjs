@@ -276,6 +276,27 @@ Store.setDate({ year: 1, season: 'spring', day: 1, weather: 'sunny' });
 // exportJSON string must not contain "</script"
 check('export JSON has no </script sequence', !/<\/script/i.test(Store.exportJSON()));
 
+// ---------- รูปจริงจาก Wiki (data/wiki.js + assets/wiki/i/) ----------
+load('data/wiki.js');
+const WIKI = sandbox.SDV_WIKI || {};
+const wikiExpected = { npc: 34, crop: 47, fish: 72, building: 25, museum: 95, item: 119 };
+check('SDV_WIKI has all 6 groups with expected counts',
+  Object.keys(wikiExpected).every((g) => WIKI[g] && Object.keys(WIKI[g]).length === wikiExpected[g]));
+check('SDV_WIKI covers every npc/crop/fish/building/museum entry',
+  SDV.npcs.every((n) => WIKI.npc && WIKI.npc[n.id]) &&
+  SDV.crops.every((c) => WIKI.crop && WIKI.crop[c.name]) &&
+  SDV.fish.every((f) => WIKI.fish && WIKI.fish[f.name]) &&
+  SDV.buildings.every((b) => WIKI.building && WIKI.building[b.id]) &&
+  SDV.museum.artifacts.concat(SDV.museum.minerals).every((n) => WIKI.museum && WIKI.museum[n]));
+const wikiPaths = Object.values(WIKI).flatMap((g) => Object.values(g));
+const wikiBad = wikiPaths.filter((p) => !/^assets\/wiki\/i\/[a-z0-9.-]+$/.test(p) || !fs.existsSync(path.join(ROOT, p)) || fs.statSync(path.join(ROOT, p)).size < 100);
+check('every SDV_WIKI image exists in assets/wiki/i/ (' + wikiPaths.length + ' mappings)', wikiPaths.length > 0 && wikiBad.length === 0);
+const swText = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+const notCached = [...new Set(wikiPaths)].filter((p) => !swText.includes("'./" + p + "'"));
+check('sw.js ASSETS caches data/wiki.js and every wiki image', swText.includes("'./data/wiki.js'") && notCached.length === 0);
+check('no stray files in assets/wiki/i/ missing from ASSETS',
+  fs.readdirSync(path.join(ROOT, 'assets/wiki/i')).every((f) => swText.includes("'./assets/wiki/i/" + f + "'")));
+
 // ---------- summary ----------
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length}/${results.length} checks passed`);

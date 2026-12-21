@@ -1,0 +1,2766 @@
+{
+ "source": "https://stardewvalleywiki.com",
+ "api": "https://stardewvalleywiki.com/mediawiki/api.php",
+ "fetchedAt": "2026-12-21",
+ "userAgent": "StardewCompanionPersonalProject/1.0 (personal offline PWA)",
+ "files": {
+  "abigail.png": {
+   "title": "File:Abigail.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/88/Abigail.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1385
+  },
+  "alex.png": {
+   "title": "File:Alex.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/04/Alex.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1401
+  },
+  "caroline.png": {
+   "title": "File:Caroline.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/87/Caroline.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1258
+  },
+  "clint.png": {
+   "title": "File:Clint.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/31/Clint.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1439
+  },
+  "demetrius.png": {
+   "title": "File:Demetrius.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f9/Demetrius.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1229
+  },
+  "dwarf.png": {
+   "title": "File:Dwarf.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/ed/Dwarf.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 738
+  },
+  "elliott.png": {
+   "title": "File:Elliott.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/bd/Elliott.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1833
+  },
+  "emily.png": {
+   "title": "File:Emily.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/28/Emily.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1561
+  },
+  "evelyn.png": {
+   "title": "File:Evelyn.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/8e/Evelyn.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1094
+  },
+  "george.png": {
+   "title": "File:George.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/78/George.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1277
+  },
+  "gus.png": {
+   "title": "File:Gus.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/52/Gus.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1458
+  },
+  "haley.png": {
+   "title": "File:Haley.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1b/Haley.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1838
+  },
+  "harvey.png": {
+   "title": "File:Harvey.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/95/Harvey.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1801
+  },
+  "jas.png": {
+   "title": "File:Jas.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/55/Jas.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1340
+  },
+  "jodi.png": {
+   "title": "File:Jodi.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/41/Jodi.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1412
+  },
+  "kent.png": {
+   "title": "File:Kent.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/99/Kent.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1467
+  },
+  "krobus.png": {
+   "title": "File:Krobus.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/71/Krobus.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 354
+  },
+  "leah.png": {
+   "title": "File:Leah.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e6/Leah.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1614
+  },
+  "leo.png": {
+   "title": "File:Leo.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1d/Leo.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1668
+  },
+  "lewis.png": {
+   "title": "File:Lewis.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/2b/Lewis.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1446
+  },
+  "linus.png": {
+   "title": "File:Linus.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/31/Linus.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1361
+  },
+  "marnie.png": {
+   "title": "File:Marnie.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/52/Marnie.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1639
+  },
+  "maru.png": {
+   "title": "File:Maru.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f8/Maru.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1752
+  },
+  "pam.png": {
+   "title": "File:Pam.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/da/Pam.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1587
+  },
+  "penny.png": {
+   "title": "File:Penny.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/ab/Penny.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1436
+  },
+  "pierre.png": {
+   "title": "File:Pierre.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/7e/Pierre.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1123
+  },
+  "robin.png": {
+   "title": "File:Robin.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1b/Robin.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1592
+  },
+  "sam.png": {
+   "title": "File:Sam.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/94/Sam.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1553
+  },
+  "sandy.png": {
+   "title": "File:Sandy.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/4e/Sandy.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1239
+  },
+  "sebastian.png": {
+   "title": "File:Sebastian.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/a8/Sebastian.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1403
+  },
+  "shane.png": {
+   "title": "File:Shane.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/8b/Shane.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1310
+  },
+  "vincent.png": {
+   "title": "File:Vincent.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f1/Vincent.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1046
+  },
+  "willy.png": {
+   "title": "File:Willy.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/82/Willy.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1282
+  },
+  "wizard.png": {
+   "title": "File:Wizard.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c7/Wizard.png",
+   "width": 128,
+   "height": 128,
+   "bytes": 1576
+  },
+  "parsnip.png": {
+   "title": "File:Parsnip.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/db/Parsnip.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 390
+  },
+  "green-bean.png": {
+   "title": "File:Green Bean.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/5c/Green_Bean.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 251
+  },
+  "cauliflower.png": {
+   "title": "File:Cauliflower.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/aa/Cauliflower.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 274
+  },
+  "potato.png": {
+   "title": "File:Potato.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c2/Potato.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 320
+  },
+  "garlic.png": {
+   "title": "File:Garlic.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/cc/Garlic.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 289
+  },
+  "kale.png": {
+   "title": "File:Kale.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d1/Kale.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 353
+  },
+  "rhubarb.png": {
+   "title": "File:Rhubarb.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/6e/Rhubarb.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 323
+  },
+  "strawberry.png": {
+   "title": "File:Strawberry.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/6d/Strawberry.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 341
+  },
+  "unmilled-rice.png": {
+   "title": "File:Unmilled Rice.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/fe/Unmilled_Rice.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 240
+  },
+  "tulip.png": {
+   "title": "File:Tulip.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/cf/Tulip.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 308
+  },
+  "blue-jazz.png": {
+   "title": "File:Blue Jazz.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/2f/Blue_Jazz.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 215
+  },
+  "carrot.png": {
+   "title": "File:Carrot.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c3/Carrot.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 318
+  },
+  "coffee-bean.png": {
+   "title": "File:Coffee Bean.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/33/Coffee_Bean.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 272
+  },
+  "melon.png": {
+   "title": "File:Melon.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/19/Melon.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 333
+  },
+  "tomato.png": {
+   "title": "File:Tomato.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/9d/Tomato.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 314
+  },
+  "blueberry.png": {
+   "title": "File:Blueberry.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/9e/Blueberry.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 213
+  },
+  "hot-pepper.png": {
+   "title": "File:Hot Pepper.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f1/Hot_Pepper.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 232
+  },
+  "radish.png": {
+   "title": "File:Radish.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d5/Radish.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 275
+  },
+  "red-cabbage.png": {
+   "title": "File:Red Cabbage.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/2d/Red_Cabbage.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 246
+  },
+  "starfruit.png": {
+   "title": "File:Starfruit.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/db/Starfruit.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 284
+  },
+  "hops.png": {
+   "title": "File:Hops.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/59/Hops.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 317
+  },
+  "poppy.png": {
+   "title": "File:Poppy.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/37/Poppy.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 317
+  },
+  "summer-spangle.png": {
+   "title": "File:Summer Spangle.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/9f/Summer_Spangle.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 298
+  },
+  "summer-squash.png": {
+   "title": "File:Summer Squash.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/43/Summer_Squash.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 295
+  },
+  "taro-root.png": {
+   "title": "File:Taro Root.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/01/Taro_Root.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 262
+  },
+  "corn.png": {
+   "title": "File:Corn.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f8/Corn.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 311
+  },
+  "wheat.png": {
+   "title": "File:Wheat.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e2/Wheat.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 305
+  },
+  "sunflower.png": {
+   "title": "File:Sunflower.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/81/Sunflower.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 309
+  },
+  "pumpkin.png": {
+   "title": "File:Pumpkin.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/64/Pumpkin.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 304
+  },
+  "eggplant.png": {
+   "title": "File:Eggplant.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/8f/Eggplant.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 260
+  },
+  "artichoke.png": {
+   "title": "File:Artichoke.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/dd/Artichoke.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 251
+  },
+  "amaranth.png": {
+   "title": "File:Amaranth.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f6/Amaranth.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 286
+  },
+  "grape.png": {
+   "title": "File:Grape.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c2/Grape.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 423
+  },
+  "cranberries.png": {
+   "title": "File:Cranberries.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/6e/Cranberries.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 265
+  },
+  "bok-choy.png": {
+   "title": "File:Bok Choy.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/40/Bok_Choy.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 307
+  },
+  "yam.png": {
+   "title": "File:Yam.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/52/Yam.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 241
+  },
+  "beet.png": {
+   "title": "File:Beet.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/a4/Beet.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 319
+  },
+  "sweet-gem-berry.png": {
+   "title": "File:Sweet Gem Berry.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/88/Sweet_Gem_Berry.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 313
+  },
+  "fairy-rose.png": {
+   "title": "File:Fairy Rose.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/5c/Fairy_Rose.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 311
+  },
+  "broccoli.png": {
+   "title": "File:Broccoli.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f1/Broccoli.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 343
+  },
+  "powdermelon.png": {
+   "title": "File:Powdermelon.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/aa/Powdermelon.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 364
+  },
+  "ancient-fruit.png": {
+   "title": "File:Ancient Fruit.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/01/Ancient_Fruit.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 338
+  },
+  "cactus-fruit.png": {
+   "title": "File:Cactus Fruit.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/32/Cactus_Fruit.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 294
+  },
+  "pineapple.png": {
+   "title": "File:Pineapple.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/fb/Pineapple.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 353
+  },
+  "qi-fruit.png": {
+   "title": "File:Qi Fruit.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/b9/Qi_Fruit.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 350
+  },
+  "tea-leaves.png": {
+   "title": "File:Tea Leaves.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/5b/Tea_Leaves.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 318
+  },
+  "fiber.png": {
+   "title": "File:Fiber.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/45/Fiber.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 315
+  },
+  "pufferfish.png": {
+   "title": "File:Pufferfish.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/ba/Pufferfish.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 364
+  },
+  "anchovy.png": {
+   "title": "File:Anchovy.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/79/Anchovy.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 248
+  },
+  "tuna.png": {
+   "title": "File:Tuna.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c5/Tuna.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 366
+  },
+  "sardine.png": {
+   "title": "File:Sardine.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/04/Sardine.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 294
+  },
+  "bream.png": {
+   "title": "File:Bream.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/82/Bream.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 305
+  },
+  "largemouth-bass.png": {
+   "title": "File:Largemouth Bass.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/11/Largemouth_Bass.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 333
+  },
+  "smallmouth-bass.png": {
+   "title": "File:Smallmouth Bass.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/a5/Smallmouth_Bass.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 360
+  },
+  "rainbow-trout.png": {
+   "title": "File:Rainbow Trout.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/14/Rainbow_Trout.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 355
+  },
+  "salmon.png": {
+   "title": "File:Salmon.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e0/Salmon.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 358
+  },
+  "walleye.png": {
+   "title": "File:Walleye.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/05/Walleye.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 339
+  },
+  "perch.png": {
+   "title": "File:Perch.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/43/Perch.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 360
+  },
+  "carp.png": {
+   "title": "File:Carp.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/a8/Carp.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 283
+  },
+  "catfish.png": {
+   "title": "File:Catfish.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/99/Catfish.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 298
+  },
+  "pike.png": {
+   "title": "File:Pike.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/31/Pike.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 361
+  },
+  "sunfish.png": {
+   "title": "File:Sunfish.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/56/Sunfish.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 374
+  },
+  "red-mullet.png": {
+   "title": "File:Red Mullet.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f2/Red_Mullet.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 359
+  },
+  "herring.png": {
+   "title": "File:Herring.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f1/Herring.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 314
+  },
+  "eel.png": {
+   "title": "File:Eel.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/91/Eel.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 328
+  },
+  "octopus.png": {
+   "title": "File:Octopus.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/5a/Octopus.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 399
+  },
+  "red-snapper.png": {
+   "title": "File:Red Snapper.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d3/Red_Snapper.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 299
+  },
+  "squid.png": {
+   "title": "File:Squid.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/81/Squid.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 364
+  },
+  "seaweed.png": {
+   "title": "File:Seaweed.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/13/Seaweed.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 342
+  },
+  "green-algae.png": {
+   "title": "File:Green Algae.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/6d/Green_Algae.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 329
+  },
+  "sea-cucumber.png": {
+   "title": "File:Sea Cucumber.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/a9/Sea_Cucumber.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 320
+  },
+  "super-cucumber.png": {
+   "title": "File:Super Cucumber.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d5/Super_Cucumber.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 343
+  },
+  "ghostfish.png": {
+   "title": "File:Ghostfish.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/72/Ghostfish.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 365
+  },
+  "white-algae.png": {
+   "title": "File:White Algae.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f7/White_Algae.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 334
+  },
+  "stonefish.png": {
+   "title": "File:Stonefish.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/03/Stonefish.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 365
+  },
+  "crimsonfish.png": {
+   "title": "File:Crimsonfish.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/dc/Crimsonfish.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 272
+  },
+  "angler.png": {
+   "title": "File:Angler.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/bf/Angler.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 309
+  },
+  "ice-pip.png": {
+   "title": "File:Ice Pip.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/63/Ice_Pip.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 334
+  },
+  "lava-eel.png": {
+   "title": "File:Lava Eel.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/12/Lava_Eel.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 344
+  },
+  "legend.png": {
+   "title": "File:Legend.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/10/Legend.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 411
+  },
+  "sandfish.png": {
+   "title": "File:Sandfish.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/bb/Sandfish.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 371
+  },
+  "scorpion-carp.png": {
+   "title": "File:Scorpion Carp.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/76/Scorpion_Carp.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 375
+  },
+  "flounder.png": {
+   "title": "File:Flounder.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/85/Flounder.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 338
+  },
+  "midnight-carp.png": {
+   "title": "File:Midnight Carp.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/33/Midnight_Carp.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 302
+  },
+  "clam.png": {
+   "title": "File:Clam.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/ed/Clam.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 267
+  },
+  "mutant-carp.png": {
+   "title": "File:Mutant Carp.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/cb/Mutant_Carp.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 413
+  },
+  "sturgeon.png": {
+   "title": "File:Sturgeon.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/42/Sturgeon.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 334
+  },
+  "tiger-trout.png": {
+   "title": "File:Tiger Trout.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/01/Tiger_Trout.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 371
+  },
+  "bullhead.png": {
+   "title": "File:Bullhead.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/db/Bullhead.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 264
+  },
+  "tilapia.png": {
+   "title": "File:Tilapia.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/73/Tilapia.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 371
+  },
+  "chub.png": {
+   "title": "File:Chub.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/bd/Chub.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 252
+  },
+  "dorado.png": {
+   "title": "File:Dorado.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/18/Dorado.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 350
+  },
+  "albacore.png": {
+   "title": "File:Albacore.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e1/Albacore.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 285
+  },
+  "shad.png": {
+   "title": "File:Shad.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/ef/Shad.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 366
+  },
+  "lingcod.png": {
+   "title": "File:Lingcod.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/87/Lingcod.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 314
+  },
+  "halibut.png": {
+   "title": "File:Halibut.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/02/Halibut.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 357
+  },
+  "lobster.png": {
+   "title": "File:Lobster.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/9f/Lobster.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 318
+  },
+  "crayfish.png": {
+   "title": "File:Crayfish.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/53/Crayfish.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 252
+  },
+  "crab.png": {
+   "title": "File:Crab.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/63/Crab.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 281
+  },
+  "cockle.png": {
+   "title": "File:Cockle.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/ad/Cockle.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 249
+  },
+  "mussel.png": {
+   "title": "File:Mussel.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/aa/Mussel.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 254
+  },
+  "shrimp.png": {
+   "title": "File:Shrimp.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/91/Shrimp.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 298
+  },
+  "snail.png": {
+   "title": "File:Snail.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d2/Snail.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 347
+  },
+  "periwinkle.png": {
+   "title": "File:Periwinkle.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1d/Periwinkle.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 318
+  },
+  "oyster.png": {
+   "title": "File:Oyster.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/54/Oyster.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 276
+  },
+  "woodskip.png": {
+   "title": "File:Woodskip.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/97/Woodskip.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 370
+  },
+  "glacierfish.png": {
+   "title": "File:Glacierfish.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/fd/Glacierfish.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 317
+  },
+  "void-salmon.png": {
+   "title": "File:Void Salmon.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/ad/Void_Salmon.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 305
+  },
+  "slimejack.png": {
+   "title": "File:Slimejack.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/34/Slimejack.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 299
+  },
+  "midnight-squid.png": {
+   "title": "File:Midnight Squid.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/83/Midnight_Squid.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 310
+  },
+  "spook-fish.png": {
+   "title": "File:Spook Fish.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/8c/Spook_Fish.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 337
+  },
+  "blobfish.png": {
+   "title": "File:Blobfish.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/7f/Blobfish.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 312
+  },
+  "stingray.png": {
+   "title": "File:Stingray.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/3a/Stingray.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 321
+  },
+  "lionfish.png": {
+   "title": "File:Lionfish.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/bb/Lionfish.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 309
+  },
+  "blue-discus.png": {
+   "title": "File:Blue Discus.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/ee/Blue_Discus.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 334
+  },
+  "goby.png": {
+   "title": "File:Goby.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/67/Goby.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 350
+  },
+  "sea-jelly.png": {
+   "title": "File:Sea Jelly.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d5/Sea_Jelly.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 343
+  },
+  "river-jelly.png": {
+   "title": "File:River Jelly.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/80/River_Jelly.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 353
+  },
+  "cave-jelly.png": {
+   "title": "File:Cave Jelly.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/0a/Cave_Jelly.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 398
+  },
+  "coop.png": {
+   "title": "File:Coop.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/48/Coop.png",
+   "width": 384,
+   "height": 436,
+   "bytes": 4814
+  },
+  "big-coop.png": {
+   "title": "File:Big Coop.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d5/Big_Coop.png",
+   "width": 384,
+   "height": 444,
+   "bytes": 5622
+  },
+  "deluxe-coop.png": {
+   "title": "File:Deluxe Coop.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/51/Deluxe_Coop.png",
+   "width": 384,
+   "height": 444,
+   "bytes": 4581
+  },
+  "barn.png": {
+   "title": "File:Barn.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f8/Barn.png",
+   "width": 336,
+   "height": 336,
+   "bytes": 3672
+  },
+  "big-barn.png": {
+   "title": "File:Big Barn.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/81/Big_Barn.png",
+   "width": 336,
+   "height": 336,
+   "bytes": 3943
+  },
+  "deluxe-barn.png": {
+   "title": "File:Deluxe Barn.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/3d/Deluxe_Barn.png",
+   "width": 336,
+   "height": 336,
+   "bytes": 4319
+  },
+  "well.png": {
+   "title": "File:Well.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/41/Well.png",
+   "width": 192,
+   "height": 300,
+   "bytes": 2493
+  },
+  "silo.png": {
+   "title": "File:Silo.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/5f/Silo.png",
+   "width": 192,
+   "height": 512,
+   "bytes": 2733
+  },
+  "mill.png": {
+   "title": "File:Mill.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/90/Mill.png",
+   "width": 192,
+   "height": 387,
+   "bytes": 2958
+  },
+  "shed.png": {
+   "title": "File:Shed.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/15/Shed.png",
+   "width": 336,
+   "height": 384,
+   "bytes": 4655
+  },
+  "big-shed.png": {
+   "title": "File:Big Shed.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d0/Big_Shed.png",
+   "width": 336,
+   "height": 384,
+   "bytes": 5049
+  },
+  "fish-pond.png": {
+   "title": "File:Fish Pond.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/65/Fish_Pond.png",
+   "width": 319,
+   "height": 416,
+   "bytes": 8358
+  },
+  "horse-stable.png": {
+   "title": "File:Horse Stable.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/24/Horse_Stable.png",
+   "width": 128,
+   "height": 192,
+   "bytes": 2470
+  },
+  "slime-hutch.png": {
+   "title": "File:Slime Hutch.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/22/Slime_Hutch.png",
+   "width": 336,
+   "height": 336,
+   "bytes": 3978
+  },
+  "pet-bowl-empty.png": {
+   "title": "File:Pet Bowl empty.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/63/Pet_Bowl_empty.png",
+   "width": 117,
+   "height": 117,
+   "bytes": 2859
+  },
+  "shipping-bin-anim.gif": {
+   "title": "File:Shipping Bin Anim.gif",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1b/Shipping_Bin_Anim.gif",
+   "width": 136,
+   "height": 152,
+   "bytes": 336831
+  },
+  "junimo-hut.png": {
+   "title": "File:Junimo Hut.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/73/Junimo_Hut.png",
+   "width": 144,
+   "height": 192,
+   "bytes": 3626
+  },
+  "earth-obelisk.png": {
+   "title": "File:Earth Obelisk.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/3c/Earth_Obelisk.png",
+   "width": 144,
+   "height": 384,
+   "bytes": 4404
+  },
+  "water-obelisk.png": {
+   "title": "File:Water Obelisk.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/b7/Water_Obelisk.png",
+   "width": 144,
+   "height": 384,
+   "bytes": 4039
+  },
+  "desert-obelisk.png": {
+   "title": "File:Desert Obelisk.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/60/Desert_Obelisk.png",
+   "width": 144,
+   "height": 384,
+   "bytes": 5528
+  },
+  "island-obelisk.png": {
+   "title": "File:Island Obelisk.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/18/Island_Obelisk.png",
+   "width": 144,
+   "height": 384,
+   "bytes": 8617
+  },
+  "gold-clock.png": {
+   "title": "File:Gold Clock.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/b5/Gold_Clock.png",
+   "width": 144,
+   "height": 240,
+   "bytes": 1673
+  },
+  "house-tier-1.png": {
+   "title": "File:House (tier 1).png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/30/House_%28tier_1%29.png",
+   "width": 432,
+   "height": 432,
+   "bytes": 6615
+  },
+  "house-tier-2.png": {
+   "title": "File:House (tier 2).png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/5d/House_%28tier_2%29.png",
+   "width": 144,
+   "height": 144,
+   "bytes": 4028
+  },
+  "house-tier-3.png": {
+   "title": "File:House (tier 3).png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/51/House_%28tier_3%29.png",
+   "width": 145,
+   "height": 144,
+   "bytes": 3848
+  },
+  "dwarf-scroll-i.png": {
+   "title": "File:Dwarf Scroll I.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/b9/Dwarf_Scroll_I.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 365
+  },
+  "dwarf-scroll-ii.png": {
+   "title": "File:Dwarf Scroll II.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/ca/Dwarf_Scroll_II.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 365
+  },
+  "dwarf-scroll-iii.png": {
+   "title": "File:Dwarf Scroll III.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/ec/Dwarf_Scroll_III.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 365
+  },
+  "dwarf-scroll-iv.png": {
+   "title": "File:Dwarf Scroll IV.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/85/Dwarf_Scroll_IV.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 364
+  },
+  "chipped-amphora.png": {
+   "title": "File:Chipped Amphora.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/9e/Chipped_Amphora.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 244
+  },
+  "arrowhead.png": {
+   "title": "File:Arrowhead.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d1/Arrowhead.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 208
+  },
+  "ancient-doll.png": {
+   "title": "File:Ancient Doll.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c0/Ancient_Doll.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 355
+  },
+  "elvish-jewelry.png": {
+   "title": "File:Elvish Jewelry.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/9d/Elvish_Jewelry.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 325
+  },
+  "chewing-stick.png": {
+   "title": "File:Chewing Stick.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d2/Chewing_Stick.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 215
+  },
+  "ornamental-fan.png": {
+   "title": "File:Ornamental Fan.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/ab/Ornamental_Fan.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 337
+  },
+  "dinosaur-egg.png": {
+   "title": "File:Dinosaur Egg.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/a1/Dinosaur_Egg.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 346
+  },
+  "rare-disc.png": {
+   "title": "File:Rare Disc.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e0/Rare_Disc.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 383
+  },
+  "ancient-sword.png": {
+   "title": "File:Ancient Sword.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/76/Ancient_Sword.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 266
+  },
+  "rusty-spoon.png": {
+   "title": "File:Rusty Spoon.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/4e/Rusty_Spoon.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 290
+  },
+  "rusty-spur.png": {
+   "title": "File:Rusty Spur.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/cd/Rusty_Spur.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 305
+  },
+  "rusty-cog.png": {
+   "title": "File:Rusty Cog.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/74/Rusty_Cog.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 353
+  },
+  "chicken-statue.png": {
+   "title": "File:Chicken Statue.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/af/Chicken_Statue.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 301
+  },
+  "ancient-seed.png": {
+   "title": "File:Ancient Seed.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/af/Ancient_Seed.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 208
+  },
+  "prehistoric-tool.png": {
+   "title": "File:Prehistoric Tool.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/26/Prehistoric_Tool.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 300
+  },
+  "dried-starfish.png": {
+   "title": "File:Dried Starfish.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/df/Dried_Starfish.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 301
+  },
+  "anchor.png": {
+   "title": "File:Anchor.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c0/Anchor.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 239
+  },
+  "glass-shards.png": {
+   "title": "File:Glass Shards.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/b9/Glass_Shards.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 253
+  },
+  "bone-flute.png": {
+   "title": "File:Bone Flute.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/fc/Bone_Flute.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 206
+  },
+  "prehistoric-handaxe.png": {
+   "title": "File:Prehistoric Handaxe.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/07/Prehistoric_Handaxe.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 256
+  },
+  "dwarvish-helm.png": {
+   "title": "File:Dwarvish Helm.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/8b/Dwarvish_Helm.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 331
+  },
+  "dwarf-gadget.png": {
+   "title": "File:Dwarf Gadget.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/58/Dwarf_Gadget.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 338
+  },
+  "ancient-drum.png": {
+   "title": "File:Ancient Drum.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1e/Ancient_Drum.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 235
+  },
+  "golden-mask.png": {
+   "title": "File:Golden Mask.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/7e/Golden_Mask.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 347
+  },
+  "golden-relic.png": {
+   "title": "File:Golden Relic.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/37/Golden_Relic.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 306
+  },
+  "strange-doll-green.png": {
+   "title": "File:Strange Doll (green).png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/39/Strange_Doll_%28green%29.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 356
+  },
+  "strange-doll-yellow.png": {
+   "title": "File:Strange Doll (yellow).png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/ef/Strange_Doll_%28yellow%29.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 397
+  },
+  "prehistoric-scapula.png": {
+   "title": "File:Prehistoric Scapula.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/ee/Prehistoric_Scapula.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 305
+  },
+  "prehistoric-tibia.png": {
+   "title": "File:Prehistoric Tibia.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/ce/Prehistoric_Tibia.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 295
+  },
+  "prehistoric-skull.png": {
+   "title": "File:Prehistoric Skull.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/58/Prehistoric_Skull.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 311
+  },
+  "skeletal-hand.png": {
+   "title": "File:Skeletal Hand.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/da/Skeletal_Hand.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 297
+  },
+  "prehistoric-rib.png": {
+   "title": "File:Prehistoric Rib.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/62/Prehistoric_Rib.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 250
+  },
+  "prehistoric-vertebra.png": {
+   "title": "File:Prehistoric Vertebra.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e9/Prehistoric_Vertebra.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 309
+  },
+  "skeletal-tail.png": {
+   "title": "File:Skeletal Tail.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/29/Skeletal_Tail.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 221
+  },
+  "nautilus-fossil.png": {
+   "title": "File:Nautilus Fossil.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/3b/Nautilus_Fossil.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 304
+  },
+  "amphibian-fossil.png": {
+   "title": "File:Amphibian Fossil.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/cf/Amphibian_Fossil.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 282
+  },
+  "palm-fossil.png": {
+   "title": "File:Palm Fossil.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e1/Palm_Fossil.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 372
+  },
+  "trilobite.png": {
+   "title": "File:Trilobite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/2b/Trilobite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 398
+  },
+  "quartz.png": {
+   "title": "File:Quartz.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/cf/Quartz.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 258
+  },
+  "earth-crystal.png": {
+   "title": "File:Earth Crystal.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/74/Earth_Crystal.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 244
+  },
+  "frozen-tear.png": {
+   "title": "File:Frozen Tear.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/ec/Frozen_Tear.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 214
+  },
+  "fire-quartz.png": {
+   "title": "File:Fire Quartz.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/5b/Fire_Quartz.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 276
+  },
+  "emerald.png": {
+   "title": "File:Emerald.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/6a/Emerald.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 247
+  },
+  "aquamarine.png": {
+   "title": "File:Aquamarine.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/a2/Aquamarine.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 239
+  },
+  "ruby.png": {
+   "title": "File:Ruby.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/a9/Ruby.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 252
+  },
+  "amethyst.png": {
+   "title": "File:Amethyst.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/2e/Amethyst.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 269
+  },
+  "topaz.png": {
+   "title": "File:Topaz.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/a5/Topaz.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 251
+  },
+  "jade.png": {
+   "title": "File:Jade.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/7e/Jade.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 242
+  },
+  "diamond.png": {
+   "title": "File:Diamond.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/ea/Diamond.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 262
+  },
+  "prismatic-shard.png": {
+   "title": "File:Prismatic Shard.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/56/Prismatic_Shard.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 435
+  },
+  "tigerseye.png": {
+   "title": "File:Tigerseye.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/6e/Tigerseye.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 250
+  },
+  "opal.png": {
+   "title": "File:Opal.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/3c/Opal.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 466
+  },
+  "fire-opal.png": {
+   "title": "File:Fire Opal.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/60/Fire_Opal.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 279
+  },
+  "alamite.png": {
+   "title": "File:Alamite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/7c/Alamite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 281
+  },
+  "bixite.png": {
+   "title": "File:Bixite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/98/Bixite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 214
+  },
+  "baryte.png": {
+   "title": "File:Baryte.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/aa/Baryte.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 230
+  },
+  "aerinite.png": {
+   "title": "File:Aerinite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/6b/Aerinite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 298
+  },
+  "calcite.png": {
+   "title": "File:Calcite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/97/Calcite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 243
+  },
+  "dolomite.png": {
+   "title": "File:Dolomite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d4/Dolomite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 301
+  },
+  "esperite.png": {
+   "title": "File:Esperite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/aa/Esperite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 325
+  },
+  "fluorapatite.png": {
+   "title": "File:Fluorapatite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/4a/Fluorapatite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 223
+  },
+  "geminite.png": {
+   "title": "File:Geminite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/54/Geminite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 313
+  },
+  "helvite.png": {
+   "title": "File:Helvite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/3f/Helvite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 241
+  },
+  "jamborite.png": {
+   "title": "File:Jamborite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/4b/Jamborite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 249
+  },
+  "jagoite.png": {
+   "title": "File:Jagoite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c3/Jagoite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 275
+  },
+  "kyanite.png": {
+   "title": "File:Kyanite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e4/Kyanite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 254
+  },
+  "lunarite.png": {
+   "title": "File:Lunarite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/06/Lunarite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 289
+  },
+  "malachite.png": {
+   "title": "File:Malachite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/ad/Malachite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 239
+  },
+  "neptunite.png": {
+   "title": "File:Neptunite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/05/Neptunite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 215
+  },
+  "lemon-stone.png": {
+   "title": "File:Lemon Stone.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/31/Lemon_Stone.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 219
+  },
+  "nekoite.png": {
+   "title": "File:Nekoite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/53/Nekoite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 309
+  },
+  "orpiment.png": {
+   "title": "File:Orpiment.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/41/Orpiment.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 265
+  },
+  "petrified-slime.png": {
+   "title": "File:Petrified Slime.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/24/Petrified_Slime.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 259
+  },
+  "thunder-egg.png": {
+   "title": "File:Thunder Egg.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/14/Thunder_Egg.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 251
+  },
+  "pyrite.png": {
+   "title": "File:Pyrite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/64/Pyrite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 258
+  },
+  "ocean-stone.png": {
+   "title": "File:Ocean Stone.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f1/Ocean_Stone.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 338
+  },
+  "ghost-crystal.png": {
+   "title": "File:Ghost Crystal.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d0/Ghost_Crystal.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 300
+  },
+  "jasper.png": {
+   "title": "File:Jasper.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/9b/Jasper.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 249
+  },
+  "celestine.png": {
+   "title": "File:Celestine.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/19/Celestine.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 227
+  },
+  "marble.png": {
+   "title": "File:Marble.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/82/Marble.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 287
+  },
+  "sandstone.png": {
+   "title": "File:Sandstone.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d6/Sandstone.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 223
+  },
+  "granite.png": {
+   "title": "File:Granite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/4a/Granite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 252
+  },
+  "basalt.png": {
+   "title": "File:Basalt.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/22/Basalt.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 228
+  },
+  "limestone.png": {
+   "title": "File:Limestone.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/4e/Limestone.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 243
+  },
+  "soapstone.png": {
+   "title": "File:Soapstone.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/81/Soapstone.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 308
+  },
+  "hematite.png": {
+   "title": "File:Hematite.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/b1/Hematite.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 303
+  },
+  "mudstone.png": {
+   "title": "File:Mudstone.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/52/Mudstone.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 265
+  },
+  "obsidian.png": {
+   "title": "File:Obsidian.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/23/Obsidian.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 255
+  },
+  "slate.png": {
+   "title": "File:Slate.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/97/Slate.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 246
+  },
+  "fairy-stone.png": {
+   "title": "File:Fairy Stone.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d9/Fairy_Stone.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 294
+  },
+  "star-shards.png": {
+   "title": "File:Star Shards.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/3f/Star_Shards.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 287
+  },
+  "wild-horseradish.png": {
+   "title": "File:Wild Horseradish.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/90/Wild_Horseradish.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 400
+  },
+  "daffodil.png": {
+   "title": "File:Daffodil.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/4b/Daffodil.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 427
+  },
+  "leek.png": {
+   "title": "File:Leek.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/57/Leek.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 374
+  },
+  "dandelion.png": {
+   "title": "File:Dandelion.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/b1/Dandelion.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 367
+  },
+  "spice-berry.png": {
+   "title": "File:Spice Berry.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c6/Spice_Berry.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 390
+  },
+  "sweet-pea.png": {
+   "title": "File:Sweet Pea.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d9/Sweet_Pea.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 422
+  },
+  "common-mushroom.png": {
+   "title": "File:Common Mushroom.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/2e/Common_Mushroom.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 223
+  },
+  "wild-plum.png": {
+   "title": "File:Wild Plum.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/3b/Wild_Plum.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 251
+  },
+  "hazelnut.png": {
+   "title": "File:Hazelnut.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/31/Hazelnut.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 261
+  },
+  "blackberry.png": {
+   "title": "File:Blackberry.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/25/Blackberry.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 293
+  },
+  "winter-root.png": {
+   "title": "File:Winter Root.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/11/Winter_Root.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 242
+  },
+  "crystal-fruit.png": {
+   "title": "File:Crystal Fruit.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/16/Crystal_Fruit.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 339
+  },
+  "snow-yam.png": {
+   "title": "File:Snow Yam.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/3f/Snow_Yam.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 324
+  },
+  "crocus.png": {
+   "title": "File:Crocus.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/2f/Crocus.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 299
+  },
+  "wood.png": {
+   "title": "File:Wood.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/df/Wood.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 266
+  },
+  "stone.png": {
+   "title": "File:Stone.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/d/d4/Stone.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 217
+  },
+  "hardwood.png": {
+   "title": "File:Hardwood.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/ed/Hardwood.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 322
+  },
+  "coconut.png": {
+   "title": "File:Coconut.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/2f/Coconut.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 251
+  },
+  "cave-carrot.png": {
+   "title": "File:Cave Carrot.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/34/Cave_Carrot.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 272
+  },
+  "red-mushroom.png": {
+   "title": "File:Red Mushroom.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e1/Red_Mushroom.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 263
+  },
+  "purple-mushroom.png": {
+   "title": "File:Purple Mushroom.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/4b/Purple_Mushroom.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 310
+  },
+  "maple-syrup.png": {
+   "title": "File:Maple Syrup.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/6a/Maple_Syrup.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 320
+  },
+  "oak-resin.png": {
+   "title": "File:Oak Resin.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/40/Oak_Resin.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 271
+  },
+  "pine-tar.png": {
+   "title": "File:Pine Tar.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/ce/Pine_Tar.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 316
+  },
+  "morel.png": {
+   "title": "File:Morel.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/b1/Morel.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 258
+  },
+  "large-milk.png": {
+   "title": "File:Large Milk.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/67/Large_Milk.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 362
+  },
+  "large-brown-egg.png": {
+   "title": "File:Large Brown Egg.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/9/91/Large_Brown_Egg.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 279
+  },
+  "large-egg.png": {
+   "title": "File:Large Egg.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/5d/Large_Egg.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 262
+  },
+  "large-goat-milk.png": {
+   "title": "File:Large Goat Milk.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f2/Large_Goat_Milk.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 361
+  },
+  "wool.png": {
+   "title": "File:Wool.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/34/Wool.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 333
+  },
+  "duck-egg.png": {
+   "title": "File:Duck Egg.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/31/Duck_Egg.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 252
+  },
+  "truffle-oil.png": {
+   "title": "File:Truffle Oil.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/3d/Truffle_Oil.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 286
+  },
+  "cloth.png": {
+   "title": "File:Cloth.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/5/51/Cloth.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 287
+  },
+  "goat-cheese.png": {
+   "title": "File:Goat Cheese.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c8/Goat_Cheese.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 288
+  },
+  "cheese.png": {
+   "title": "File:Cheese.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/a5/Cheese.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 229
+  },
+  "honey.png": {
+   "title": "File:Honey.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c6/Honey.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 307
+  },
+  "jelly.png": {
+   "title": "File:Jelly.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/0/05/Jelly.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 293
+  },
+  "apple.png": {
+   "title": "File:Apple.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/7/7d/Apple.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 209
+  },
+  "apricot.png": {
+   "title": "File:Apricot.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/fc/Apricot.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 181
+  },
+  "orange.png": {
+   "title": "File:Orange.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/43/Orange.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 326
+  },
+  "peach.png": {
+   "title": "File:Peach.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e2/Peach.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 276
+  },
+  "pomegranate.png": {
+   "title": "File:Pomegranate.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1b/Pomegranate.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 237
+  },
+  "cherry.png": {
+   "title": "File:Cherry.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/2/20/Cherry.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 270
+  },
+  "copper-bar.png": {
+   "title": "File:Copper Bar.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f1/Copper_Bar.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 240
+  },
+  "iron-bar.png": {
+   "title": "File:Iron Bar.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/6c/Iron_Bar.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 269
+  },
+  "gold-bar.png": {
+   "title": "File:Gold Bar.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/4e/Gold_Bar.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 275
+  },
+  "slime.png": {
+   "title": "File:Slime.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/38/Slime.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 256
+  },
+  "bat-wing.png": {
+   "title": "File:Bat Wing.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/3/35/Bat_Wing.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 211
+  },
+  "solar-essence.png": {
+   "title": "File:Solar Essence.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f4/Solar_Essence.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 290
+  },
+  "void-essence.png": {
+   "title": "File:Void Essence.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/1f/Void_Essence.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 325
+  },
+  "fiddlehead-fern.png": {
+   "title": "File:Fiddlehead Fern.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/4/48/Fiddlehead_Fern.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 335
+  },
+  "truffle.png": {
+   "title": "File:Truffle.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f2/Truffle.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 355
+  },
+  "maki-roll.png": {
+   "title": "File:Maki Roll.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/b6/Maki_Roll.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 252
+  },
+  "fried-egg.png": {
+   "title": "File:Fried Egg.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/1/18/Fried_Egg.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 333
+  },
+  "sea-urchin.png": {
+   "title": "File:Sea Urchin.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/e/e7/Sea_Urchin.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 308
+  },
+  "duck-feather.png": {
+   "title": "File:Duck Feather.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/f/f9/Duck_Feather.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 410
+  },
+  "nautilus-shell.png": {
+   "title": "File:Nautilus Shell.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/a4/Nautilus_Shell.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 344
+  },
+  "frozen-geode.png": {
+   "title": "File:Frozen Geode.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/b/bf/Frozen_Geode.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 254
+  },
+  "hay.png": {
+   "title": "File:Hay.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/a/aa/Hay.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 350
+  },
+  "wine.png": {
+   "title": "File:Wine.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/6/69/Wine.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 341
+  },
+  "rabbits-foot.png": {
+   "title": "File:Rabbit's Foot.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/ca/Rabbit%27s_Foot.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 324
+  },
+  "dinosaur-mayonnaise.png": {
+   "title": "File:Dinosaur Mayonnaise.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/c/c3/Dinosaur_Mayonnaise.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 319
+  },
+  "caviar.png": {
+   "title": "File:Caviar.png",
+   "url": "https://stardewvalleywiki.com/mediawiki/images/en/8/89/Caviar.png",
+   "width": 48,
+   "height": 48,
+   "bytes": 294
+  }
+ },
+ "groups": {
+  "npc": {
+   "abigail": "assets/wiki/i/abigail.png",
+   "alex": "assets/wiki/i/alex.png",
+   "caroline": "assets/wiki/i/caroline.png",
+   "clint": "assets/wiki/i/clint.png",
+   "demetrius": "assets/wiki/i/demetrius.png",
+   "dwarf": "assets/wiki/i/dwarf.png",
+   "elliott": "assets/wiki/i/elliott.png",
+   "emily": "assets/wiki/i/emily.png",
+   "evelyn": "assets/wiki/i/evelyn.png",
+   "george": "assets/wiki/i/george.png",
+   "gus": "assets/wiki/i/gus.png",
+   "haley": "assets/wiki/i/haley.png",
+   "harvey": "assets/wiki/i/harvey.png",
+   "jas": "assets/wiki/i/jas.png",
+   "jodi": "assets/wiki/i/jodi.png",
+   "kent": "assets/wiki/i/kent.png",
+   "krobus": "assets/wiki/i/krobus.png",
+   "leah": "assets/wiki/i/leah.png",
+   "leo": "assets/wiki/i/leo.png",
+   "lewis": "assets/wiki/i/lewis.png",
+   "linus": "assets/wiki/i/linus.png",
+   "marnie": "assets/wiki/i/marnie.png",
+   "maru": "assets/wiki/i/maru.png",
+   "pam": "assets/wiki/i/pam.png",
+   "penny": "assets/wiki/i/penny.png",
+   "pierre": "assets/wiki/i/pierre.png",
+   "robin": "assets/wiki/i/robin.png",
+   "sam": "assets/wiki/i/sam.png",
+   "sandy": "assets/wiki/i/sandy.png",
+   "sebastian": "assets/wiki/i/sebastian.png",
+   "shane": "assets/wiki/i/shane.png",
+   "vincent": "assets/wiki/i/vincent.png",
+   "willy": "assets/wiki/i/willy.png",
+   "wizard": "assets/wiki/i/wizard.png"
+  },
+  "crop": {
+   "Parsnip": "assets/wiki/i/parsnip.png",
+   "Green Bean": "assets/wiki/i/green-bean.png",
+   "Cauliflower": "assets/wiki/i/cauliflower.png",
+   "Potato": "assets/wiki/i/potato.png",
+   "Garlic": "assets/wiki/i/garlic.png",
+   "Kale": "assets/wiki/i/kale.png",
+   "Rhubarb": "assets/wiki/i/rhubarb.png",
+   "Strawberry": "assets/wiki/i/strawberry.png",
+   "Unmilled Rice": "assets/wiki/i/unmilled-rice.png",
+   "Tulip": "assets/wiki/i/tulip.png",
+   "Blue Jazz": "assets/wiki/i/blue-jazz.png",
+   "Carrot": "assets/wiki/i/carrot.png",
+   "Coffee Bean": "assets/wiki/i/coffee-bean.png",
+   "Melon": "assets/wiki/i/melon.png",
+   "Tomato": "assets/wiki/i/tomato.png",
+   "Blueberry": "assets/wiki/i/blueberry.png",
+   "Hot Pepper": "assets/wiki/i/hot-pepper.png",
+   "Radish": "assets/wiki/i/radish.png",
+   "Red Cabbage": "assets/wiki/i/red-cabbage.png",
+   "Starfruit": "assets/wiki/i/starfruit.png",
+   "Hops": "assets/wiki/i/hops.png",
+   "Poppy": "assets/wiki/i/poppy.png",
+   "Summer Spangle": "assets/wiki/i/summer-spangle.png",
+   "Summer Squash": "assets/wiki/i/summer-squash.png",
+   "Taro Root": "assets/wiki/i/taro-root.png",
+   "Corn": "assets/wiki/i/corn.png",
+   "Wheat": "assets/wiki/i/wheat.png",
+   "Sunflower": "assets/wiki/i/sunflower.png",
+   "Pumpkin": "assets/wiki/i/pumpkin.png",
+   "Eggplant": "assets/wiki/i/eggplant.png",
+   "Artichoke": "assets/wiki/i/artichoke.png",
+   "Amaranth": "assets/wiki/i/amaranth.png",
+   "Grape": "assets/wiki/i/grape.png",
+   "Cranberries": "assets/wiki/i/cranberries.png",
+   "Bok Choy": "assets/wiki/i/bok-choy.png",
+   "Yam": "assets/wiki/i/yam.png",
+   "Beet": "assets/wiki/i/beet.png",
+   "Sweet Gem Berry": "assets/wiki/i/sweet-gem-berry.png",
+   "Fairy Rose": "assets/wiki/i/fairy-rose.png",
+   "Broccoli": "assets/wiki/i/broccoli.png",
+   "Powdermelon": "assets/wiki/i/powdermelon.png",
+   "Ancient Fruit": "assets/wiki/i/ancient-fruit.png",
+   "Cactus Fruit": "assets/wiki/i/cactus-fruit.png",
+   "Pineapple": "assets/wiki/i/pineapple.png",
+   "Qi Fruit": "assets/wiki/i/qi-fruit.png",
+   "Tea Leaves": "assets/wiki/i/tea-leaves.png",
+   "Fiber": "assets/wiki/i/fiber.png"
+  },
+  "fish": {
+   "Pufferfish": "assets/wiki/i/pufferfish.png",
+   "Anchovy": "assets/wiki/i/anchovy.png",
+   "Tuna": "assets/wiki/i/tuna.png",
+   "Sardine": "assets/wiki/i/sardine.png",
+   "Bream": "assets/wiki/i/bream.png",
+   "Largemouth Bass": "assets/wiki/i/largemouth-bass.png",
+   "Smallmouth Bass": "assets/wiki/i/smallmouth-bass.png",
+   "Rainbow Trout": "assets/wiki/i/rainbow-trout.png",
+   "Salmon": "assets/wiki/i/salmon.png",
+   "Walleye": "assets/wiki/i/walleye.png",
+   "Perch": "assets/wiki/i/perch.png",
+   "Carp": "assets/wiki/i/carp.png",
+   "Catfish": "assets/wiki/i/catfish.png",
+   "Pike": "assets/wiki/i/pike.png",
+   "Sunfish": "assets/wiki/i/sunfish.png",
+   "Red Mullet": "assets/wiki/i/red-mullet.png",
+   "Herring": "assets/wiki/i/herring.png",
+   "Eel": "assets/wiki/i/eel.png",
+   "Octopus": "assets/wiki/i/octopus.png",
+   "Red Snapper": "assets/wiki/i/red-snapper.png",
+   "Squid": "assets/wiki/i/squid.png",
+   "Seaweed": "assets/wiki/i/seaweed.png",
+   "Green Algae": "assets/wiki/i/green-algae.png",
+   "Sea Cucumber": "assets/wiki/i/sea-cucumber.png",
+   "Super Cucumber": "assets/wiki/i/super-cucumber.png",
+   "Ghostfish": "assets/wiki/i/ghostfish.png",
+   "White Algae": "assets/wiki/i/white-algae.png",
+   "Stonefish": "assets/wiki/i/stonefish.png",
+   "Crimsonfish": "assets/wiki/i/crimsonfish.png",
+   "Angler": "assets/wiki/i/angler.png",
+   "Ice Pip": "assets/wiki/i/ice-pip.png",
+   "Lava Eel": "assets/wiki/i/lava-eel.png",
+   "Legend": "assets/wiki/i/legend.png",
+   "Sandfish": "assets/wiki/i/sandfish.png",
+   "Scorpion Carp": "assets/wiki/i/scorpion-carp.png",
+   "Flounder": "assets/wiki/i/flounder.png",
+   "Midnight Carp": "assets/wiki/i/midnight-carp.png",
+   "Clam": "assets/wiki/i/clam.png",
+   "Mutant Carp": "assets/wiki/i/mutant-carp.png",
+   "Sturgeon": "assets/wiki/i/sturgeon.png",
+   "Tiger Trout": "assets/wiki/i/tiger-trout.png",
+   "Bullhead": "assets/wiki/i/bullhead.png",
+   "Tilapia": "assets/wiki/i/tilapia.png",
+   "Chub": "assets/wiki/i/chub.png",
+   "Dorado": "assets/wiki/i/dorado.png",
+   "Albacore": "assets/wiki/i/albacore.png",
+   "Shad": "assets/wiki/i/shad.png",
+   "Lingcod": "assets/wiki/i/lingcod.png",
+   "Halibut": "assets/wiki/i/halibut.png",
+   "Lobster": "assets/wiki/i/lobster.png",
+   "Crayfish": "assets/wiki/i/crayfish.png",
+   "Crab": "assets/wiki/i/crab.png",
+   "Cockle": "assets/wiki/i/cockle.png",
+   "Mussel": "assets/wiki/i/mussel.png",
+   "Shrimp": "assets/wiki/i/shrimp.png",
+   "Snail": "assets/wiki/i/snail.png",
+   "Periwinkle": "assets/wiki/i/periwinkle.png",
+   "Oyster": "assets/wiki/i/oyster.png",
+   "Woodskip": "assets/wiki/i/woodskip.png",
+   "Glacierfish": "assets/wiki/i/glacierfish.png",
+   "Void Salmon": "assets/wiki/i/void-salmon.png",
+   "Slimejack": "assets/wiki/i/slimejack.png",
+   "Midnight Squid": "assets/wiki/i/midnight-squid.png",
+   "Spook Fish": "assets/wiki/i/spook-fish.png",
+   "Blobfish": "assets/wiki/i/blobfish.png",
+   "Stingray": "assets/wiki/i/stingray.png",
+   "Lionfish": "assets/wiki/i/lionfish.png",
+   "Blue Discus": "assets/wiki/i/blue-discus.png",
+   "Goby": "assets/wiki/i/goby.png",
+   "Sea Jelly": "assets/wiki/i/sea-jelly.png",
+   "River Jelly": "assets/wiki/i/river-jelly.png",
+   "Cave Jelly": "assets/wiki/i/cave-jelly.png"
+  },
+  "building": {
+   "coop": "assets/wiki/i/coop.png",
+   "big-coop": "assets/wiki/i/big-coop.png",
+   "deluxe-coop": "assets/wiki/i/deluxe-coop.png",
+   "barn": "assets/wiki/i/barn.png",
+   "big-barn": "assets/wiki/i/big-barn.png",
+   "deluxe-barn": "assets/wiki/i/deluxe-barn.png",
+   "well": "assets/wiki/i/well.png",
+   "silo": "assets/wiki/i/silo.png",
+   "mill": "assets/wiki/i/mill.png",
+   "shed": "assets/wiki/i/shed.png",
+   "big-shed": "assets/wiki/i/big-shed.png",
+   "fish-pond": "assets/wiki/i/fish-pond.png",
+   "stable": "assets/wiki/i/horse-stable.png",
+   "slime-hutch": "assets/wiki/i/slime-hutch.png",
+   "pet-bowl": "assets/wiki/i/pet-bowl-empty.png",
+   "shipping-bin": "assets/wiki/i/shipping-bin-anim.gif",
+   "junimo-hut": "assets/wiki/i/junimo-hut.png",
+   "earth-obelisk": "assets/wiki/i/earth-obelisk.png",
+   "water-obelisk": "assets/wiki/i/water-obelisk.png",
+   "desert-obelisk": "assets/wiki/i/desert-obelisk.png",
+   "island-obelisk": "assets/wiki/i/island-obelisk.png",
+   "gold-clock": "assets/wiki/i/gold-clock.png",
+   "house-1": "assets/wiki/i/house-tier-1.png",
+   "house-2": "assets/wiki/i/house-tier-2.png",
+   "house-3": "assets/wiki/i/house-tier-3.png"
+  },
+  "museum": {
+   "Dwarf Scroll I": "assets/wiki/i/dwarf-scroll-i.png",
+   "Dwarf Scroll II": "assets/wiki/i/dwarf-scroll-ii.png",
+   "Dwarf Scroll III": "assets/wiki/i/dwarf-scroll-iii.png",
+   "Dwarf Scroll IV": "assets/wiki/i/dwarf-scroll-iv.png",
+   "Chipped Amphora": "assets/wiki/i/chipped-amphora.png",
+   "Arrowhead": "assets/wiki/i/arrowhead.png",
+   "Ancient Doll": "assets/wiki/i/ancient-doll.png",
+   "Elvish Jewelry": "assets/wiki/i/elvish-jewelry.png",
+   "Chewing Stick": "assets/wiki/i/chewing-stick.png",
+   "Ornamental Fan": "assets/wiki/i/ornamental-fan.png",
+   "Dinosaur Egg": "assets/wiki/i/dinosaur-egg.png",
+   "Rare Disc": "assets/wiki/i/rare-disc.png",
+   "Ancient Sword": "assets/wiki/i/ancient-sword.png",
+   "Rusty Spoon": "assets/wiki/i/rusty-spoon.png",
+   "Rusty Spur": "assets/wiki/i/rusty-spur.png",
+   "Rusty Cog": "assets/wiki/i/rusty-cog.png",
+   "Chicken Statue": "assets/wiki/i/chicken-statue.png",
+   "Ancient Seed": "assets/wiki/i/ancient-seed.png",
+   "Prehistoric Tool": "assets/wiki/i/prehistoric-tool.png",
+   "Dried Starfish": "assets/wiki/i/dried-starfish.png",
+   "Anchor": "assets/wiki/i/anchor.png",
+   "Glass Shards": "assets/wiki/i/glass-shards.png",
+   "Bone Flute": "assets/wiki/i/bone-flute.png",
+   "Prehistoric Handaxe": "assets/wiki/i/prehistoric-handaxe.png",
+   "Dwarvish Helm": "assets/wiki/i/dwarvish-helm.png",
+   "Dwarf Gadget": "assets/wiki/i/dwarf-gadget.png",
+   "Ancient Drum": "assets/wiki/i/ancient-drum.png",
+   "Golden Mask": "assets/wiki/i/golden-mask.png",
+   "Golden Relic": "assets/wiki/i/golden-relic.png",
+   "Strange Doll (green)": "assets/wiki/i/strange-doll-green.png",
+   "Strange Doll (yellow)": "assets/wiki/i/strange-doll-yellow.png",
+   "Prehistoric Scapula": "assets/wiki/i/prehistoric-scapula.png",
+   "Prehistoric Tibia": "assets/wiki/i/prehistoric-tibia.png",
+   "Prehistoric Skull": "assets/wiki/i/prehistoric-skull.png",
+   "Skeletal Hand": "assets/wiki/i/skeletal-hand.png",
+   "Prehistoric Rib": "assets/wiki/i/prehistoric-rib.png",
+   "Prehistoric Vertebra": "assets/wiki/i/prehistoric-vertebra.png",
+   "Skeletal Tail": "assets/wiki/i/skeletal-tail.png",
+   "Nautilus Fossil": "assets/wiki/i/nautilus-fossil.png",
+   "Amphibian Fossil": "assets/wiki/i/amphibian-fossil.png",
+   "Palm Fossil": "assets/wiki/i/palm-fossil.png",
+   "Trilobite": "assets/wiki/i/trilobite.png",
+   "Quartz": "assets/wiki/i/quartz.png",
+   "Earth Crystal": "assets/wiki/i/earth-crystal.png",
+   "Frozen Tear": "assets/wiki/i/frozen-tear.png",
+   "Fire Quartz": "assets/wiki/i/fire-quartz.png",
+   "Emerald": "assets/wiki/i/emerald.png",
+   "Aquamarine": "assets/wiki/i/aquamarine.png",
+   "Ruby": "assets/wiki/i/ruby.png",
+   "Amethyst": "assets/wiki/i/amethyst.png",
+   "Topaz": "assets/wiki/i/topaz.png",
+   "Jade": "assets/wiki/i/jade.png",
+   "Diamond": "assets/wiki/i/diamond.png",
+   "Prismatic Shard": "assets/wiki/i/prismatic-shard.png",
+   "Tigerseye": "assets/wiki/i/tigerseye.png",
+   "Opal": "assets/wiki/i/opal.png",
+   "Fire Opal": "assets/wiki/i/fire-opal.png",
+   "Alamite": "assets/wiki/i/alamite.png",
+   "Bixite": "assets/wiki/i/bixite.png",
+   "Baryte": "assets/wiki/i/baryte.png",
+   "Aerinite": "assets/wiki/i/aerinite.png",
+   "Calcite": "assets/wiki/i/calcite.png",
+   "Dolomite": "assets/wiki/i/dolomite.png",
+   "Esperite": "assets/wiki/i/esperite.png",
+   "Fluorapatite": "assets/wiki/i/fluorapatite.png",
+   "Geminite": "assets/wiki/i/geminite.png",
+   "Helvite": "assets/wiki/i/helvite.png",
+   "Jamborite": "assets/wiki/i/jamborite.png",
+   "Jagoite": "assets/wiki/i/jagoite.png",
+   "Kyanite": "assets/wiki/i/kyanite.png",
+   "Lunarite": "assets/wiki/i/lunarite.png",
+   "Malachite": "assets/wiki/i/malachite.png",
+   "Neptunite": "assets/wiki/i/neptunite.png",
+   "Lemon Stone": "assets/wiki/i/lemon-stone.png",
+   "Nekoite": "assets/wiki/i/nekoite.png",
+   "Orpiment": "assets/wiki/i/orpiment.png",
+   "Petrified Slime": "assets/wiki/i/petrified-slime.png",
+   "Thunder Egg": "assets/wiki/i/thunder-egg.png",
+   "Pyrite": "assets/wiki/i/pyrite.png",
+   "Ocean Stone": "assets/wiki/i/ocean-stone.png",
+   "Ghost Crystal": "assets/wiki/i/ghost-crystal.png",
+   "Jasper": "assets/wiki/i/jasper.png",
+   "Celestine": "assets/wiki/i/celestine.png",
+   "Marble": "assets/wiki/i/marble.png",
+   "Sandstone": "assets/wiki/i/sandstone.png",
+   "Granite": "assets/wiki/i/granite.png",
+   "Basalt": "assets/wiki/i/basalt.png",
+   "Limestone": "assets/wiki/i/limestone.png",
+   "Soapstone": "assets/wiki/i/soapstone.png",
+   "Hematite": "assets/wiki/i/hematite.png",
+   "Mudstone": "assets/wiki/i/mudstone.png",
+   "Obsidian": "assets/wiki/i/obsidian.png",
+   "Slate": "assets/wiki/i/slate.png",
+   "Fairy Stone": "assets/wiki/i/fairy-stone.png",
+   "Star Shards": "assets/wiki/i/star-shards.png"
+  },
+  "item": {
+   "Wild Horseradish": "assets/wiki/i/wild-horseradish.png",
+   "Daffodil": "assets/wiki/i/daffodil.png",
+   "Leek": "assets/wiki/i/leek.png",
+   "Dandelion": "assets/wiki/i/dandelion.png",
+   "Grape": "assets/wiki/i/grape.png",
+   "Spice Berry": "assets/wiki/i/spice-berry.png",
+   "Sweet Pea": "assets/wiki/i/sweet-pea.png",
+   "Common Mushroom": "assets/wiki/i/common-mushroom.png",
+   "Wild Plum": "assets/wiki/i/wild-plum.png",
+   "Hazelnut": "assets/wiki/i/hazelnut.png",
+   "Blackberry": "assets/wiki/i/blackberry.png",
+   "Winter Root": "assets/wiki/i/winter-root.png",
+   "Crystal Fruit": "assets/wiki/i/crystal-fruit.png",
+   "Snow Yam": "assets/wiki/i/snow-yam.png",
+   "Crocus": "assets/wiki/i/crocus.png",
+   "Wood": "assets/wiki/i/wood.png",
+   "Stone": "assets/wiki/i/stone.png",
+   "Hardwood": "assets/wiki/i/hardwood.png",
+   "Coconut": "assets/wiki/i/coconut.png",
+   "Cactus Fruit": "assets/wiki/i/cactus-fruit.png",
+   "Cave Carrot": "assets/wiki/i/cave-carrot.png",
+   "Red Mushroom": "assets/wiki/i/red-mushroom.png",
+   "Purple Mushroom": "assets/wiki/i/purple-mushroom.png",
+   "Maple Syrup": "assets/wiki/i/maple-syrup.png",
+   "Oak Resin": "assets/wiki/i/oak-resin.png",
+   "Pine Tar": "assets/wiki/i/pine-tar.png",
+   "Morel": "assets/wiki/i/morel.png",
+   "Parsnip": "assets/wiki/i/parsnip.png",
+   "Green Bean": "assets/wiki/i/green-bean.png",
+   "Cauliflower": "assets/wiki/i/cauliflower.png",
+   "Potato": "assets/wiki/i/potato.png",
+   "Tomato": "assets/wiki/i/tomato.png",
+   "Hot Pepper": "assets/wiki/i/hot-pepper.png",
+   "Blueberry": "assets/wiki/i/blueberry.png",
+   "Melon": "assets/wiki/i/melon.png",
+   "Corn": "assets/wiki/i/corn.png",
+   "Eggplant": "assets/wiki/i/eggplant.png",
+   "Pumpkin": "assets/wiki/i/pumpkin.png",
+   "Yam": "assets/wiki/i/yam.png",
+   "Large Milk": "assets/wiki/i/large-milk.png",
+   "Large Egg (Brown)": "assets/wiki/i/large-brown-egg.png",
+   "Large Egg": "assets/wiki/i/large-egg.png",
+   "Large Goat Milk": "assets/wiki/i/large-goat-milk.png",
+   "Wool": "assets/wiki/i/wool.png",
+   "Duck Egg": "assets/wiki/i/duck-egg.png",
+   "Truffle Oil": "assets/wiki/i/truffle-oil.png",
+   "Cloth": "assets/wiki/i/cloth.png",
+   "Goat Cheese": "assets/wiki/i/goat-cheese.png",
+   "Cheese": "assets/wiki/i/cheese.png",
+   "Honey": "assets/wiki/i/honey.png",
+   "Jelly": "assets/wiki/i/jelly.png",
+   "Apple": "assets/wiki/i/apple.png",
+   "Apricot": "assets/wiki/i/apricot.png",
+   "Orange": "assets/wiki/i/orange.png",
+   "Peach": "assets/wiki/i/peach.png",
+   "Pomegranate": "assets/wiki/i/pomegranate.png",
+   "Cherry": "assets/wiki/i/cherry.png",
+   "Sunfish": "assets/wiki/i/sunfish.png",
+   "Catfish": "assets/wiki/i/catfish.png",
+   "Shad": "assets/wiki/i/shad.png",
+   "Tiger Trout": "assets/wiki/i/tiger-trout.png",
+   "Largemouth Bass": "assets/wiki/i/largemouth-bass.png",
+   "Carp": "assets/wiki/i/carp.png",
+   "Bullhead": "assets/wiki/i/bullhead.png",
+   "Sturgeon": "assets/wiki/i/sturgeon.png",
+   "Sardine": "assets/wiki/i/sardine.png",
+   "Tuna": "assets/wiki/i/tuna.png",
+   "Red Snapper": "assets/wiki/i/red-snapper.png",
+   "Tilapia": "assets/wiki/i/tilapia.png",
+   "Walleye": "assets/wiki/i/walleye.png",
+   "Bream": "assets/wiki/i/bream.png",
+   "Eel": "assets/wiki/i/eel.png",
+   "Lobster": "assets/wiki/i/lobster.png",
+   "Crayfish": "assets/wiki/i/crayfish.png",
+   "Crab": "assets/wiki/i/crab.png",
+   "Cockle": "assets/wiki/i/cockle.png",
+   "Mussel": "assets/wiki/i/mussel.png",
+   "Shrimp": "assets/wiki/i/shrimp.png",
+   "Snail": "assets/wiki/i/snail.png",
+   "Periwinkle": "assets/wiki/i/periwinkle.png",
+   "Oyster": "assets/wiki/i/oyster.png",
+   "Clam": "assets/wiki/i/clam.png",
+   "Pufferfish": "assets/wiki/i/pufferfish.png",
+   "Ghostfish": "assets/wiki/i/ghostfish.png",
+   "Sandfish": "assets/wiki/i/sandfish.png",
+   "Woodskip": "assets/wiki/i/woodskip.png",
+   "Copper Bar": "assets/wiki/i/copper-bar.png",
+   "Iron Bar": "assets/wiki/i/iron-bar.png",
+   "Gold Bar": "assets/wiki/i/gold-bar.png",
+   "Quartz": "assets/wiki/i/quartz.png",
+   "Earth Crystal": "assets/wiki/i/earth-crystal.png",
+   "Frozen Tear": "assets/wiki/i/frozen-tear.png",
+   "Fire Quartz": "assets/wiki/i/fire-quartz.png",
+   "Slime": "assets/wiki/i/slime.png",
+   "Bat Wing": "assets/wiki/i/bat-wing.png",
+   "Solar Essence": "assets/wiki/i/solar-essence.png",
+   "Void Essence": "assets/wiki/i/void-essence.png",
+   "Fiddlehead Fern": "assets/wiki/i/fiddlehead-fern.png",
+   "Truffle": "assets/wiki/i/truffle.png",
+   "Poppy": "assets/wiki/i/poppy.png",
+   "Maki Roll": "assets/wiki/i/maki-roll.png",
+   "Fried Egg": "assets/wiki/i/fried-egg.png",
+   "Sea Urchin": "assets/wiki/i/sea-urchin.png",
+   "Sunflower": "assets/wiki/i/sunflower.png",
+   "Duck Feather": "assets/wiki/i/duck-feather.png",
+   "Aquamarine": "assets/wiki/i/aquamarine.png",
+   "Red Cabbage": "assets/wiki/i/red-cabbage.png",
+   "Nautilus Shell": "assets/wiki/i/nautilus-shell.png",
+   "Chub": "assets/wiki/i/chub.png",
+   "Frozen Geode": "assets/wiki/i/frozen-geode.png",
+   "Wheat": "assets/wiki/i/wheat.png",
+   "Hay": "assets/wiki/i/hay.png",
+   "Wine": "assets/wiki/i/wine.png",
+   "Rabbit's Foot": "assets/wiki/i/rabbits-foot.png",
+   "Dinosaur Mayonnaise": "assets/wiki/i/dinosaur-mayonnaise.png",
+   "Prismatic Shard": "assets/wiki/i/prismatic-shard.png",
+   "Ancient Fruit": "assets/wiki/i/ancient-fruit.png",
+   "Void Salmon": "assets/wiki/i/void-salmon.png",
+   "Caviar": "assets/wiki/i/caviar.png"
+  }
+ }
+}

@@ -1,8 +1,8 @@
 # data/ — ข้อมูลเกม Stardew Valley ที่แปลงแล้ว
 
-ไฟล์ทั้งหมดในโฟลเดอร์นี้ **สร้างอัตโนมัติ** โดย `tools/build-data.mjs` — อย่าแก้ด้วยมือ (แก้ที่สคริปต์แล้วรันใหม่แทน)
+ไฟล์ทั้งหมดในโฟลเดอร์นี้ **สร้างอัตโนมัติ** — ไฟล์ข้อมูลเกมสร้างโดย `tools/build-data.mjs` และ `wiki.js` สร้างโดย `tools/fetch-wiki-assets.mjs` — อย่าแก้ด้วยมือ (แก้ที่สคริปต์แล้วรันใหม่แทน)
 
-แต่ละไฟล์เป็น JavaScript ธรรมดาที่ผูกค่าไว้กับ `window.SDV.<ชื่อ>` (ไม่ใช้ `fetch`/JSON) เพื่อให้แอปเปิดจาก `file://` ได้โดยไม่ติด CORS และไม่ต้องมี build step
+แต่ละไฟล์เป็น JavaScript ธรรมดาที่ผูกค่าไว้กับ `window.SDV.<ชื่อ>` (หรือ `window.SDV_WIKI` สำหรับ `wiki.js`) ไม่ใช้ `fetch`/JSON เพื่อให้แอปเปิดจาก `file://` ได้โดยไม่ติด CORS และไม่ต้องมี build step
 
 ## ที่มาของข้อมูล
 
@@ -22,6 +22,7 @@
 | `buildings.js` | `SDV.buildings` | 25 | 22 รายการจากชุดข้อมูล + `house-1/2/3` (อัปเกรดบ้าน) ที่เพิ่มเอง; หมวด `farm` / `house` / `special` |
 | `perfection.js` | `SDV.perfection` | 11 หมวด | หมวดแบบ `counter` (กรอกตัวเลข) และ `list` (เช็กลิสต์จาก `cooking` 81, `crafting` 149, `fish` 72) พร้อมน้ำหนักรวม 100% |
 | `calendar.js` | `SDV.calendar` | 4 ฤดู | เทศกาล, วัน Bookseller, อีเวนต์ตามฤดู (Salmonberry, Blackberry) |
+| `wiki.js` | `SDV_WIKI` | 392 รายการ (336 ไฟล์) | แผนที่รูปจริงจาก Stardew Valley Wiki: กลุ่ม `npc` 34 · `crop` 47 · `fish` 72 · `building` 25 · `museum` 95 · `item` 119 → path `assets/wiki/i/...` (สร้างโดย `tools/fetch-wiki-assets.mjs`; ภาพ © ConcernedApe ใช้ส่วนตัว/ออฟไลน์) |
 
 ## วิธีสร้างใหม่
 

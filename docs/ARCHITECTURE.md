@@ -20,9 +20,10 @@
 index.html
  ├─ data/meta.js, npcs.js, crops.js, fish.js, bundles.js, museum.js,
  │       buildings.js, perfection.js, calendar.js     → ผูกกับ window.SDV.*
+ ├─ data/wiki.js      → window.SDV_WIKI (กลุ่ม → คีย์ → path ของรูปจริงใน assets/wiki/i/)
  ├─ js/logic.js      → window.Logic   (ตรรกะเกมล้วน ไม่แตะ DOM)
  ├─ js/store.js      → window.Store   (สถานะ + localStorage + event emitter)
- ├─ js/ui.js         → window.UI      (toast, progress bar, empty state)
+ ├─ js/ui.js         → window.UI      (toast, progress bar, empty state, ico/wimg)
  ├─ js/dashboard.js  → window.Views.today
  ├─ js/checklists.js → window.Views.checklists
  ├─ js/crops.js      → window.Views.crops
@@ -32,7 +33,7 @@ index.html
  └─ js/app.js        → window.App     (hash router, Date Bar, Tab Bar, ธีมสี, subscribe Store)
 ```
 
-- **ไม่มีตัวแปร global ลอย ๆ** นอกจาก `window.SDV`, `Logic`, `Store`, `UI`, `Views`, `Fx`, `App`
+- **ไม่มีตัวแปร global ลอย ๆ** นอกจาก `window.SDV`, `window.SDV_WIKI`, `Logic`, `Store`, `UI`, `Views`, `Fx`, `App`
 - แต่ละ view เป็น IIFE เก็บ state เฉพาะหน้า (ตัวกรอง, คำค้น, แท็บย่อย) ไว้ในตัวแปร module-level และมีฟังก์ชัน `paint()` วาด `innerHTML` ใหม่ทั้งหน้า
 - `app.js` เรียก `Views[tab].render(viewEl, sub)` ทุกครั้งที่ route เปลี่ยนหรือ Store แจ้ง event
 
@@ -252,7 +253,7 @@ silverRoll = min(0.75, 2·goldRoll)
 - `manifest.webmanifest`: `start_url: "./"`, `scope: "./"`, `display: "standalone"`, `theme_color`/`background_color` `#0d1815`, ไอคอน 192/512 (any + maskable)
 - `index.html` มี `apple-touch-icon`, `theme-color`, `apple-mobile-web-app-*`
 - `sw.js`:
-  - `CACHE_VERSION` (ปัจจุบัน `v2`) → ชื่อ cache `sdv-companion-v2`, `ASSETS` มี 78 ไฟล์ (รวม `assets/**` ทั้งหมด); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v3` เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน
+  - `CACHE_VERSION` (ปัจจุบัน `v3`) → ชื่อ cache `sdv-companion-v3`, `ASSETS` มี 415 ไฟล์ (รวม `assets/**` ทั้งหมด รวม `assets/wiki/i/` 336 รูป และ `data/wiki.js`); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v4` (ระบุเลขเวอร์ชันใหม่) เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน; สคริปต์จะไล่ไฟล์ใน `assets/{bg,ui,ic,wiki/i}/` ให้อัตโนมัติ
   - `install`: `cache.addAll(ASSETS)` (ทุกไฟล์ของแอปแบบ relative) → `skipWaiting()`
   - `activate`: ลบ cache เวอร์ชันเก่าที่ขึ้นต้น `sdv-companion-` → `clients.claim()`
   - `fetch`: cache-first (จับกับ `ignoreSearch`) → ถ้าไม่มีค่อย fetch แล้วเก็บเข้า cache; ถ้าออฟไลน์และเป็นการ navigate จะ fallback เป็น `index.html`
@@ -288,7 +289,7 @@ silverRoll = min(0.75, 2·goldRoll)
 - รายการครบของ "Produce & Forage Shipped" (154 ชนิด) สำหรับ Perfection
 - ตั้งเตือนวันเกิด/เทศกาลผ่าน Notification
 - หลายเซฟ (multi-profile) ในเครื่องเดียว
-- ดึงรูปจริงจาก Stardew Valley Wiki (MediaWiki API) มาเก็บในเครื่องสำหรับภาพ NPC/พืช/ปลา (ต้องมีสคริปต์ดาวน์โหลด + User-Agent + cache ใน SW)
+- รูปไอเทมครบสำหรับหน้า Perfection (cooking 81 / crafting 149) — ปัจจุบันมีเฉพาะชื่อที่อยู่ในบันเดิล/ของป่า (กลุ่ม `item` 119 รายการ) ส่วนที่เหลือจะไม่มีรูปและแสดงเป็นข้อความเฉย ๆ
 
 ## 11. ชั้นภาพและธีม (Visual / Theme layer)
 
@@ -305,3 +306,19 @@ silverRoll = min(0.75, 2·goldRoll)
 - **9-slice และ CSS**: ใช้ `border-image` (ไม่ใช้ `border-radius` ร่วมกัน) — `.card` ใช้ `frame-wood.png` ความหนา `--px` (18px มือถือ / 22px เดสก์ท็อป), `.btn` = ปุ่มไม้, `.btn.primary` = ปุ่มทอง, `.subnav-btn.active` = ริบบิ้น, `.step-btn.ico-*` = รูปปุ่มลูกศร (ซ่อนตัวอักษรด้วย `font-size: 0` แต่คง `aria-label`), `.check-btn`/`.box`/checkbox = `box.png` / `box-on.png`
 - **เอฟเฟกต์อนุภาค** (`js/fx.js`): `Fx.apply(season, weather, tod)` สร้าง `<span class="fx-p fx-*">` ภายใน `#fx` (`position: fixed; z-index: 35; pointer-events: none;` — อยู่ใต้ Date Bar 40 / Tab Bar 60) โดยใช้ตัวแปร CSS ต่ออนุภาค (`--x, --s, --dur, --delay, --wind, --sway, --rot`) และ keyframes `fx-drift` (ร่วง), `fx-rise` (หิ่งห้อยลอยขึ้น), `fx-rain` (ฝนเอียง) — จำนวน 15–28 อนุภาค, ฝนตกใช้เฉพาะเส้นฝน, สร้างใหม่เฉพาะเมื่อฤดู/อากาศเปลี่ยน, และ **ไม่สร้างเลยถ้า `prefers-reduced-motion: reduce`**
 - **ข้อควรระวัง**: อย่าตั้ง `data-season`/`data-weather`/`data-tod` บน `<body>` หรือ element ที่เป็นบรรพบุรุษของ Date Bar/หน้าเว็บ เพราะ handler ใช้ `e.target.closest('[data-season]')` — ให้ใช้ `data-theme-*` เท่านั้น
+
+### 11.1 รูปจริงจาก Stardew Valley Wiki (`tools/fetch-wiki-assets.mjs`)
+
+- **สคริปต์**: `node tools/fetch-wiki-assets.mjs [--probe|--force]` ใช้ `playwright-core` + Chrome จริง (ผ่าน Cloudflare ของเว็บ Wiki), ส่ง `Api-User-Agent` ระบุโปรเจกต์, ขอ `imageinfo` ทีละไม่เกิน 50 title, เว้นจังหวะ 250–300ms ต่อคำขอ และ 110ms ต่อไฟล์
+  - รายการที่ต้องใช้สร้างจากข้อมูลจริงใน `data/*.js`: `npc` (34) · `crop` (47) · `fish` (72) · `building` (25) · `museum` (95 = โบราณ + แร่) · `item` (ชื่อไอเทมทั้งหมดในบันเดิล ยกเว้นรางวัลเงิน `2,500g` ฯลฯ → 119)
+  - ชื่อไฟล์บน Wiki = `<ชื่ออังกฤษ>.png` เป็นค่าเริ่มต้น; ที่ไม่ตรงใช้ตาราง `OVERRIDES` (เช่น `house-1` → `House (tier 1)`, `stable` → `Horse Stable`, `pet-bowl` → `Pet Bowl empty`, `shipping-bin` → `Shipping Bin Anim.gif`, `Large Egg (Brown)` → `Large Brown Egg`); ที่ยังไม่พบจะค้นหาใน namespace 6 แล้วให้คะแนนชื่อที่ใกล้เคียงที่สุด (ตัดชื่อที่มี `Dev Update`, ภาพอื่น ๆ ที่ไม่ตรง base ออก)
+  - ผลลัพธ์: `assets/wiki/i/<slug>.<ext>` (ตอนนี้ 336 ไฟล์ ~0.9 MB, PNG 335 + GIF 1), `assets/wiki/manifest.json` (`groups` สำหรับแอป, `files` เก็บ title/URL/ขนาด/วันที่ดาวน์โหลด ไว้ตรวจที่มา), `data/wiki.js` (`window.SDV_WIKI = { npc, crop, fish, building, museum, item }`, 392 mappings — คีย์คือ `npc.id` / `building.id` หรือชื่ออังกฤษของไอเทม)
+  - `--probe` = ตรวจว่ามี/ไม่มีบน Wiki โดยไม่ดาวน์โหลด; `--force` = ดาวน์โหลดใหม่ทั้งหมด (ปกติข้ามไฟล์ที่มีอยู่แล้ว)
+- **การใช้งานใน UI**: `UI.wimg(group, key, cls, size)` → `<img class="wiki-ic ..." src="assets/wiki/i/..." alt="" width height loading="lazy" decoding="async" aria-hidden="true">` หรือ `''` ถ้าไม่มีรูป (ทุกจุดจึงมี fallback เป็น emoji/ข้อความได้)
+  - Today (`dashboard.js`): ภาพ NPC ใน `.npc-bday-card`, ภาพปลาใน `.fish-row`, ไอคอนพืชใน `.crop-mini`
+  - เช็กลิสต์ (`checklists.js`): ไอเทมในแถวบันเดิล (`.check-row`), ไทล์พิพิธภัณฑ์ (`.tile` — แทน emoji `.tile-kind` เมื่อมีรูป), ภาพ NPC ใน `.npc-card`; แถว Perfection แสดงรูปเฉพาะชื่อที่มีในกลุ่ม `item`
+  - ปลูกพืช (`crops.js`): ไอคอนพืช 48px ใน `.crop-name` (ทั้งการ์ดปกติและ notfit)
+  - ก่อสร้าง (`builder.js`): ภาพอาคาร 64px หน้า `.build-info` (`.wiki-bldg`), รูปวัสดุใน `.mat-tile` และ `.mat-chip`
+  - ข้อมูล (`database.js`): ภาพปลาใน `.fish-row`, ภาพ NPC ใน `.npc-ref-card`, ข้อความเครดิตที่มาของภาพในหน้า `settings`
+- **CSS**: `.wiki-ic` เป็น `flex: none; object-fit: contain`; `.wiki-npc` 64×64 (`image-rendering: pixelated` เพราะภาพต้นฉบับ 128×128), `.wiki-fish`/`.wiki-crop` 48×48 (ตรง 1:1 กับไฟล์ 48×48), `.wiki-item` 30px (`.sm` 26px), `.wiki-tile` 32px, `.wiki-mini` 24px, `.wiki-bldg` 64px, `.wiki-mat` 24px, `.wiki-chip` 20px; `.npc-who` และ `.crop-name` เป็น flex แถวสำหรับรูป + ข้อความ
+- **ข้อควรระวัง**: อย่า hotlink URL ของ Wiki ในหน้าเว็บ (ติด Cloudflare/ต้องออนไลน์) — ต้องดาวน์โหลดมาไว้ใน `assets/wiki/i/` และเพิ่มเข้า `sw.js` ผ่าน `tools/update-sw.mjs` เสมอ; การรันสคริปต์ต้องมี Chrome + `playwright-core` (ตั้ง `PLAYWRIGHT_CORE` ถ้าไม่ได้ติดตั้งในโปรเจกต์) และไม่ควรลด delay ลงเพื่อไม่ให้รบกวนเซิร์ฟเวอร์ Wiki
