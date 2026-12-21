@@ -99,7 +99,20 @@ check('Egg Festival on spring 13', L.eventsFor({ year: 1, season: 'spring', day:
 check('Traveling Cart on Friday (spring 5)', L.eventsFor({ year: 1, season: 'spring', day: 5 }).some((e) => /Traveling Cart/.test(e.title)));
 check('no Traveling Cart on Monday (spring 1)', !L.eventsFor({ year: 1, season: 'spring', day: 1 }).some((e) => /Traveling Cart/.test(e.title)));
 check('Salmonberry season active spring 16', L.eventsFor({ year: 1, season: 'spring', day: 16 }).some((e) => /Salmonberry/.test(e.title)));
-check('Bookseller on spring 11', L.eventsFor({ year: 1, season: 'spring', day: 11 }).some((e) => /Bookseller/.test(e.title)));
+{
+  const S = sandbox.Store, sp = (day) => ({ year: 1, season: 'spring', day });
+  const book = (day) => (L.eventsFor(sp(day)).find((e) => /Bookseller/.test(e.title)) || {}).title;
+  check('Bookseller: unmarked day is only "maybe"', book(11) === 'Bookseller อาจมาวันนี้' && !book(13));
+  L.toggleBookseller(sp(1), 12); L.toggleBookseller(sp(1), 22);
+  check('Bookseller: only marked days show', book(12) === 'Bookseller มาวันนี้' && !book(11) && !book(25));
+  check('Bookseller: third day refused', L.toggleBookseller(sp(1), 25) === false);
+  check('Bookseller: other year not affected', L.booksellerInfo({ year: 2, season: 'spring', day: 1 }).marked.length === 0);
+  const up = L.upcomingEvents(sp(1));
+  check('upcoming: marked days, festivals, sorted', up.filter((e) => e.title === 'Bookseller').map((e) => e.days).join() === '11,21' && up.some((e) => e.title === 'Egg Festival' && e.days === 12) && up.every((e, i) => !i || up[i - 1].days <= e.days));
+  const ny = L.upcomingEvents({ year: 1, season: 'winter', day: 28 });
+  check('upcoming: crosses into next year', ny[0].days === 1 && ny[0].date.year === 2 && ny[0].date.season === 'spring');
+  S.setPref('bookseller', {});
+}
 
 // ---------- fish ----------
 const puffer = SDV.fish.find((f) => f.name === 'Pufferfish');

@@ -105,6 +105,72 @@
   }
 
   // ---------- events ----------
+  const FEST_INFO = {
+    'Egg Festival': 'Pelican Town · เข้างาน 09:00–14:00',
+    'Desert Festival': 'Calico Desert · 10:00 เป็นต้นไป (ต้องซ่อมรถบัสแล้ว)',
+    'Flower Dance': 'Cindersap Forest · เข้างาน 09:00–14:00',
+    'Luau': 'ชายหาด · เข้างาน 09:00–14:00',
+    'Trout Derby': 'Cindersap Forest · ตกปลาแลกรางวัลได้ทั้งวัน',
+    'Dance of the Moonlight Jellies': 'ชายหาด · เข้างาน 22:00–24:00',
+    'Stardew Valley Fair': 'Pelican Town · เข้างาน 09:00–15:00',
+    "Spirit's Eve": 'Pelican Town · เข้างาน 22:00–23:50',
+    'Festival of Ice': 'Cindersap Forest · เข้างาน 09:00–14:00',
+    'SquidFest': 'ชายหาด · ตกหมึกแลกรางวัลได้ทั้งวัน',
+    'Night Market': 'ชายหาด · 17:00–02:00',
+    'Feast of the Winter Star': 'Pelican Town · เข้างาน 09:00–14:00',
+  };
+
+  /**
+   * Bookseller มาฤดูละ 2 วัน เกมสุ่มจากชุดวันที่เป็นไปได้ และต่างกันในแต่ละเซฟ
+   * ผู้เล่นจึงต้องบอกวันจริงเอง — เก็บใน prefs.bookseller['<ปี>-<ฤดู>']
+   */
+  const bookKey = (date) => date.year + '-' + date.season;
+  function booksellerInfo(date) {
+    const s = ((SDV.calendar || {}).seasons || []).find((x) => x.id === date.season);
+    const candidates = (s && s.bookseller) || [];
+    const marked = ((Store.getPref('bookseller', {}) || {})[bookKey(date)] || []).filter((d) => candidates.includes(d)).sort((a, b) => a - b);
+    return { candidates, marked, possible: marked.length >= 2 ? [] : candidates.filter((d) => !marked.includes(d)) };
+  }
+  function toggleBookseller(date, day) {
+    const { marked } = booksellerInfo(date);
+    const next = marked.includes(day) ? marked.filter((d) => d !== day) : marked.concat(day);
+    if (next.length > 2) return false;
+    const all = Object.assign({}, Store.getPref('bookseller', {}));
+    if (next.length) all[bookKey(date)] = next; else delete all[bookKey(date)];
+    Store.setPref('bookseller', all);
+    return true;
+  }
+
+  function dateAfter(date, days) {
+    const g = globalDay(date) + days;
+    return { year: Math.floor(g / 112) + 1, season: SEASONS[Math.floor((g % 112) / 28)].id, day: (g % 28) + 1 };
+  }
+  /** อีเวนต์ที่จะเริ่มหลังวันนี้ ภายใน span วัน เรียงตามวัน */
+  function upcomingEvents(date, span = 28) {
+    const out = [];
+    const cal = SDV.calendar || { seasons: [], events: [] };
+    let cart = false;
+    const maybe = {};
+    for (let i = 1; i <= span; i++) {
+      const d = dateAfter(date, i);
+      const s = cal.seasons.find((x) => x.id === d.season) || {};
+      const push = (emoji, title, desc, endDay) => out.push({ emoji, title, desc, days: i, date: d, endDay: endDay || d.day });
+      if (d.day === 1) push('🌱', 'เริ่มฤดู ' + seasonInfo(d.season).name, 'พืชที่ปลูกกลางแจ้งและโตในฤดูใหม่ไม่ได้จะเหี่ยว');
+      (s.festivals || []).forEach((f) => { if (f.startDay === d.day) push('🎪', f.name, FEST_INFO[f.name] || '', f.endDay); });
+      (cal.events || []).forEach((e) => { if (e.season === d.season && e.startDay === d.day) push(e.emoji, e.title, e.desc, e.endDay); });
+      const wd = weekdayIndex(d.day);
+      if (!cart && (wd === 4 || wd === 6)) { cart = true; push('🛒', 'Traveling Cart', 'Cindersap Forest · 06:00–20:00 (มาทุกวันศุกร์และอาทิตย์)'); }
+      const book = booksellerInfo(d);
+      if (book.marked.includes(d.day)) push('📚', 'Bookseller', 'Pelican Town · เปิดทั้งวัน');
+      else if (book.possible.includes(d.day) && !maybe[bookKey(d)]) {
+        maybe[bookKey(d)] = true; // ยังไม่รู้วันจริง: รวมเป็นแถวเดียวต่อฤดู
+        const left = book.possible.filter((x) => x >= d.day);
+        out.push({ emoji: '📚', title: 'Bookseller อาจมา', desc: 'วันที่เป็นไปได้: ' + left.join(', ') + ' (ยังไม่ได้ระบุวันจริง)', days: i, date: d, endDay: d.day, maybe: true });
+      }
+    }
+    return out;
+  }
+
   function eventsFor(date) {
     const out = [];
     const cal = SDV.calendar || { seasons: [], events: [] };
@@ -116,7 +182,7 @@
           out.push({
             emoji: '🎪',
             title: f.name,
-            desc: f.startDay === f.endDay ? 'เทศกาลประจำฤดู — อย่าลืมไปร่วมงาน กิจกรรมมีของรางวัล/ของขายพิเศษ' : 'กิจกรรมหลายวัน (' + f.startDay + '–' + f.endDay + ' ' + seasonInfo(date.season).name + ')',
+            desc: (FEST_INFO[f.name] || 'เทศกาลประจำฤดู') + (f.startDay === f.endDay ? '' : ' · จัดวันที่ ' + f.startDay + '–' + f.endDay),
             kind: 'festival',
           });
         }
@@ -131,8 +197,11 @@
     if (wd === 4 || wd === 6) {
       out.push({ emoji: '🛒', title: 'Traveling Cart มาแล้ววันนี้', desc: 'รถเข็นพ่อค้าเร่ที่ Cindersap Forest (ซ้ายของฟาร์ม ผ่านสะพานไม้) เปิด 06:00–20:00 — ของแรร์/เมล็ดพิเศษ', kind: 'recurring' });
     }
-    if (s && (s.bookseller || []).includes(date.day)) {
-      out.push({ emoji: '📚', title: 'Bookseller มาวันนี้', desc: 'แผงหนังสือที่จัตุรัส Pelican Town เปิด 08:00–20:00 — ขายหนังสือเพิ่มทักษะ/สูตรคราฟต์', kind: 'recurring' });
+    const book = booksellerInfo(date);
+    if (book.marked.includes(date.day)) {
+      out.push({ emoji: '📚', title: 'Bookseller มาวันนี้', desc: 'แผงหนังสือใน Pelican Town เปิดทั้งวัน — ขายหนังสือเพิ่มทักษะและความสามารถพิเศษ', kind: 'recurring' });
+    } else if (book.possible.includes(date.day)) {
+      out.push({ emoji: '📚', title: 'Bookseller อาจมาวันนี้', desc: 'มาฤดูละ 2 วัน สุ่มต่างกันแต่ละเซฟ — ดูปฏิทินหน้าร้าน Pierre แล้วระบุวันจริงได้ที่ด้านล่าง', kind: 'maybe' });
     }
     if (wd === 6) {
       out.push({ emoji: '🗓️', title: 'วันอาทิตย์ — รีเซ็ตของขวัญรายสัปดาห์', desc: 'สัปดาห์ใหม่เริ่มวันนี้: ให้ของขวัญ NPC ได้อีก 2 ชิ้นต่อคน ( friendship +)', kind: 'note' });
@@ -453,6 +522,7 @@
     fmt, fmtDec, esc, clamp,
     seasonIndex, seasonInfo, weekdayIndex, weekdayName, globalDay, weekKey,
     plantDaysLeft, daysLeftIncl, dateLabel,
+    booksellerInfo, toggleBookseller, upcomingEvents, dateAfter,
     daysUntilBirthday, upcomingBirthdays, birthdayText, countdownText,
     eventsFor,
     parseClock, parseTimeWindows, overlapsPeriod, fishWeatherLabel, fishForDate,

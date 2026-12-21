@@ -129,7 +129,7 @@ index.html
 ```js
 { seasons: [{ id, name, totalDays: 28,
               festivals: [{ name, startDay, endDay }],
-              bookseller: [day] }],
+              bookseller: [day] }],   // วันที่ "มีโอกาส" มา — วันจริงอยู่ที่ prefs.bookseller["<ปี>-<ฤดู>"]
   events: [{ season, startDay, endDay, emoji, title, desc }] }
 ```
 

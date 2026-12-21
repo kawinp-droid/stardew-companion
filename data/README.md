@@ -22,7 +22,7 @@
 | `buildings.js` | `SDV.buildings` | 25 | 22 รายการจากชุดข้อมูล + `house-1/2/3` (อัปเกรดบ้าน) ที่เพิ่มเอง; หมวด `farm` / `house` / `special` |
 | `perfection.js` | `SDV.perfection` | 11 หมวด | หมวดแบบ `counter` (กรอกตัวเลข) และ `list` (เช็กลิสต์จาก `cooking` 81, `crafting` 149, `fish` 72, `shipped` 154) พร้อมน้ำหนักรวม 100% |
 | `animals.js` | `SDV.animals` | 11 | ราคาซื้อ, วันโต, รอบออกของ, ของสด/ของแปรรูป (เขียนมือใน `tools/build-data.mjs`) |
-| `calendar.js` | `SDV.calendar` | 4 ฤดู | เทศกาล, วัน Bookseller, อีเวนต์ตามฤดู (Salmonberry, Blackberry) |
+| `calendar.js` | `SDV.calendar` | 4 ฤดู | เทศกาล, วันที่ Bookseller *มีโอกาส* มา (เกมสุ่ม 2 วันต่อเซฟ), อีเวนต์ตามฤดู (Salmonberry, Blackberry) |
 | `wiki.js` | `SDV_WIKI` | 392 รายการ (336 ไฟล์) | แผนที่รูปจริงจาก Stardew Valley Wiki: กลุ่ม `npc` 34 · `crop` 47 · `fish` 72 · `building` 25 · `museum` 95 · `item` 119 → path `assets/wiki/i/...` (สร้างโดย `tools/fetch-wiki-assets.mjs`; ภาพ © ConcernedApe ใช้ส่วนตัว/ออฟไลน์) |
 | `item-images.js` | `SDV_IMG` | 279 ไอเทม + 11 สัตว์ | รูปเสริมใน `assets/items/` สำหรับชื่อที่ไม่มีใน `wiki.js` (สร้างโดย `tools/fetch-dataset-images.mjs`) |
 

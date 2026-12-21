@@ -4,7 +4,7 @@
   const L = window.Logic;
   const E = L.esc;
   let root = null;
-  const ui = { period: 'any', showAllFish: false };
+  const ui = { period: 'any', showAllFish: false, allEvents: false, bookOpen: false };
 
   function weatherIcon(w) {
     if (w === 'sunny') return '☀️';
@@ -149,6 +149,30 @@
         '<p class="fine">พืชต้องโตไม่เกินคืนวันที่ 28 · กำไร/วันเป็นค่าประมาณจากค่าปัจจุบันในหน้า "ปลูกพืช" (ขายผลสด ไม่รวมแปรรูป)</p>' +
       '</section>';
 
+    // ---------- upcoming events ----------
+    const nextEvents = L.upcomingEvents(date, 28);
+    const shownEvents = ui.allEvents ? nextEvents : nextEvents.slice(0, 5);
+    const eventWhen = (e) => (e.endDay > e.date.day ? e.date.day + '–' + e.endDay : e.date.day) + ' ' + L.seasonInfo(e.date.season).name;
+    const book = L.booksellerInfo(date);
+    const upcomingSection =
+      '<section class="section" id="upcoming-events">' +
+        '<div class="section-head"><h2>📅 อีเวนต์ที่กำลังจะมา</h2></div>' +
+        '<div class="card up-list">' + shownEvents.map((e) =>
+          '<div class="up-row' + (e.maybe ? ' maybe' : '') + '"><span class="event-emoji" aria-hidden="true">' + e.emoji + '</span>' +
+            '<div class="up-main"><b>' + E(e.title) + '</b><p>' + E(e.desc) + '</p></div>' +
+            '<div class="up-when"><b>' + (e.days === 1 ? 'พรุ่งนี้' : E(L.countdownText(e.days))) + '</b><span>' + E(eventWhen(e)) + '</span></div></div>').join('') +
+          (nextEvents.length > 5 ? '<button type="button" class="link-btn up-more" id="up-more" aria-expanded="' + ui.allEvents + '">' + (ui.allEvents ? 'ย่อรายการ' : 'ดูทั้งหมดใน 28 วัน (' + nextEvents.length + ')') + '</button>' : '') +
+        '</div>' +
+        '<details class="card details book-days" id="book-days"' + (ui.bookOpen ? ' open' : '') + '><summary>📚 วัน Bookseller ฤดูนี้: ' + (book.marked.length ? 'วันที่ ' + book.marked.join(' และ ') + (book.marked.length < 2 ? ' (อีก 1 วันยังไม่ระบุ)' : '') : 'ยังไม่ระบุ') + '</summary>' +
+          '<p class="fine tight">เกมสุ่มให้มา 2 วันต่อฤดู และแต่ละเซฟไม่เหมือนกัน ดูวันที่มีรูปบอลลูนในปฏิทินหน้าร้าน Pierre แล้วแตะเลือก แอปจะจำไว้กับเซฟนี้</p>' +
+          '<div class="chips">' + book.candidates.map((d) => {
+            const on = book.marked.includes(d);
+            return '<button type="button" class="book-day' + (on ? ' on' : '') + '" data-book-day="' + d + '" aria-pressed="' + on + '" aria-label="Bookseller มาวันที่ ' + d + '"' + (!on && book.marked.length >= 2 ? ' disabled' : '') + '>' + d + '</button>';
+          }).join('') + '</div>' +
+          (book.marked.length >= 2 ? '<p class="fine tight">ครบ 2 วันแล้ว แตะวันเดิมเพื่อเอาออก</p>' : '') +
+        '</details>' +
+      '</section>';
+
     // ---------- assemble ----------
     root.innerHTML =
       hero +
@@ -164,6 +188,7 @@
             ).join('') + '</div>'
           : '<div class="card muted-card">ไม่มีเทศกาล/อีเวนต์พิเศษวันนี้ — ใช้เวลาเก็บเกี่ยวหรือทำภารกิจได้เต็มที่</div>') +
       '</section>' +
+      upcomingSection +
       fishSection +
       cropSection +
       '<div class="junimo-note"><img src="assets/ic/junimo.png" alt="" width="44" height="44" aria-hidden="true"><span><b>Junimo</b> ขอให้เป็นวันที่ดีในฟาร์มนะ!</span></div>';
@@ -183,6 +208,13 @@
     });
     root.querySelectorAll('[data-tod]').forEach((btn) => {
       btn.addEventListener('click', () => Store.setPref('tod', btn.dataset.tod));
+    });
+    const more = root.querySelector('#up-more');
+    if (more) more.addEventListener('click', () => { ui.allEvents = !ui.allEvents; paint(); });
+    const bookBox = root.querySelector('#book-days');
+    bookBox.addEventListener('toggle', () => { ui.bookOpen = bookBox.open; });
+    root.querySelectorAll('[data-book-day]').forEach((btn) => {
+      btn.addEventListener('click', () => L.toggleBookseller(Store.date, Number(btn.dataset.bookDay)));
     });
     const showAll = root.querySelector('#fish-show-all');
     if (showAll) showAll.addEventListener('change', () => { ui.showAllFish = showAll.checked; paint(); });
