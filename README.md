@@ -66,11 +66,13 @@ js/
   dashboard.js          หน้า "วันนี้" (รวมฉากฟาร์ม hero + ปุ่มเลือกช่วงเวลา)
   checklists.js         หน้า "เช็กลิสต์" (bundles / museum / perfection / npc)
   crops.js              หน้า "ปลูกพืช"
+  guide.js              รายการ “ใช้ทำอะไร” แบบกางหุบ (หน้าข้อมูล) + modal ในการ์ดก่อสร้าง
   builder.js            หน้า "ก่อสร้าง"
   database.js           หน้า "ข้อมูล" (fish / npc / settings)
   fx.js                 เอฟเฟกต์อนุภาคตามฤดู/อากาศ (กลีบซากุระ, หิ่งห้อย, ใบไม้, หิมะ, ฝน)
   app.js                hash router, Date Bar, Tab Bar, ธีมสีตามฤดู/อากาศ (data-theme-* บน <body>)
 data/                   ข้อมูลเกมที่แปลงแล้ว (window.SDV.*) — ดู data/README.md
+  uses.js               คำอธิบาย “ใช้ทำอะไร” (เขียนมือ แก้ได้)
   wiki.js               แผนที่รูปจริงจาก Wiki (window.SDV_WIKI: กลุ่ม → คีย์ → path) — สร้างโดยสคริปต์ อย่าแก้มือ
   item-images.js        แผนที่รูปที่เสริมจากชุดข้อมูล (window.SDV_IMG) — สร้างโดยสคริปต์ อย่าแก้มือ
 assets/                 ไฟล์ภาพที่โหลดจากแคช Service Worker
@@ -108,6 +110,7 @@ docs/ARCHITECTURE.md    สถาปัตยกรรม รูปแบบข�
 #/builder               เครื่องคิดวัสดุก่อสร้าง
 #/db                    → fish
 #/db/npc                ชาวเมือง
+#/db/guide              อุปกรณ์ เครื่องมือ สิ่งปลูกสร้าง ใช้ทำอะไร
 #/db/cloud              เซฟบนคลาวด์
 #/db/settings           ตั้งค่า & สำรองข้อมูล
 ```

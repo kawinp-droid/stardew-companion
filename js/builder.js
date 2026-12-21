@@ -95,10 +95,12 @@
         '<span class="qty-val' + (qty > 0 ? ' on' : '') + '">' + qty + '</span>' +
         '<button type="button" class="step-btn ico-up" data-b-id="' + E(b.id) + '" data-b-delta="1" aria-label="เพิ่มจำนวน">+</button>' +
       '</div>' +
+      Guide.buildingHtml(b.id) +
     '</div>';
   }
 
   function bind() {
+    Guide.bindCards(root);
     root.querySelectorAll('[data-b-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const sel = Object.assign({}, getSel());

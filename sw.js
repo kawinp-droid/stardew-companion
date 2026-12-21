@@ -1,6 +1,6 @@
 /* Service Worker — แคชทุกไฟล์ไว้ใช้แบบออฟไลน์ (cache-first)
  * เวลาแก้ไขไฟล์ในแอป ให้เปลี่ยนเลข CACHE_VERSION ด้านล่างเพื่อให้เครื่องผู้ใช้โหลดเวอร์ชันใหม่ */
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 const IMG_VERSION = '658170ee';
 const IMG_CACHE = 'sdv-companion-img-' + IMG_VERSION;
 const CACHE = 'sdv-companion-' + CACHE_VERSION;
@@ -18,6 +18,7 @@ const ASSETS = [
   './js/dashboard.js',
   './js/checklists.js',
   './js/crops.js',
+  './js/guide.js',
   './js/builder.js',
   './js/database.js',
   './js/fx.js',
@@ -30,6 +31,7 @@ const ASSETS = [
   './data/museum.js',
   './data/buildings.js',
   './data/animals.js',
+  './data/uses.js',
   './data/perfection.js',
   './data/calendar.js',
   './data/wiki.js',

@@ -30,6 +30,7 @@ index.html
  ├─ js/dashboard.js  → window.Views.today
  ├─ js/checklists.js → window.Views.checklists
  ├─ js/crops.js      → window.Views.crops
+ ├─ js/guide.js      → window.Guide   (รายการ “ใช้ทำอะไร” จาก data/uses.js)
  ├─ js/builder.js    → window.Views.builder
  ├─ js/database.js   → window.Views.db
  ├─ js/fx.js         → window.Fx      (เอฟเฟกต์อนุภาคตามฤดู/อากาศ ใน #fx)

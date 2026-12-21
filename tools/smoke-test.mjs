@@ -9,7 +9,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA = ['meta', 'npcs', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'perfection', 'calendar'];
+const DATA = ['meta', 'npcs', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'uses', 'perfection', 'calendar'];
 
 // ---------- minimal browser-ish environment ----------
 const storage = new Map();
@@ -33,6 +33,7 @@ DATA.forEach((n) => load('data/' + n + '.js'));
 load('js/logic.js');
 load('js/store.js');
 load('js/ui.js');
+load('js/guide.js');
 
 const { Logic: L, Store, SDV } = sandbox;
 const results = [];
@@ -432,6 +433,19 @@ Store.resetAll();
   check('cloud: save deleted elsewhere keeps local data', !Cloud.active && Cloud.saves.length === 1 && Store.date.day === 26);
   console.warn = warn;
   Store.resetAll();
+}
+
+// ---------- "ใช้ทำอะไร" ----------
+{
+  const items = SDV.uses.flatMap((g) => g.items);
+  const named = items.flatMap((i) => (i.b ? [] : [].concat(i.n)));
+  const covered = items.filter((i) => i.b).map((i) => i.b);
+  check('uses: every building once', covered.length === SDV.buildings.length && SDV.buildings.every((b) => covered.includes(b.id)), covered.length);
+  const missing = SDV.perfection.crafting.filter((n) => !named.includes(n));
+  check('uses: every craftable covered', missing.length === 0, missing.join());
+  check('uses: no name listed twice', new Set(named).size === named.length);
+  check('uses: every row says what it does', items.every((i) => i.d && i.d.length));
+  check('uses: Mill turns wheat into flour', /Wheat Flour/.test(sandbox.Guide.dialogHtml('mill')) && /data-use-card="mill"/.test(sandbox.Guide.buildingHtml('mill')) && /mill/.test(sandbox.Guide.html()));
 }
 
 // ---------- summary ----------
