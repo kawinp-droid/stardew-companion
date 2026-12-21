@@ -134,5 +134,20 @@
     today.addEventListener('change', () => { todayOnly = today.checked; redraw(); });
   }
 
-  window.Shops = { html, bind, sellsToday, closedToday, list: SHOPS };
+  /** เปิดหน้าร้านค้าโดยกางร้านที่ระบุ */
+  function show(id) {
+    query = ''; todayOnly = false; open.clear(); open.add(id);
+    App.go('db', 'shops');
+    const el = document.querySelector('[data-shop="' + id + '"]');
+    if (el) el.scrollIntoView({ block: 'center' });
+  }
+  /** ทุกร้านที่ขายของชื่อนี้ (รวมเมล็ดของพืช) → [{ shop, it }] */
+  function sellersOf(name) {
+    const seed = (SDV.crops.find((c) => c.name === name) || {}).seedName;
+    const out = [];
+    SHOPS.forEach((shop) => shop.groups.forEach((g) => g.i.forEach((it) => { if (it.name === name || it.name === seed) out.push({ shop, it }); })));
+    return out;
+  }
+
+  window.Shops = { money, priceOf, notesOf, show, sellersOf, html, bind, sellsToday, closedToday, list: SHOPS };
 })();

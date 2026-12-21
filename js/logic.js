@@ -517,6 +517,114 @@
     return Store.giftsFor(npcId).length;
   }
 
+  // ---------- ของที่ยังขาด (บันเดิล + ปลา) เทียบกับฤดู/อากาศ/วันที่ ----------
+  const SOON_DAYS = 7;
+  /** ไอเทมที่ยังต้องส่งบันเดิล [{ name, bundles: [{ b, qty }] }] — ข้ามบันเดิลที่ครบแล้วและช่องที่จ่ายเป็นเงิน */
+  function neededItems() {
+    const map = new Map();
+    SDV.bundles.list.forEach((b) => {
+      if (isBundleDone(b)) return;
+      b.items.forEach((it) => {
+        if (/^[\d,]+g$/.test(it.name) || Store.isChecked(keyBundle(b.id, it.name))) return;
+        if (!map.has(it.name)) map.set(it.name, { name: it.name, bundles: [] });
+        map.get(it.name).bundles.push({ b, qty: it.quantity });
+      });
+    });
+    return Array.from(map.values());
+  }
+  function nextSeasonId(id) { return SEASONS[(seasonIndex(id) + 1) % 4].id; }
+  /**
+   * ของชิ้นนี้หาได้วันนี้ไหม → { kind, state, how, last?, wait? }
+   * state: 'now' หาได้วันนี้ · 'wait' ฤดูนี้มีแต่วันนี้ยังไม่ได้ (เช่น ต้องรอฝน) · 'always' ไม่ขึ้นกับฤดู · 'later' ฤดูนี้ไม่มีแล้ว
+   * last = วันสุดท้ายของฤดูนี้ที่ยังหาทัน (มีเฉพาะของที่ฤดูหน้าไม่มี)
+   */
+  function availability(name, date) {
+    const S = SDV.sources;
+    const get = S.get[name];
+    const inSeason = (seasons, kind, how, last) => {
+      if (!seasons.includes(date.season)) return { kind, state: 'later', how };
+      if (seasons.length === 4) return { kind, state: 'always', how };
+      const r = { kind, state: 'now', how };
+      if (!seasons.includes(nextSeasonId(date.season))) r.last = last || 28;
+      return r;
+    };
+    const f = SDV.fish.find((x) => x.name === name);
+    if (f) {
+      if (f.category === 'night-market') {
+        const on = date.season === 'winter' && date.day <= 17;
+        return on ? { kind: 'fish', state: date.day >= 15 ? 'now' : 'wait', how: f.location, last: 17, wait: date.day < 15 ? 'Night Market วันที่ 15–17' : '' } : { kind: 'fish', state: 'later', how: f.location };
+      }
+      // ฤดูหนาวฝนไม่ตก ปลาที่ต้องรอฝนจึงถือว่าหาไม่ได้
+      const r = inSeason(f.weather === 'rainy' ? f.seasons.filter((s) => s !== 'winter') : f.seasons, 'fish', f.location + (f.time ? ' · ' + f.time : ''));
+      if ((r.state === 'now' || r.state === 'always') && f.weather === 'rainy' && date.weather !== 'rainy') { r.state = 'wait'; r.wait = 'ต้องรอวันฝนตก'; }
+      if ((r.state === 'now' || r.state === 'always') && f.weather === 'sunny' && date.weather === 'rainy') { r.state = 'wait'; r.wait = 'ต้องรอวันแดดออก'; }
+      return r;
+    }
+    if (name === 'Winter Root' || name === 'Snow Yam') return inSeason(['winter'], 'forage', get);
+    const forage = S.forage[name];
+    if (forage) {
+      const here = forage[date.season];
+      const how = here ? here.slice(0, 3).join(', ') : '';
+      if (name !== 'Blackberry' && get) return { kind: 'forage', state: 'always', how: get };
+      return inSeason(Object.keys(forage), 'forage', name === 'Blackberry' && here ? how + ' · ' + get : how);
+    }
+    if (S.trees[name]) return inSeason(S.trees[name], 'tree', 'ต้องมีต้นที่โตแล้ว');
+    if (get) {
+      if (date.season === 'winter' && (name === 'Honey' || name === 'Truffle')) return { kind: 'other', state: 'later', how: get };
+      return { kind: 'other', state: 'always', how: get };
+    }
+    const c = SDV.crops.find((x) => x.name === name);
+    if (c) {
+      const grow = effectiveGrowDays(c, fertilizerById(cropPrefs().fert).speed);
+      const r = inSeason(c.seasons, 'crop', 'ปลูกวันนี้ โต ' + grow + ' วัน', 28 - grow);
+      if (r.last != null && date.day > r.last) return { kind: 'crop', state: 'later', how: 'ปลูกไม่ทันแล้วในฤดูนี้' };
+      if (r.last != null) r.how = 'โต ' + grow + ' วัน ปลูกช้าสุดวันที่ ' + r.last;
+      return r;
+    }
+    return { kind: 'other', state: 'always', how: '' };
+  }
+  /** สรุปของที่ยังขาดสำหรับหน้า "วันนี้" */
+  function missingToday(date) {
+    const out = { soon: [], now: [], always: [], later: 0, museum: [] };
+    const items = neededItems();
+    const inBundle = new Set(items.map((x) => x.name));
+    SDV.fish.forEach((f) => {
+      if (!inBundle.has(f.name) && !Store.isChecked(keyPerf('fish', f.name))) items.push({ name: f.name, bundles: [], fishOnly: true });
+    });
+    items.forEach((x) => {
+      const a = availability(x.name, date);
+      const row = Object.assign({}, x, a);
+      if (a.state !== 'later' && a.last != null && a.last - date.day < SOON_DAYS) { row.left = a.last - date.day; out.soon.push(row); return; }
+      if (x.fishOnly) return; // ปลาที่ไม่อยู่ในบันเดิลมีหัวข้อของตัวเองแล้ว
+      if (a.state === 'now') out.now.push(row);
+      else if (a.state === 'always') out.always.push(row);
+      else out.later++;
+    });
+    out.soon.sort((a, b) => (b.bundles.length > 0) - (a.bundles.length > 0) || a.left - b.left || a.name.localeCompare(b.name));
+    const m = SDV.museum;
+    out.museum = m.artifacts.concat(m.minerals).filter((n) => !Store.isChecked(keyMuseum(n)));
+    return out;
+  }
+  /** จุดหาของพิพิธภัณฑ์ เป็นข้อความ */
+  function museumSource(name) {
+    const s = SDV.sources.museum[name];
+    const out = [];
+    if (s && s[0].length) out.push('ขุดจุดหนอนที่ ' + s[0].join(', '));
+    if (s && s[1].length) out.push('ทุบ ' + s[1].join(', '));
+    if (SDV.sources.get[name] && !(s && s[1].length)) out.push(SDV.sources.get[name]);
+    return out.join(' · ');
+  }
+
+  // ---------- ของขวัญ ----------
+  /** วันนี้ให้ของขวัญคนนี้ได้ไหม: วันละชิ้น สัปดาห์ละ 2 ชิ้น (วันเกิดให้ได้แม้ครบ 2) */
+  function giftStatus(npc, date) {
+    const gifts = Store.giftsFor(npc.id);
+    const birthday = daysUntilBirthday(date, npc.birthday) === 0;
+    if (npc.id === 'kent' && date.year < 2) return 'away';
+    if (gifts.some((g) => g.day === date.day && g.season === date.season)) return 'today';
+    return gifts.length >= 2 && !birthday ? 'full' : 'open';
+  }
+
   window.Logic = {
     SEASONS, WEEKDAYS, PERIODS, FERTILIZERS,
     fmt, fmtDec, esc, clamp,
@@ -531,5 +639,6 @@
     keyBundle, keyMuseum, keyPerf,
     bundleCheckedCount, isBundleDone, bundleProgress, museumProgress,
     perfNameList, perfCategoryDone, perfLegacyCount, perfectionSummary, giftCountThisWeek,
+    neededItems, availability, missingToday, museumSource, giftStatus,
   };
 })();

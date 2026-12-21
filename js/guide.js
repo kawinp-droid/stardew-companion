@@ -110,8 +110,9 @@
       document.body.appendChild(dlg);
     }
     dlg.innerHTML = html;
-    dlg.showModal();
+    if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
+    return dlg;
   }
   /** ปุ่มที่มี attr → เปิดหน้าต่างรายละเอียดจาก build(ค่าของ attr) */
   function bindDialog(root, attr, build) {
@@ -119,5 +120,5 @@
   }
   const bindCards = (root) => bindDialog(root, 'data-use-card', dialogHtml);
 
-  window.Guide = { html, bind, buildingHtml, dialogHtml, bindCards, bindDialog };
+  window.Guide = { html, bind, buildingHtml, dialogHtml, bindCards, bindDialog, openDialog, bodyHtml, titleOf, names };
 })();

@@ -268,7 +268,7 @@ silverRoll = min(0.75, 2·goldRoll)
 - **พิพิธภัณฑ์**: นับ `m:<name>` ใน 42 โบราณ + 53 แร่
 - **Perfection**: `perfCategoryDone(cat)` = ค่าตัวนับ (clamp 0..count) หรือจำนวนรายการที่ติ๊กในลิสต์ของ `source` (clamp 0..count)
   `percent = Σ (done / count) × weight` (น้ำหนักรวม 100)
-- **ของขวัญ**: `giftsFor(npcId)` คืนเฉพาะของขวัญที่มี `week === currentWeek()`; `addGift` ปฏิเสธเมื่อครบ 2 ชิ้น; `removeGift` ลบตามลำดับ
+- **ของขวัญ**: `giftsFor(npcId)` คืนเฉพาะของขวัญที่มี `week === currentWeek()`; `addGift` ปฏิเสธเมื่อครบ 2 ชิ้น (วันเกิด 3 ชิ้น); `removeGift` ลบตามลำดับ
 
 ## 6. Routing และ UI shell (`js/app.js`)
 
@@ -283,7 +283,7 @@ silverRoll = min(0.75, 2·goldRoll)
 
 ### หน้าย่อย
 - `crops`: พืช (ค่าเริ่มต้น) · `animals`
-- `checklists`: `bundles` (ค่าเริ่มต้น) · `museum` · `perfection` · `npc`
+- `checklists`: `bundles` (ค่าเริ่มต้น) · `museum` · `perfection` (`npc` เก่า → แท็บ `gifts`)
 - `db`: `fish` (ค่าเริ่มต้น) · `npc` · `settings`
 
 ## 7. PWA และการออฟไลน์
@@ -291,7 +291,7 @@ silverRoll = min(0.75, 2·goldRoll)
 - `manifest.webmanifest`: `start_url: "./"`, `scope: "./"`, `display: "standalone"`, `theme_color`/`background_color` `#0d1815`, ไอคอน 192/512 (any + maskable)
 - `index.html` มี `apple-touch-icon`, `theme-color`, `apple-mobile-web-app-*`
 - `sw.js`:
-  - `CACHE_VERSION` (ปัจจุบัน `v11`) → ชื่อ cache `sdv-companion-v11`, `ASSETS` มี 997 ไฟล์ (รวม `assets/**` ทั้งหมด รวม `assets/wiki/i/` 336 รูป, `assets/items/` 516 รูป); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v5` (ระบุเลขเวอร์ชันใหม่) เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน; สคริปต์จะไล่ไฟล์ใน `assets/{bg,ui,ic,wiki/i,items}/` ให้อัตโนมัติ
+  - `CACHE_VERSION` (ปัจจุบัน `v12`) → ชื่อ cache `sdv-companion-v12`, `ASSETS` มี 997 ไฟล์ (รวม `assets/**` ทั้งหมด รวม `assets/wiki/i/` 336 รูป, `assets/items/` 516 รูป); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v5` (ระบุเลขเวอร์ชันใหม่) เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน; สคริปต์จะไล่ไฟล์ใน `assets/{bg,ui,ic,wiki/i,items}/` ให้อัตโนมัติ
   - `install`: `cache.addAll(ASSETS)` (ทุกไฟล์ของแอปแบบ relative) → `skipWaiting()`
   - `activate`: ลบ cache เวอร์ชันเก่าที่ขึ้นต้น `sdv-companion-` → `clients.claim()`
   - `fetch`: cache-first (จับกับ `ignoreSearch`) → ถ้าไม่มีค่อย fetch แล้วเก็บเข้า cache; ถ้าออฟไลน์และเป็นการ navigate จะ fallback เป็น `index.html`

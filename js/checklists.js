@@ -1,4 +1,4 @@
-/* หน้า "เช็กลิสต์" — Community Center / พิพิธภัณฑ์ / Perfection / ของขวัญ NPC */
+/* หน้า "เช็กลิสต์" — Community Center / พิพิธภัณฑ์ / Perfection */
 (function () {
   'use strict';
   const L = window.Logic;
@@ -10,7 +10,6 @@
     { id: 'bundles', label: 'Community Center', ic: 'backpack' },
     { id: 'museum', label: 'พิพิธภัณฑ์', ic: 'crystal' },
     { id: 'perfection', label: 'Perfection', ic: 'star' },
-    { id: 'npc', label: 'ของขวัญ NPC', ic: 'heart' },
   ];
 
   const ui = {
@@ -19,8 +18,6 @@
     perfOpen: {},
     perfMissingOnly: false,
     perfQuery: '',
-    npcQuery: '',
-    npcSort: 'soon',
   };
 
   function refocus(selector) {
@@ -218,72 +215,6 @@
   }
 
   // ============================================================
-  // NPC gift log
-  // ============================================================
-  function npcHtml() {
-    const date = Store.date;
-    const reactions = Store.GIFT_REACTIONS;
-    const wd = L.weekdayIndex(date.day);
-    const daysToReset = (6 - wd + 7) % 7; // 0 = วันนี้เป็นวันอาทิตย์ (รีเซ็ตแล้ว)
-    let totalGifts = 0;
-    SDV.npcs.forEach((n) => { totalGifts += Store.giftsFor(n.id).length; });
-
-    const q = ui.npcQuery.trim().toLowerCase();
-    let list = SDV.npcs.map((n) => ({ npc: n, days: L.daysUntilBirthday(date, n.birthday), gifts: Store.giftsFor(n.id) }));
-    if (q) list = list.filter((x) => x.npc.name.toLowerCase().includes(q) || x.npc.nameTh.toLowerCase().includes(q) || String(x.npc.birthday.day).includes(q));
-    if (ui.npcSort === 'soon') list.sort((a, b) => (a.days === 0 ? -1 : b.days === 0 ? 1 : a.days - b.days) || a.npc.name.localeCompare(b.npc.name));
-    else if (ui.npcSort === 'name') list.sort((a, b) => a.npc.name.localeCompare(b.npc.name));
-    else list.sort((a, b) => a.gifts.length - b.gifts.length || (a.days - b.days));
-
-    const sortBtns = [
-      { id: 'soon', label: 'วันเกิดใกล้สุด' },
-      { id: 'name', label: 'ชื่อ A–Z' },
-      { id: 'gifts', label: 'ยังไม่ให้ของขวัญ' },
-    ].map((s) => '<button type="button" class="seg-btn' + (ui.npcSort === s.id ? ' active' : '') + '" data-npc-sort="' + s.id + '" aria-pressed="' + (ui.npcSort === s.id) + '">' + s.label + '</button>').join('');
-
-    const cards = list.map((x) => {
-      const n = x.npc;
-      const gifts = x.gifts;
-      const today = x.days === 0;
-      const entries = gifts.map((g, i) => {
-        const r = reactions.find((rr) => rr.id === g.reaction) || reactions[2];
-        return '<span class="gift-entry ' + r.cls + '">' + r.emoji + ' ' + r.label + ' <small>วันที่ ' + g.day + '</small>' +
-          '<button type="button" class="gift-x" data-gift-remove="' + E(n.id) + '" data-gift-index="' + i + '" aria-label="ลบรายการนี้">×</button></span>';
-      }).join('');
-      const canAdd = gifts.length < 2;
-      const reactionBtns = canAdd
-        ? reactions.map((r) => '<button type="button" class="gift-btn ' + r.cls + '" data-gift-add="' + E(n.id) + '" data-reaction="' + r.id + '" title="บันทึกของขวัญที่ให้: ' + r.label + '">' + r.emoji + ' ' + r.label + '</button>').join('')
-        : '<span class="muted small">ให้ครบ 2 ชิ้นในสัปดาห์นี้แล้ว — รีเซ็ตอัตโนมัติวันอาทิตย์</span>';
-      return '<div class="card npc-card' + (today ? ' today' : '') + '">' +
-        '<div class="npc-head">' +
-          '<div class="npc-who">' + UI.wimg('npc', n.id, 'wiki-npc', 64) +
-            '<div><b>' + E(n.name) + '</b> <span class="muted">' + E(n.nameTh) + '</span>' +
-            '<div class="muted small">' + E(n.occupation || '') + (n.marriageable ? ' · 💍 สมรสได้' : '') + '</div></div>' +
-          '</div>' +
-          '<div class="npc-bday' + (today ? ' today' : '') + '">🎂 ' + E(L.birthdayText(n.birthday)) + '<span>' + E(L.countdownText(x.days)) + '</span></div>' +
-        '</div>' +
-        '<div class="chips">' + (n.loves || []).map((g) => '<span class="chip love-chip">❤️ ' + E(g) + '</span>').join('') + '</div>' +
-        '<div class="gift-log">' +
-          '<div class="gift-log-head"><span>ของขวัญสัปดาห์นี้</span><span class="muted small">' + gifts.length + '/2 ชิ้น</span></div>' +
-          (entries ? '<div class="gift-entries">' + entries + '</div>' : '') +
-          '<div class="gift-btns">' + reactionBtns + '</div>' +
-        '</div>' +
-      '</div>';
-    }).join('');
-
-    return '<section class="card summary-card">' +
-        '<div class="summary-top"><div><b>เพื่อนและของขวัญ</b><div class="muted small">กดปุ่มระดับปฏิกิริยาของของขวัญที่ให้ไป · ได้คนละ 2 ชิ้น/สัปดาห์ · ' +
-          (daysToReset === 0 ? 'วันนี้วันอาทิตย์ สัปดาห์ใหม่เริ่มแล้ว' : 'รีเซ็ตอัตโนมัติในอีก ' + daysToReset + ' วัน (วันอาทิตย์)') + '</div></div>' +
-        '<span class="big-frac">' + totalGifts + '</span></div>' +
-        '<div class="muted small">ชิ้นที่จดไว้ในสัปดาห์นี้ทั้งหมด (จาก ' + SDV.npcs.length + ' คน)</div>' +
-      '</section>' +
-      '<div class="search-wrap"><input type="search" id="npc-search" class="search-input" placeholder="ค้นหาชื่อ NPC (ไทย/อังกฤษ)…" value="' + E(ui.npcQuery) + '" data-focus-id="npc-search" autocomplete="off"></div>' +
-      '<div class="seg scroll-x">' + sortBtns + '</div>' +
-      (list.length ? '<div class="stack">' + cards + '</div>' : UI.empty('🔍', 'ไม่พบ NPC ที่ค้นหา')) +
-      '<p class="fine">ของที่ชอบที่สุด (Loved) ให้คะแนนมิตรภาพ +80 ต่อชิ้น (วันเกิด ×3) · การ์ดจะเรียงตามวันเกิดที่จะถึงก่อน</p>';
-  }
-
-  // ============================================================
   function paint() {
     if (!root) return;
     const subnav = '<div class="subnav scroll-x" role="tablist">' + SUBS.map((s) =>
@@ -292,8 +223,7 @@
     let body = '';
     if (sub === 'bundles') body = bundlesHtml();
     else if (sub === 'museum') body = museumHtml();
-    else if (sub === 'perfection') body = perfectionHtml();
-    else body = npcHtml();
+    else body = perfectionHtml();
     root.innerHTML = subnav + '<div class="subbody">' + body + '</div>';
     bind();
   }
@@ -333,18 +263,6 @@
         if (cat) Store.setCounter(cat.id, inp.value, cat.count);
       });
     });
-
-    // npc
-    root.querySelectorAll('[data-npc-sort]').forEach((b) => b.addEventListener('click', () => { ui.npcSort = b.dataset.npcSort; paint(); }));
-    const ns = root.querySelector('#npc-search');
-    if (ns) ns.addEventListener('input', () => { ui.npcQuery = ns.value; paint(); refocus('#npc-search'); });
-    root.querySelectorAll('[data-gift-add]').forEach((b) => b.addEventListener('click', () => {
-      const ok = Store.addGift(b.dataset.giftAdd, b.dataset.reaction);
-      if (!ok) UI.toast('สัปดาห์นี้ให้ของขวัญครบ 2 ชิ้นแล้ว — รีเซ็ตวันอาทิตย์');
-    }));
-    root.querySelectorAll('[data-gift-remove]').forEach((b) => b.addEventListener('click', () => {
-      Store.removeGift(b.dataset.giftRemove, parseInt(b.dataset.giftIndex, 10));
-    }));
   }
 
   window.Views = window.Views || {};

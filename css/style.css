@@ -486,7 +486,7 @@ html:has(.use-dlg[open]) { overflow: hidden; }
 /* ---------- tab bar ---------- */
 .tabbar {
   position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 60;
-  width: 100%; max-width: 880px; display: grid; grid-template-columns: repeat(5, 1fr);
+  width: 100%; max-width: 880px; display: grid; grid-template-columns: repeat(6, 1fr);
   padding: 4px 6px var(--safe-b);
   border-top: 4px solid #dc7b05;
   box-shadow: inset 0 2px 0 #853605, 0 -3px 0 #5b2b2a;
@@ -610,3 +610,30 @@ body[data-theme-weather="rainy"] .fx-petal, body[data-theme-weather="rainy"] .fx
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- ค้นหาทั้งแอป + ของที่ยังขาด + หน้าของขวัญ ---------- */
+.search-btn { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin-left: auto; border: 0; background: none; cursor: pointer; }
+.search-btn img { width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; }
+.find-label { margin: 0 0 6px; font-size: 17px; }
+.use-dlg-head .search-input { flex: 1; min-width: 0; width: 100%; }
+.find-row, .find-tick, .miss-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 6px 2px; border: 0; border-top: 1px solid var(--line-soft); background: none; color: var(--text); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.find-row .use-title, .find-tick > span, .miss-main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.find-box { flex: none; width: 27px; height: 27px; background: var(--cream) url("../assets/ui/check.png") center / 100% 100% no-repeat; image-rendering: pixelated; }
+.find-tick.on .find-box { background-image: url("../assets/ui/check-on.png"); }
+.find-kind { flex: none; font-size: 13px; color: var(--muted); }
+.find-facts { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.55; }
+.find-shop { display: flex; justify-content: space-between; gap: 10px; }
+.find-price { flex: none; }
+.dlg-back { display: block; min-height: 44px; }
+button.chip { min-height: 36px; color: inherit; font-family: inherit; cursor: pointer; }
+.miss-main > span { display: block; font-size: 13px; line-height: 1.5; }
+.miss-left { flex: none; font-size: 13px; color: var(--red); }
+.miss-h { margin: 0 0 4px; font-size: 17px; }
+.miss-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.miss-links .btn { flex: 1 1 130px; }
+.gift-where { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin: 8px 0; padding: 6px 8px; border: 0; background: var(--inset); color: var(--text); font: inherit; font-size: 13px; line-height: 1.45; text-align: left; cursor: pointer; }
+.gift-where > span:nth-child(2) { flex: 1; min-width: 0; }
+.gift-more { flex: none; font-weight: 700; text-decoration: underline; }
+.gift-given { margin: 10px 0 0; }
+.about-new { margin: 4px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.6; }
+.gift-log-btn, .gift-rest { width: 100%; margin-top: 10px; }

@@ -9,7 +9,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA = ['meta', 'npcs', 'schedules', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'uses', 'shops', 'perfection', 'calendar'];
+const DATA = ['meta', 'npcs', 'schedules', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'uses', 'shops', 'sources', 'names-th', 'perfection', 'calendar'];
 
 // ---------- minimal browser-ish environment ----------
 const storage = new Map();
@@ -38,6 +38,7 @@ load('data/item-images.js');
 load('data/game-images.js');
 load('js/shops.js');
 load('js/schedule.js');
+load('js/search.js');
 
 const { Logic: L, Store, SDV } = sandbox;
 const results = [];
@@ -519,6 +520,43 @@ Store.resetAll();
   check('shops: Bookseller hidden outside his days', S.closedToday(S.list.find((s) => s.id === 'bookseller'), mon) && !S.closedToday(S.list.find((s) => s.id === 'bookseller'), { ...mon, day: L.booksellerInfo(mon).candidates[0] }));
   check('shops: page renders', (S.html().match(/data-shop=/g) || []).length === SDV.shops.length);
   check('shops: closed days', S.closedToday(shop('marnie'), mon) && !S.closedToday(shop('pierre'), mon) && S.closedToday(shop('robin'), { ...mon, day: 2 }) && !S.closedToday(shop('robin'), { ...mon, day: 2, weather: 'rainy' }));
+}
+
+// ---------- v12: ค้นหา / ของที่ยังขาด / ของขวัญ ----------
+{
+  Store.reset && Store.reset();
+  const F = sandbox.Search;
+  const d = (season, day, weather = 'sunny', year = 1) => ({ season, day, weather, year });
+  const A = (n, x) => L.availability(n, x).state;
+  check('search: Thai and English names', F.find('ฟักทอง')[0].name === 'Pumpkin' && F.find('hay')[0].name === 'Hay' && F.find('abigail')[0].type === 'npc' && F.find('pierre').some((x) => x.type === 'shop'));
+  const known = new Set(F.find('e').concat(F.find('a'), F.find('i'), F.find('o'), F.find('u')).map((x) => x.name));
+  const orphan = Object.keys(SDV.namesTh).filter((n) => !known.has(n));
+  check('search: every Thai name belongs to a known item', !orphan.length, orphan);
+  const noThai = SDV.crops.map((c) => c.name).concat(SDV.bundles.list.flatMap((b) => b.items.map((i) => i.name))).filter((n) => !/^[\d,]+g$/.test(n) && !SDV.namesTh[n]);
+  check('search: crops and bundle items have a Thai name', !noThai.length, noThai);
+  let broken = '';
+  F.find('e').concat(F.find('a')).forEach((x) => { if (x.type === 'item') { const h = F.itemHtml(x.id); if (/undefined|NaN|\[object/.test(h)) broken = broken || x.id; } });
+  check('search: item dialogs render cleanly', !broken, broken);
+  check('missing: fish follows season and weather', A('Catfish', d('spring', 5, 'rainy')) === 'now' && A('Catfish', d('spring', 5)) === 'wait' && A('Catfish', d('winter', 5)) === 'later');
+  check('missing: crop must still have time to grow', A('Parsnip', d('spring', 5)) === 'now' && A('Parsnip', d('spring', 27)) === 'later' && A('Parsnip', d('summer', 1)) === 'later');
+  check('missing: forage, trees and year-round items', A('Leek', d('spring', 5)) === 'now' && A('Leek', d('fall', 5)) === 'later' && A('Apple', d('fall', 2)) === 'now' && A('Wood', d('fall', 2)) === 'always' && A('Honey', d('winter', 2)) === 'later');
+  const nowhere = SDV.bundles.list.flatMap((b) => b.items.map((i) => i.name)).filter((n) => !/^[\d,]+g$/.test(n) && !['spring', 'summer', 'fall', 'winter'].some((s) => ['rainy', 'sunny'].some((w) => ['now', 'always'].includes(A(n, d(s, 1, w))) || A(n, d(s, 16, w)) === 'now')));
+  check('missing: every bundle item can be had some day', !nowhere.length, nowhere);
+  const noHow = L.neededItems().filter((x) => !['spring', 'summer', 'fall', 'winter'].some((s) => L.availability(x.name, d(s, 1)).how)).map((x) => x.name);
+  check('missing: every bundle item says how to get it', !noHow.length, noHow);
+  check('missing: every museum item says where', SDV.museum.artifacts.concat(SDV.museum.minerals).every((n) => L.museumSource(n)));
+  const ab = SDV.npcs.find((n) => n.id === 'abigail');
+  Store.setDate({ season: 'fall', day: 9, year: 1 });
+  Store.addGift('abigail', 'loved');
+  check('gift: one per day', L.giftStatus(ab, Store.date) === 'today');
+  Store.setDate({ day: 10 }); Store.addGift('abigail', 'loved'); Store.setDate({ day: 11 });
+  check('gift: full after two', L.giftStatus(ab, Store.date) === 'full' && !Store.addGift('abigail', 'loved'));
+  Store.setDate({ day: 13 });
+  check('gift: birthday allows one more', L.giftStatus(ab, Store.date) === 'open' && Store.addGift('abigail', 'loved') && !Store.addGift('abigail', 'loved'));
+  check('gift: Kent is away in year 1', L.giftStatus(SDV.npcs.find((n) => n.id === 'kent'), Store.date) === 'away');
+  check('gift: whereabouts text for everyone', SDV.npcs.every((n) => sandbox.Schedule.brief(n.id, Store.date).text));
+  const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8').match(/CACHE_VERSION = '(v\d+)'/)[1];
+  check('about: latest change matches the app version', fs.readFileSync(new URL('../js/database.js', import.meta.url), 'utf8').includes("CHANGES = [\n    ['" + sw + "'") || fs.readFileSync(new URL('../js/database.js', import.meta.url), 'utf8').includes("CHANGES = [\r\n    ['" + sw + "'"));
 }
 
 // ---------- summary ----------

@@ -143,7 +143,9 @@
   }
   function addGift(npcId, reaction) {
     const list = giftsFor(npcId).slice();
-    if (list.length >= 2) return false;
+    const npc = SDV.npcs.find((n) => n.id === npcId);
+    const birthday = !!npc && npc.birthday.season === state.date.season && npc.birthday.day === state.date.day;
+    if (list.length >= (birthday ? 3 : 2)) return false; // วันเกิดให้เพิ่มได้อีกชิ้นแม้ครบ 2 แล้ว
     list.push({ week: currentWeek(), reaction, day: state.date.day, season: state.date.season, year: state.date.year });
     _writeGifts(npcId, list);
     return true;

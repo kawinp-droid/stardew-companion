@@ -109,9 +109,18 @@
   // ============================================================
   // Settings / backup
   // ============================================================
+  /** ประวัติเวอร์ชัน (หน้า เกี่ยวกับแอป) — ตัวแรกต้องตรงกับ CACHE_VERSION ใน sw.js (smoke test ตรวจให้) */
+  const CHANGES = [
+    ['v12', '2026-12-22', ['เมนูใหม่ “ของขวัญ” บอกว่าวันนี้ควรให้ใคร อยู่ที่ไหน และชอบอะไร', 'ปุ่มแว่นขยายด้านบน ค้นหาของ คน ร้าน อาคาร ได้ทั้งชื่อไทยและอังกฤษ', 'หน้า “วันนี้” บอกของที่ยังขาดและหาได้วันนี้']],
+    ['v11', '2026-12-22', ['หน้าตาใหม่ ใช้กรอบเมนูและพื้นหญ้าจากในเกม เปลี่ยนตามฤดู', 'ฟอนต์พิกเซล Silver']],
+    ['v10', '2026-12-21', ['กดชาวเมืองเพื่อดูว่าเวลาไหนอยู่ที่ไหน', 'เติมรูปที่ยังขาด']],
+    ['v9', '2026-12-21', ['ราคาของในแต่ละร้านค้า']],
+    ['v8', '2026-12-21', ['แก้วันของ Bookseller และเพิ่มอีเวนต์ที่กำลังจะมา']],
+    ['v7', '2026-12-21', ['รายการว่าอุปกรณ์ เครื่องมือ และอาคารใช้ทำอะไรได้บ้าง']],
+  ];
+
   function settingsHtml() {
-    const m = SDV.meta || {};
-    const counts = m.counts || {};
+    const counts = 'ชาวเมือง ' + SDV.npcs.length + ' · พืช ' + SDV.crops.length + ' · ปลา ' + SDV.fish.length + ' · บันเดิล ' + SDV.bundles.list.length + ' · อาคาร ' + SDV.buildings.length + ' · ร้านค้า ' + window.Shops.list.length + ' · ของพิพิธภัณฑ์ ' + (SDV.museum.artifacts.length + SDV.museum.minerals.length);
     return '<section class="card summary-card">' +
         '<div class="summary-top"><div><b>💾 สำรองข้อมูล</b><div class="muted small">ข้อมูลความคืบหน้าเก็บในเบราว์เซอร์เครื่องนี้ ถ้าใช้หลายเครื่องให้เปิดหน้า “เซฟ” หรือสำรองเป็นไฟล์ไว้ก็ได้</div></div></div>' +
         '<div class="btn-row">' +
@@ -139,13 +148,13 @@
       '<section class="card summary-card">' +
         '<div class="summary-top"><div><b>ℹ️ เกี่ยวกับแอป</b></div></div>' +
         '<div class="about-grid">' +
-          '<div><span>ข้อมูลเกม</span><b>Stardew Valley ' + E(m.gameVersion || '1.6') + '</b></div>' +
-          '<div><span>แหล่งข้อมูล</span><b>' + E(m.dataSource || 'stardew-valley-data') + '</b></div>' +
-          '<div><span>จำนวนข้อมูล</span><b>NPC ' + (counts.npcs || 0) + ' · พืช ' + (counts.crops || 0) + ' · ปลา ' + (counts.fish || 0) + ' · บันเดิล ' + (counts.bundles || 0) + ' · อาคาร ' + (counts.buildings || 0) + '</b></div>' +
-          '<div><span>อัปเดตข้อมูล</span><b>' + E(m.builtAt || '-') + '</b></div>' +
+          '<div><span>เวอร์ชันแอป</span><b>' + CHANGES[0][0] + ' · ' + CHANGES[0][1] + '</b></div>' +
+          '<div><span>ข้อมูลเกม</span><b>Stardew Valley 1.6.15</b></div>' +
+          '<div><span>จำนวนข้อมูล</span><b>' + E(counts) + '</b></div>' +
+          '<div><span>แหล่งข้อมูล</span><b>ไฟล์เกม 1.6.15 (ตารางเวลาชาวเมือง จุดหาของ รูปและกรอบเมนู) · stardew-valley-data (MIT) โดย chiefpansancolt (พืช ปลา บันเดิล อาคาร) · Stardew Valley Wiki (ตรวจราคาร้านค้า และรูปบางส่วน)</b></div>' +
         '</div>' +
-        '<p class="fine">แอปแฟนเมดสำหรับใช้งานส่วนตัว ไม่ได้เกี่ยวข้องกับ ConcernedApe · ชื่อไอเทม/ตัวเลขทั้งหมดเป็นของ ConcernedApe · ข้อมูลจากชุดข้อมูลโอเพนซอร์สแบบ MIT (stardew-valley-data)</p>' +
-        '<p class="fine">รูปภาพตัวละคร/พืช/ปลา/อาคาร/ของสะสม/ไอเทม ดาวน์โหลดจาก <b>Stardew Valley Wiki</b> (stardewvalleywiki.com) มาเก็บไว้ออฟไลน์ในเครื่องสำหรับใช้ส่วนตัว · ภาพและชื่อทั้งหมดเป็นลิขสิทธิ์ของ ConcernedApe · ไม่ได้ใช้เชิงพาณิชย์</p>' +
+        '<details class="details"><summary>มีอะไรใหม่ในแต่ละเวอร์ชัน</summary>' + CHANGES.map((c) => '<p class="about-ver"><b>' + c[0] + '</b> <span class="muted small">' + c[1] + '</span></p><ul class="about-new">' + c[2].map((t) => '<li>' + t + '</li>').join('') + '</ul>').join('') + '</details>' +
+        '<p class="fine">แอปแฟนเมดสำหรับใช้งานส่วนตัว ไม่ได้เกี่ยวข้องกับ ConcernedApe และไม่ได้ใช้เชิงพาณิชย์ · ชื่อ ภาพ และตัวเลขในเกมเป็นลิขสิทธิ์ของ ConcernedApe</p>' +
         '<p class="fine">ฟอนต์ <b>Silver</b> โดย Poppy Works (poppyworks.itch.io/silver) · สัญญาอนุญาต CC BY 4.0 · ดัดแปลง: ตัดเหลือตัวอักษรที่ใช้ ปรับตำแหน่งวรรณยุกต์ไทย และเพิ่มตัวหนา</p>' +
       '</section>';
   }

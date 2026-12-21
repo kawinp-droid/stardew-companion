@@ -4,7 +4,7 @@
   const L = window.Logic;
   const E = L.esc;
   let root = null;
-  const ui = { period: 'any', showAllFish: false, allEvents: false, bookOpen: false };
+  const ui = { period: 'any', showAllFish: false, allEvents: false, bookOpen: false, moreSoon: false, moreNow: false };
 
   function weatherIcon(w) {
     if (w === 'sunny') return '☀️';
@@ -80,6 +80,31 @@
         (upcoming.length ? ' · วันเกิดถัดไป: ' + upcoming.map((u) => '<b>' + E(u.npc.name) + '</b> (' + E(L.birthdayText(u.npc.birthday)) + ' · ' + E(L.countdownText(u.days)) + ')').join(', ') : '') +
         '</div>';
     }
+
+    // ---------- ของที่ยังขาด ----------
+    const miss = L.missingToday(date);
+    const missRow = (x) => {
+      const left = x.left == null ? '' : x.left === 0 ? 'วันสุดท้าย!' : 'อีก ' + x.left + ' วัน';
+      return '<button type="button" class="miss-row" data-item="' + E(x.name) + '" aria-haspopup="dialog">' + window.Search.itemImg(x.name, 'use-img', 32) +
+        '<span class="miss-main"><b>' + E(x.name) + '</b><span>' + E(x.wait ? x.wait + ' · ' + x.how : x.how) + '</span>' +
+        '<span class="muted">' + (x.bundles.length ? E(x.bundles.map((y) => y.b.name + (y.qty > 1 ? ' ×' + y.qty : '')).join(', ')) : 'ยังไม่เคยจับ') + '</span></span>' +
+        (left ? '<b class="miss-left">' + left + '</b>' : '') + '</button>';
+    };
+    const missBlock = (title, list, key, note) => {
+      if (!list.length) return '';
+      const n = 4;
+      return '<div class="card up-list"><h3 class="miss-h">' + title + ' <span class="count-pill">' + list.length + '</span></h3>' + (note ? '<p class="fine tight">' + note + '</p>' : '') +
+        (ui[key] ? list : list.slice(0, n)).map(missRow).join('') +
+        (list.length > n ? '<button type="button" class="link-btn up-more" data-more="' + key + '" aria-expanded="' + ui[key] + '">' + (ui[key] ? 'ย่อรายการ' : 'ดูอีก ' + (list.length - n) + ' อย่าง') + '</button>' : '') + '</div>';
+    };
+    const missLinks = (miss.always.length ? '<button type="button" class="btn ghost" data-miss="always">' + UI.ico('backpack') + ' หาได้ทุกฤดู ' + miss.always.length + '</button>' : '') +
+      (miss.museum.length ? '<button type="button" class="btn ghost" data-miss="museum">' + UI.ico('crystal') + ' พิพิธภัณฑ์ ' + miss.museum.length + '</button>' : '');
+    const missSection = !(miss.soon.length || miss.now.length || missLinks) ? '' :
+      '<section class="section" id="missing-today"><div class="section-head"><h2>' + UI.ico('backpack') + ' ของที่ยังขาด</h2></div><div class="stack">' +
+        missBlock('⚠️ ใกล้หมดเวลา', miss.soon, 'moreSoon', 'พ้นฤดูนี้แล้วต้องรอปีหน้า') +
+        missBlock('หาได้วันนี้ สำหรับบันเดิล', miss.now, 'moreNow') +
+        (missLinks ? '<div class="miss-links">' + missLinks + '</div>' : '') +
+      '</div></section>';
 
     // ---------- fish ----------
     const allFish = L.fishForDate(date, { period: ui.period });
@@ -177,7 +202,7 @@
     root.innerHTML =
       hero +
       '<section class="section">' +
-        '<div class="section-head"><h2>' + UI.ico('gift') + ' วันเกิดวันนี้</h2></div>' +
+        '<div class="section-head"><h2>' + UI.ico('gift') + ' วันเกิดวันนี้</h2><button type="button" class="link-btn" data-go="gifts">ของขวัญ →</button></div>' +
         bdayHtml +
       '</section>' +
       '<section class="section">' +
@@ -188,6 +213,7 @@
             ).join('') + '</div>'
           : '<div class="card muted-card">ไม่มีเทศกาล/อีเวนต์พิเศษวันนี้ — ใช้เวลาเก็บเกี่ยวหรือทำภารกิจได้เต็มที่</div>') +
       '</section>' +
+      missSection +
       upcomingSection +
       fishSection +
       cropSection +
@@ -209,6 +235,9 @@
     root.querySelectorAll('[data-tod]').forEach((btn) => {
       btn.addEventListener('click', () => Store.setPref('tod', btn.dataset.tod));
     });
+    root.querySelectorAll('[data-more]').forEach((btn) => btn.addEventListener('click', () => { ui[btn.dataset.more] = !ui[btn.dataset.more]; paint(); }));
+    root.querySelectorAll('[data-miss]').forEach((btn) => btn.addEventListener('click', () => window.Search.openList(btn.dataset.miss)));
+    window.Search.bindItems(root);
     const more = root.querySelector('#up-more');
     if (more) more.addEventListener('click', () => { ui.allEvents = !ui.allEvents; paint(); });
     const bookBox = root.querySelector('#book-days');

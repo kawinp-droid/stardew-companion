@@ -192,5 +192,24 @@
       gifts('❤️ ชอบที่สุด', n.loves, ' love-chip') + gifts('💚 ชอบ', n.likes, '') + '</div>';
   }
 
-  window.Schedule = { forDate, expand, dialogHtml, bindCards: (root) => window.Guide.bindDialog(root, 'data-npc-card', dialogHtml) };
+  /** วันนี้อยู่ไหน แบบบรรทัดเดียว: 3 จุดแรกที่ต่างกัน → { text, vary } */
+  function brief(id, date) {
+    const data = SDV.schedules.npc[id];
+    if (!data) return { text: STAY[id] || '', vary: false };
+    const list = forDate(data, date);
+    if (!list.length) return { text: '', vary: false };
+    const steps = list[0].steps;
+    if (!steps.length) return { text: 'อยู่บ้านทั้งวัน', vary: list.length > 1 };
+    const out = [];
+    let last = '';
+    steps.forEach((s) => {
+      if (s[1] < 0) return;
+      const place = SDV.schedules.places[s[1]][0];
+      if (place !== last) out.push((s[0] ? time(s[0]) + ' ' : '') + place);
+      last = place;
+    });
+    return { text: out.slice(0, 3).join(' → ') + (out.length > 3 ? ' …' : ''), vary: list.length > 1 };
+  }
+
+  window.Schedule = { brief, forDate, expand, dialogHtml, bindCards: (root) => window.Guide.bindDialog(root, 'data-npc-card', dialogHtml) };
 })();

@@ -5,6 +5,7 @@
   const TABS = [
     { id: 'today', label: 'วันนี้', icon: 'assets/ic/tab-today.png', photo: true },
     { id: 'checklists', label: 'เช็กลิสต์', icon: 'assets/ic/box-on.png' },
+    { id: 'gifts', label: 'ของขวัญ', icon: 'assets/ic/gift.png' },
     { id: 'crops', label: 'ปลูกพืช', icon: 'assets/ic/parsnip.png' },
     { id: 'builder', label: 'ก่อสร้าง', icon: 'assets/ic/hammer.png' },
     { id: 'db', label: 'ข้อมูล', icon: 'assets/ic/book.png' },
@@ -26,6 +27,7 @@
       try { return decodeURIComponent(p); } catch (e) { return p; }
     });
     let tab = parts[0] || 'today';
+    if (tab === 'checklists' && parts[1] === 'npc') tab = 'gifts'; // ลิงก์เก่าก่อน v12
     if (!TABS.some((t) => t.id === tab)) tab = 'today';
     return { tab, sub: parts[1] || '' };
   }
@@ -203,6 +205,7 @@
   onRoute();
   if (window.Cloud.boot) window.Cloud.boot();
   window.CloudUI.openFromLink();
+  document.getElementById('search-btn').addEventListener('click', () => window.Search.open());
 
   // service worker (ต้องเปิดผ่าน http/https — ถ้าเปิดไฟล์ตรง ๆ จะข้ามไปเงียบ ๆ)
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
