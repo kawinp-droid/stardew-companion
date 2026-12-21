@@ -3,12 +3,15 @@
   'use strict';
   const L = window.Logic;
   const TABS = [
-    { id: 'today', label: 'วันนี้', icon: '🏡' },
-    { id: 'checklists', label: 'เช็กลิสต์', icon: '✅' },
-    { id: 'crops', label: 'ปลูกพืช', icon: '🌱' },
-    { id: 'builder', label: 'ก่อสร้าง', icon: '🔨' },
-    { id: 'db', label: 'ข้อมูล', icon: '📖' },
+    { id: 'today', label: 'วันนี้', icon: 'assets/ic/tab-today.png', photo: true },
+    { id: 'checklists', label: 'เช็กลิสต์', icon: 'assets/ic/box-on.png' },
+    { id: 'crops', label: 'ปลูกพืช', icon: 'assets/ic/parsnip.png' },
+    { id: 'builder', label: 'ก่อสร้าง', icon: 'assets/ic/hammer.png' },
+    { id: 'db', label: 'ข้อมูล', icon: 'assets/ic/book.png' },
   ];
+
+  // สีแถบเบราว์เซอร์ (theme-color) ของมือถือ ให้กลืนกับธีมฤดู/อากาศ
+  const SEASON_THEME_COLOR = { spring: '#14261e', summer: '#152a1f', fall: '#261d14', winter: '#13212b' };
 
   const viewEl = document.getElementById('view');
   const datebarEl = document.getElementById('datebar');
@@ -29,7 +32,7 @@
 
   function renderTabbar() {
     tabbarEl.innerHTML = TABS.map(
-      (t) => '<a class="tab" data-tab="' + t.id + '" href="#/' + t.id + '"><span class="tab-ic" aria-hidden="true">' + t.icon + '</span><span class="tab-lb">' + t.label + '</span></a>'
+      (t) => '<a class="tab" data-tab="' + t.id + '" href="#/' + t.id + '"><img class="tab-ic' + (t.photo ? ' tab-ic-photo' : '') + '" src="' + t.icon + '" alt="" width="30" height="30" aria-hidden="true"><span class="tab-lb">' + t.label + '</span></a>'
     ).join('');
   }
   function updateActiveTab() {
@@ -44,7 +47,7 @@
   function renderDateBar() {
     const d = Store.date;
     const seasonBtn = L.SEASONS.map(
-      (s) => '<button type="button" class="season-btn' + (s.id === d.season ? ' active' : '') + '" data-season="' + s.id + '" aria-pressed="' + (s.id === d.season) + '"><span class="emoji">' + s.emoji + '</span><span class="lbl">' + s.name + '</span></button>'
+      (s) => '<button type="button" class="season-btn' + (s.id === d.season ? ' active' : '') + '" data-season="' + s.id + '" aria-pressed="' + (s.id === d.season) + '"><img class="season-ic" src="assets/ic/' + s.id + '.png" alt="" width="22" height="22" aria-hidden="true"><span class="lbl">' + s.name + '</span></button>'
     ).join('');
     const sub = d.day === 28 ? L.weekdayName(d) + ' · วันสุดท้ายของฤดู' : L.weekdayName(d) + ' · ปลูกได้อีก ' + L.plantDaysLeft(d) + ' วัน';
     datebarEl.innerHTML =
@@ -52,14 +55,14 @@
         '<div class="season-seg" role="group" aria-label="ฤดู">' + seasonBtn + '</div>' +
         '<div class="date-row">' +
           '<div class="stepper" role="group" aria-label="วันที่">' +
-            '<button type="button" class="step-btn" data-act="day-dec" aria-label="วันก่อนหน้า">−</button>' +
+            '<button type="button" class="step-btn ico-left" data-act="day-dec" aria-label="วันก่อนหน้า">−</button>' +
             '<div class="stepper-val"><b>วันที่ ' + d.day + '</b><span>' + sub + '</span></div>' +
-            '<button type="button" class="step-btn" data-act="day-inc" aria-label="วันถัดไป">+</button>' +
+            '<button type="button" class="step-btn ico-right" data-act="day-inc" aria-label="วันถัดไป">+</button>' +
           '</div>' +
           '<div class="year-step" role="group" aria-label="ปี">' +
-            '<button type="button" class="step-btn sm" data-act="year-dec" aria-label="ปีก่อนหน้า">‹</button>' +
+            '<button type="button" class="step-btn sm ico-left" data-act="year-dec" aria-label="ปีก่อนหน้า">‹</button>' +
             '<span class="year-lbl">ปี ' + d.year + '</span>' +
-            '<button type="button" class="step-btn sm" data-act="year-inc" aria-label="ปีถัดไป">›</button>' +
+            '<button type="button" class="step-btn sm ico-right" data-act="year-inc" aria-label="ปีถัดไป">›</button>' +
           '</div>' +
           '<div class="weather-seg" role="group" aria-label="สภาพอากาศ">' +
             '<button type="button" class="' + (d.weather === 'sunny' ? 'active' : '') + '" data-weather="sunny" aria-pressed="' + (d.weather === 'sunny') + '">☀️ แดดออก</button>' +
@@ -102,6 +105,20 @@
     else if (act === 'year-dec') Store.setDate({ year: Math.max(1, Store.date.year - 1) });
     else if (act === 'year-inc') Store.setDate({ year: Math.min(99, Store.date.year + 1) });
   });
+
+  // ---------- theme: ฤดู / อากาศ / ช่วงเวลาในฉาก ----------
+  const themeMeta = document.getElementById('theme-color');
+  function applyTheme() {
+    const d = Store.date;
+    const tod = Store.getPref('tod', 'day');
+    const body = document.body;
+    // ใช้ชื่อ data-theme-* (ไม่ใช่ data-season/data-weather/data-tod) เพื่อไม่ให้ชนกับปุ่มใน date bar ที่ใช้ selector เดียวกัน
+    body.dataset.themeSeason = d.season;
+    body.dataset.themeWeather = d.weather;
+    body.dataset.themeTod = tod;
+    if (themeMeta) themeMeta.setAttribute('content', d.weather === 'rainy' ? '#0f1c26' : (SEASON_THEME_COLOR[d.season] || '#0d1815'));
+    if (window.Fx) window.Fx.apply(d.season, d.weather, tod);
+  }
 
   // ---------- view rendering ----------
   function renderView(isNewRoute) {
@@ -159,12 +176,12 @@
   }
 
   // ---------- store subscriptions ----------
-  Store.on('date', () => { renderDateBar(); rerender(); });
-  Store.on('import', () => { renderDateBar(); rerender(); });
+  Store.on('date', () => { applyTheme(); renderDateBar(); rerender(); });
+  Store.on('import', () => { applyTheme(); renderDateBar(); rerender(); });
   Store.on('checks', rerender);
   Store.on('counters', rerender);
   Store.on('gifts', rerender);
-  Store.on('prefs', rerender);
+  Store.on('prefs', () => { applyTheme(); rerender(); });
 
   // ---------- public ----------
   window.App = {
@@ -179,6 +196,7 @@
   };
 
   // ---------- boot ----------
+  applyTheme();
   renderTabbar();
   renderDateBar();
   window.addEventListener('hashchange', onRoute);

@@ -16,6 +16,7 @@
 | 🔨 **ก่อสร้าง** | เลือกสิ่งก่อสร้าง/อัปเกรดบ้านที่วางแผนจะสร้าง แล้วรวม **เงิน, จำนวนวัน, วัสดุทุกชนิด** ให้อัตโนมัติ (25 รายการ: อาคารฟาร์ม, บ้าน 3 ระดับ, สิ่งก่อสร้างพิเศษ) |
 | 📖 **ข้อมูล** | ฐานข้อมูลปลา 72 ชนิด (ฤดู/อากาศ/เวลา/สถานที่/ราคา/ระดับความยาก) พร้อมบันทึกว่าจับแล้ว, ทำเนียบชาวเมือง 34 คน (วันเกิด/ที่อยู่/ของที่ชอบ), **ตั้งค่า & สำรองข้อมูล** (ดาวน์โหลด/คัดลอก/นำเข้า JSON, ล้างข้อมูล, วิธีติดตั้งลงหน้าจอโฮม) |
 
+- 🎨 **ธีมภาพสไตล์เกม**: กรอบไม้ pixel art + ป้ายกระดาษ parchment แทนการ์ดสี่เหลี่ยมธรรมดา, ไอคอน pixel art (ฤดู/แท็บ/หัวข้อ), ฉากฟาร์มในหน้าแรกเปลี่ยนตามฤดูที่เลือก (ใบไม้ผลิ/ร้อน/ร่วง/หนาว) พร้อมปุ่มเลือกบรรยากาศ ☀️ กลางวัน / 🌇 อาทิตย์ตก / 🌙 กลางคืน, โทนสีทั้งแอปเปลี่ยนตามฤดู/อากาศ และ **เอฟเฟกต์อนุภาคเคลื่อนไหว** (กลีบซากุระ, หิ่งห้อย, ใบไม้ร่วง, หิมะ, เส้นฝนเอียงตอนฝนตก) — เคารพ `prefers-reduced-motion`
 - 📴 **ออฟไลน์ได้**: Service Worker แคชทุกไฟล์ไว้หลังเปิดครั้งแรก (ต้องเปิดผ่าน `https` หรือ `localhost`)
 - 🌙 **Dark mode + มือถือก่อน**: ปุ่มสูงอย่างน้อย ~42–44px, รองรับ safe-area ของ iPhone, ใช้ได้ทั้งจอเล็กและเดสก์ท็อป
 - 💾 **ข้อมูลอยู่ในเครื่อง**: เก็บใน `localStorage` ของเบราว์เซอร์ (ไม่มีการส่งข้อมูลออกไปไหน) — มีปุ่มสำรอง/นำเข้าไว้ย้ายเครื่อง
@@ -58,18 +59,26 @@ css/style.css           ธีมมืดทั้งหมด
 js/
   logic.js              ตรรกะเกมล้วน ๆ (วันที่, ปลา, พืช, Perfection, ของขวัญ, ความคืบหน้า)
   store.js              สถานะผู้เล่น + localStorage + event
-  ui.js                 ตัวช่วย UI (toast, progress bar, empty state)
-  dashboard.js          หน้า "วันนี้"
+  ui.js                 ตัวช่วย UI (toast, progress bar, empty state, ไอคอน pixel art)
+  dashboard.js          หน้า "วันนี้" (รวมฉากฟาร์ม hero + ปุ่มเลือกช่วงเวลา)
   checklists.js         หน้า "เช็กลิสต์" (bundles / museum / perfection / npc)
   crops.js              หน้า "ปลูกพืช"
   builder.js            หน้า "ก่อสร้าง"
   database.js           หน้า "ข้อมูล" (fish / npc / settings)
-  app.js                hash router, Date Bar, Tab Bar
+  fx.js                 เอฟเฟกต์อนุภาคตามฤดู/อากาศ (กลีบซากุระ, หิ่งห้อย, ใบไม้, หิมะ, ฝน)
+  app.js                hash router, Date Bar, Tab Bar, ธีมสีตามฤดู/อากาศ (data-theme-* บน <body>)
 data/                   ข้อมูลเกมที่แปลงแล้ว (window.SDV.*) — ดู data/README.md
+assets/                 ไฟล์ภาพที่สร้างจากสคริปต์ (โหลดจากแคช Service Worker)
+  bg/                   ภาพพื้นหลังฤดู 4 ภาพ (1280×720 JPG) สำหรับฉาก hero
+  ui/                   กรอบไม้/กระดาษ/ปุ่มไม้/ปุ่มทอง/ริบบิ้น (9-slice PNG), ปุ่มลูกศร
+  ic/                   ไอคอน pixel art (ฤดู, แท็บ, ปลา, ดาว, หัวใจ, ของขวัญ, Junimo, ฯลฯ)
+assets-src/             ไฟล์ต้นฉบับภาพ (sprite sheet / ฉากฟาร์ม) ที่ผู้ใช้ออกแบบไว้
 icons/                  ไอคอนแอป (PNG หลายขนาด) + โลโก้หัวแอป
 tools/
   build-data.mjs        ตัวแปลงข้อมูลจากชุดข้อมูลต้นทาง → data/*.js
   make_icons.py         สร้างไอคอน PWA จาก icons/logo-source.jpg (ต้องมี Pillow)
+  build-visual-assets.py  ตัด/ครอป/ปรับสีภาพจาก assets-src/ → assets/ (ต้องมี Pillow, numpy, scipy)
+  update-sw.mjs         อัปเดตรายการ ASSETS ใน sw.js ให้ตรงกับไฟล์จริง + เปลี่ยน CACHE_VERSION
   smoke-test.mjs        ชุดทดสอบตรรกะ/ข้อมูล
 docs/ARCHITECTURE.md    สถาปัตยกรรม รูปแบบข้อมูล สูตรคำนวณ และวิธี deploy
 .github/workflows/deploy.yml   GitHub Actions → GitHub Pages
@@ -108,7 +117,24 @@ node tools/build-data.mjs <source-dir> data
 node tools/smoke-test.mjs
 ```
 
-ถ้าแก้ไฟล์ใดในแอป **ควรเปลี่ยน `CACHE_VERSION` ใน `sw.js`** (เช่น `'v1'` → `'v2'`) เพื่อให้เครื่องที่เคยเปิดแล้วโหลดเวอร์ชันใหม่จาก cache มาใช้
+ถ้าแก้ไฟล์ใดในแอป **ควรเปลี่ยน `CACHE_VERSION` ใน `sw.js`** (เช่น `'v2'` → `'v3'`) เพื่อให้เครื่องที่เคยเปิดแล้วโหลดเวอร์ชันใหม่จาก cache มาใช้ — และถ้ามีไฟล์ภาพ/สคริปต์ใหม่ ให้รัน `node tools/update-sw.mjs v3` เพื่อสร้างรายการ `ASSETS` ใน `sw.js` ใหม่ให้ครบพร้อมเปลี่ยนเลขเวอร์ชันในครั้งเดียว
+
+---
+
+## 🎨 อัปเดต/สร้างภาพประกอบใหม่
+
+ภาพทั้งหมดใน `assets/` สร้างจากไฟล์ต้นฉบับใน `assets-src/` ด้วยสคริปต์เดียว (ต้องมี Python 3 + `Pillow`, `numpy`, `scipy`):
+
+```bash
+python tools/build-visual-assets.py
+# → assets/bg/*.jpg (4 ฤดู), assets/ui/*.png (กรอบ/ปุ่ม/ลูกศร 9-slice), assets/ic/*.png (ไอคอน pixel art)
+node tools/update-sw.mjs v3   # อัปเดตรายการแคช + CACHE_VERSION
+node tools/smoke-test.mjs
+```
+
+- `scene-spring.jpg`, `scene-fall.jpg` → ภาพพื้นหลังฤดูใบไม้ผลิ/ใบไม้ร่วงโดยตรง; ฤดูร้อนและฤดูหนาวสร้างจากการปรับสีภาพฤดูใบไม้ผลิ (เปลี่ยนดอกซากุระชมพูเป็นใบไม้เขียวสำหรับฤดูร้อน / ลดสีและลงหิมะสำหรับฤดูหนาว) — บรรยากาศกลางคืน/อาทิตย์ตก/ฝนตก ทำด้วย CSS filter/overlay บนภาพเดียวกัน
+- `sheet-ui.jpg` → กรอบไม้การ์ด (`frame-wood.png`), กระดาษ parchment (`paper.png`), ปุ่มไม้/ปุ่มทอง, ริบบิ้นแท็บย่อย, ปุ่มลูกศร, กล่องติ๊ก, Junimo
+- `sheet-icons.jpg` → ไอคอนฤดูและไอเทมต่าง ๆ (ตัดพื้นหลังออกด้วย flood-fill จากขอบภาพ)
 
 ---
 
@@ -135,4 +161,5 @@ node tools/smoke-test.mjs
 
 - **Stardew Valley** และชื่อไอเทม/ตัวละคร/ตัวเลขทั้งหมดเป็นลิขสิทธิ์ของ **ConcernedApe** — โปรเจกต์นี้เป็นแฟนเมดเพื่อการใช้งานส่วนตัว ไม่มีส่วนเกี่ยวข้องกับ ConcernedApe และไม่ได้จำหน่าย
 - ข้อมูลเกมแปลงจากชุดข้อมูลโอเพนซอร์ส **[chiefpansancolt/stardew-valley-data](https://github.com/chiefpansancolt/stardew-valley-data)** (สัญญาอนุญาต MIT) ดูรายละเอียดใน [`data/README.md`](data/README.md)
+- ภาพพื้นหลังฉากฟาร์ม กรอบไม้/กระดาษ และชุดไอคอน pixel art ใน `assets/` สร้างจากภาพต้นฉบับใน `assets-src/` ที่ออกแบบไว้สำหรับโปรเจกต์นี้ โดยสคริปต์ `tools/build-visual-assets.py`
 - ดูรายละเอียดสถาปัตยกรรมและสูตรคำนวณทั้งหมดใน [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)

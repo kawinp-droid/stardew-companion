@@ -7,10 +7,10 @@
   let sub = 'bundles';
 
   const SUBS = [
-    { id: 'bundles', label: 'Community Center', icon: '🏛️' },
-    { id: 'museum', label: 'พิพิธภัณฑ์', icon: '🏺' },
-    { id: 'perfection', label: 'Perfection', icon: '⭐' },
-    { id: 'npc', label: 'ของขวัญ NPC', icon: '🎁' },
+    { id: 'bundles', label: 'Community Center', ic: 'backpack' },
+    { id: 'museum', label: 'พิพิธภัณฑ์', ic: 'crystal' },
+    { id: 'perfection', label: 'Perfection', ic: 'star' },
+    { id: 'npc', label: 'ของขวัญ NPC', ic: 'heart' },
   ];
 
   const ui = {
@@ -173,10 +173,10 @@
       const v = Math.min(cat.count, Store.getCounter(cat.id));
       const unit = cat.id === 'farmer-level' ? 'เลเวล' : cat.id === 'great-friends' ? 'คน' : cat.id === 'monster-slayer-hero' ? 'เป้าหมาย' : cat.id === 'golden-walnuts-found' ? 'ลูก' : cat.id === 'found-all-stardrops' ? 'ผล' : cat.id === 'produce-forage-shipped' ? 'ชนิด' : cat.id === 'obelisks-on-farm' ? 'ต้น' : 'ชิ้น';
       inner = '<div class="counter-row">' +
-        '<button type="button" class="step-btn" data-counter-dec="' + E(cat.id) + '"' + (v <= 0 ? ' disabled' : '') + ' aria-label="ลด">−</button>' +
+        '<button type="button" class="step-btn ico-down" data-counter-dec="' + E(cat.id) + '"' + (v <= 0 ? ' disabled' : '') + ' aria-label="ลด">−</button>' +
         '<input type="number" class="counter-input" inputmode="numeric" min="0" max="' + cat.count + '" value="' + v + '" data-counter-input="' + E(cat.id) + '" data-focus-id="ci-' + E(cat.id) + '" aria-label="' + E(cat.name) + '">' +
         '<span class="counter-of">/ ' + cat.count + ' ' + unit + '</span>' +
-        '<button type="button" class="step-btn" data-counter-inc="' + E(cat.id) + '"' + (v >= cat.count ? ' disabled' : '') + ' aria-label="เพิ่ม">+</button>' +
+        '<button type="button" class="step-btn ico-up" data-counter-inc="' + E(cat.id) + '"' + (v >= cat.count ? ' disabled' : '') + ' aria-label="เพิ่ม">+</button>' +
       '</div>';
     } else {
       const open = !!ui.perfOpen[cat.id];
@@ -276,7 +276,7 @@
   function paint() {
     if (!root) return;
     const subnav = '<div class="subnav scroll-x" role="tablist">' + SUBS.map((s) =>
-      '<button type="button" class="subnav-btn' + (sub === s.id ? ' active' : '') + '" data-sub="' + s.id + '" aria-pressed="' + (sub === s.id) + '">' + s.icon + ' ' + s.label + '</button>'
+      '<button type="button" class="subnav-btn' + (sub === s.id ? ' active' : '') + '" data-sub="' + s.id + '" aria-pressed="' + (sub === s.id) + '">' + UI.ico(s.ic, 'subnav-ic') + '<span>' + s.label + '</span></button>'
     ).join('') + '</div>';
     let body = '';
     if (sub === 'bundles') body = bundlesHtml();

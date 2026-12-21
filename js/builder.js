@@ -90,9 +90,9 @@
         '<div class="build-costs"><span class="chip gold-chip">💰 ' + L.fmt(b.cost) + 'g</span>' + (b.buildDays ? '<span class="chip">🔨 ' + b.buildDays + ' วัน</span>' : '') + mats + '</div>' +
       '</div>' +
       '<div class="stepper qty-stepper" role="group" aria-label="จำนวน ' + E(b.name) + '">' +
-        '<button type="button" class="step-btn" data-b-id="' + E(b.id) + '" data-b-delta="-1"' + (qty <= 0 ? ' disabled' : '') + ' aria-label="ลดจำนวน">−</button>' +
+        '<button type="button" class="step-btn ico-down" data-b-id="' + E(b.id) + '" data-b-delta="-1"' + (qty <= 0 ? ' disabled' : '') + ' aria-label="ลดจำนวน">−</button>' +
         '<span class="qty-val' + (qty > 0 ? ' on' : '') + '">' + qty + '</span>' +
-        '<button type="button" class="step-btn" data-b-id="' + E(b.id) + '" data-b-delta="1" aria-label="เพิ่มจำนวน">+</button>' +
+        '<button type="button" class="step-btn ico-up" data-b-id="' + E(b.id) + '" data-b-delta="1" aria-label="เพิ่มจำนวน">+</button>' +
       '</div>' +
     '</div>';
   }

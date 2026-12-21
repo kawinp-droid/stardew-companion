@@ -21,5 +21,10 @@
     return '<div class="empty"><div class="empty-emoji">' + emoji + '</div><p>' + text + '</p></div>';
   }
 
-  window.UI = { toast, bar, empty };
+  /** ไอคอน pixel art จาก assets/ic/ — เป็นภาพประดับ ใส่ alt="" + aria-hidden */
+  function ico(name, cls) {
+    return '<img class="px-ic' + (cls ? ' ' + cls : '') + '" src="assets/ic/' + name + '.png" alt="" width="24" height="24" aria-hidden="true">';
+  }
+
+  window.UI = { toast, bar, empty, ico };
 })();

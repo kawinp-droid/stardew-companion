@@ -27,16 +27,33 @@
     const mp = L.museumProgress();
     const pp = L.perfectionSummary();
     const seasonPct = (date.day / 28) * 100;
+    const tod = Store.getPref('tod', 'day');
+    const todBtns = [
+      { id: 'day', label: 'กลางวัน', icon: '☀️' },
+      { id: 'sunset', label: 'อาทิตย์ตก', icon: '🌇' },
+      { id: 'night', label: 'กลางคืน', icon: '🌙' },
+    ].map((t) =>
+      '<button type="button" class="' + (tod === t.id ? 'active' : '') + '" data-tod="' + t.id + '" aria-pressed="' + (tod === t.id) + '" aria-label="บรรยากาศ: ' + t.label + '" title="' + t.label + '">' + t.icon + '</button>'
+    ).join('');
     const hero =
       '<section class="card hero">' +
-        '<div class="hero-date">' + E(season.emoji + ' ' + L.dateLabel(date)) + '</div>' +
-        '<div class="hero-sub">' + E(L.weekdayName(date)) + ' · ' + (date.weather === 'rainy' ? '🌧️ ฝนตก' : '☀️ แดดออก') + ' · ' +
-          (date.day === 28 ? 'วันสุดท้ายของฤดู' : 'เหลือเวลาปลูกอีก ' + L.plantDaysLeft(date) + ' วัน') + '</div>' +
-        '<div class="hero-bar">' + UI.bar(seasonPct) + '<span class="hero-bar-lbl">วันที่ ' + date.day + ' / 28</span></div>' +
-        '<div class="hero-stats">' +
-          '<button type="button" class="stat" data-go="checklists/bundles"><b>' + bp.done + '/' + bp.total + '</b><span>Community Center</span></button>' +
-          '<button type="button" class="stat" data-go="checklists/museum"><b>' + mp.done + '/' + mp.total + '</b><span>พิพิธภัณฑ์</span></button>' +
-          '<button type="button" class="stat" data-go="checklists/perfection"><b>' + L.fmtDec(pp.percent, 1) + '%</b><span>Perfection</span></button>' +
+        '<div class="hero-scene">' +
+          '<div class="hero-bg" aria-hidden="true"></div>' +
+          '<div class="hero-tint" aria-hidden="true"></div>' +
+          '<div class="hero-tod" role="group" aria-label="บรรยากาศในฉาก">' + todBtns + '</div>' +
+          '<div class="hero-plaque">' +
+            '<div class="hero-date">' + E(season.emoji + ' ' + L.dateLabel(date)) + '</div>' +
+            '<div class="hero-sub">' + E(L.weekdayName(date)) + ' · ' + (date.weather === 'rainy' ? '🌧️ ฝนตก' : '☀️ แดดออก') + ' · ' +
+              (date.day === 28 ? 'วันสุดท้ายของฤดู' : 'เหลือเวลาปลูกอีก ' + L.plantDaysLeft(date) + ' วัน') + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="hero-body">' +
+          '<div class="hero-bar">' + UI.bar(seasonPct) + '<span class="hero-bar-lbl">วันที่ ' + date.day + ' / 28</span></div>' +
+          '<div class="hero-stats">' +
+            '<button type="button" class="stat" data-go="checklists/bundles"><b>' + bp.done + '/' + bp.total + '</b><span>Community Center</span></button>' +
+            '<button type="button" class="stat" data-go="checklists/museum"><b>' + mp.done + '/' + mp.total + '</b><span>พิพิธภัณฑ์</span></button>' +
+            '<button type="button" class="stat" data-go="checklists/perfection"><b>' + L.fmtDec(pp.percent, 1) + '%</b><span>Perfection</span></button>' +
+          '</div>' +
         '</div>' +
       '</section>';
 
@@ -91,7 +108,7 @@
     const fishSection =
       '<section class="section">' +
         '<div class="section-head">' +
-          '<h2>🎣 ปลาเป้าหมายวันนี้ <span class="count-pill">ยังไม่จับ ' + missingFish.length + ' ชนิด</span></h2>' +
+          '<h2>' + UI.ico('fish') + ' ปลาเป้าหมายวันนี้ <span class="count-pill">ยังไม่จับ ' + missingFish.length + ' ชนิด</span></h2>' +
           '<label class="toggle-mini"><input type="checkbox" id="fish-show-all"' + (ui.showAllFish ? ' checked' : '') + '> แสดงที่จับแล้ว</label>' +
         '</div>' +
         '<div class="seg scroll-x" role="group" aria-label="ช่วงเวลาที่จะเล่น">' + periodBtns + '</div>' +
@@ -126,7 +143,7 @@
     const cropSection =
       '<section class="section">' +
         '<div class="section-head">' +
-          '<h2>🌱 พืชที่ยังปลูกทันวันนี้ <span class="count-pill">' + cropRows.length + ' ชนิด</span></h2>' +
+          '<h2>' + UI.ico('watering') + ' พืชที่ยังปลูกทันวันนี้ <span class="count-pill">' + cropRows.length + ' ชนิด</span></h2>' +
           '<button type="button" class="link-btn" data-go="crops">เครื่องคิดกำไร →</button>' +
         '</div>' +
         cropsHtml +
@@ -137,11 +154,11 @@
     root.innerHTML =
       hero +
       '<section class="section">' +
-        '<div class="section-head"><h2>🎂 วันเกิดวันนี้</h2></div>' +
+        '<div class="section-head"><h2>' + UI.ico('gift') + ' วันเกิดวันนี้</h2></div>' +
         bdayHtml +
       '</section>' +
       '<section class="section">' +
-        '<div class="section-head"><h2>📅 กิจกรรมวันนี้</h2></div>' +
+        '<div class="section-head"><h2>' + UI.ico('fall') + ' กิจกรรมวันนี้</h2></div>' +
         (events.length
           ? '<div class="stack">' + events.map((e) =>
               '<div class="card event-card"><span class="event-emoji" aria-hidden="true">' + e.emoji + '</span><div><b>' + E(e.title) + '</b><p>' + E(e.desc) + '</p></div></div>'
@@ -149,7 +166,8 @@
           : '<div class="card muted-card">ไม่มีเทศกาล/อีเวนต์พิเศษวันนี้ — ใช้เวลาเก็บเกี่ยวหรือทำภารกิจได้เต็มที่</div>') +
       '</section>' +
       fishSection +
-      cropSection;
+      cropSection +
+      '<div class="junimo-note"><img src="assets/ic/junimo.png" alt="" width="44" height="44" aria-hidden="true"><span><b>Junimo</b> ขอให้เป็นวันที่ดีในฟาร์มนะ!</span></div>';
 
     bind();
   }
@@ -163,6 +181,9 @@
     });
     root.querySelectorAll('[data-period]').forEach((btn) => {
       btn.addEventListener('click', () => { ui.period = btn.dataset.period; paint(); });
+    });
+    root.querySelectorAll('[data-tod]').forEach((btn) => {
+      btn.addEventListener('click', () => Store.setPref('tod', btn.dataset.tod));
     });
     const showAll = root.querySelector('#fish-show-all');
     if (showAll) showAll.addEventListener('change', () => { ui.showAllFish = showAll.checked; paint(); });

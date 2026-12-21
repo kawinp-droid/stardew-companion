@@ -28,10 +28,11 @@ index.html
  ├─ js/crops.js      → window.Views.crops
  ├─ js/builder.js    → window.Views.builder
  ├─ js/database.js   → window.Views.db
- └─ js/app.js        → window.App     (hash router, Date Bar, Tab Bar, subscribe Store)
+ ├─ js/fx.js         → window.Fx      (เอฟเฟกต์อนุภาคตามฤดู/อากาศ ใน #fx)
+ └─ js/app.js        → window.App     (hash router, Date Bar, Tab Bar, ธีมสี, subscribe Store)
 ```
 
-- **ไม่มีตัวแปร global ลอย ๆ** นอกจาก `window.SDV`, `Logic`, `Store`, `UI`, `Views`, `App`
+- **ไม่มีตัวแปร global ลอย ๆ** นอกจาก `window.SDV`, `Logic`, `Store`, `UI`, `Views`, `Fx`, `App`
 - แต่ละ view เป็น IIFE เก็บ state เฉพาะหน้า (ตัวกรอง, คำค้น, แท็บย่อย) ไว้ในตัวแปร module-level และมีฟังก์ชัน `paint()` วาด `innerHTML` ใหม่ทั้งหน้า
 - `app.js` เรียก `Views[tab].render(viewEl, sub)` ทุกครั้งที่ route เปลี่ยนหรือ Store แจ้ง event
 
@@ -41,8 +42,9 @@ index.html
 ผู้ใช้แตะปุ่ม
   → เรียก Store.toggle / setDate / setPref / addGift / setCounter ...
   → Store อัปเดต state + เขียน localStorage + emit(event)
-  → app.js ฟัง event: 'date'/'import' → วาด Date Bar ใหม่ + rerender
-                         'checks'/'counters'/'gifts'/'prefs' → rerender
+  → app.js ฟัง event: 'date'/'import' → applyTheme() + วาด Date Bar ใหม่ + rerender
+                         'checks'/'counters'/'gifts' → rerender
+                         'prefs' → applyTheme() + rerender
   → rerender(): เก็บ scrollY, scrollTop ของ [data-scroll-id], focus/caret ของ [data-focus-id]
                 → render view เดิมใหม่ → คืนค่า scroll/focus
 ```
@@ -250,7 +252,7 @@ silverRoll = min(0.75, 2·goldRoll)
 - `manifest.webmanifest`: `start_url: "./"`, `scope: "./"`, `display: "standalone"`, `theme_color`/`background_color` `#0d1815`, ไอคอน 192/512 (any + maskable)
 - `index.html` มี `apple-touch-icon`, `theme-color`, `apple-mobile-web-app-*`
 - `sw.js`:
-  - `CACHE_VERSION` (ค่าเริ่มต้น `v1`) → ชื่อ cache `sdv-companion-v1`; **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป**
+  - `CACHE_VERSION` (ปัจจุบัน `v2`) → ชื่อ cache `sdv-companion-v2`, `ASSETS` มี 78 ไฟล์ (รวม `assets/**` ทั้งหมด); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v3` เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน
   - `install`: `cache.addAll(ASSETS)` (ทุกไฟล์ของแอปแบบ relative) → `skipWaiting()`
   - `activate`: ลบ cache เวอร์ชันเก่าที่ขึ้นต้น `sdv-companion-` → `clients.claim()`
   - `fetch`: cache-first (จับกับ `ignoreSearch`) → ถ้าไม่มีค่อย fetch แล้วเก็บเข้า cache; ถ้าออฟไลน์และเป็นการ navigate จะ fallback เป็น `index.html`
@@ -286,3 +288,20 @@ silverRoll = min(0.75, 2·goldRoll)
 - รายการครบของ "Produce & Forage Shipped" (154 ชนิด) สำหรับ Perfection
 - ตั้งเตือนวันเกิด/เทศกาลผ่าน Notification
 - หลายเซฟ (multi-profile) ในเครื่องเดียว
+- ดึงรูปจริงจาก Stardew Valley Wiki (MediaWiki API) มาเก็บในเครื่องสำหรับภาพ NPC/พืช/ปลา (ต้องมีสคริปต์ดาวน์โหลด + User-Agent + cache ใน SW)
+
+## 11. ชั้นภาพและธีม (Visual / Theme layer)
+
+- **ที่มาของภาพ**: `tools/build-visual-assets.py` อ่าน `assets-src/` แล้วสร้าง `assets/` ทั้งหมด (ไม่มีการแก้ไฟล์ใน `assets/` ด้วยมือ)
+  - `assets/bg/{spring,summer,fall,winter}.jpg` — 1280×720; spring/fall มาจาก `scene-spring.jpg` / `scene-fall.jpg`; summer เกิดจากสลับ hue กลีบซากุระชมพู → ใบไม้เขียว + เพิ่มความสด; winter เกิดจากลดความอิ่มสี ลงโทนฟ้าเย็น + หิมะบนส่วนสว่าง
+  - `assets/ui/` — 9-slice PNG: `frame-wood.png` (62px slice, เติมพื้นแผงเขียวเข้มตรงกลางให้เข้ากับธีมมืด), `paper.png` (56px), `btn-wood.png` (22px), `btn-gold.png` (18/22/18/46px), `tab-ribbon.png` (20/46px), ปุ่มลูกศร `arrow-{left,right,up,down}.png`
+  - `assets/ic/` — ไอคอน pixel art 96×96 (ตัดพื้นหลังด้วย flood-fill จากขอบภาพ, ครอบเฉพาะพื้นที่ว่างที่เชื่อมกับขอบ; ประมาณสีพื้นหลังจากมุมภาพ/ขอบภาพอัตโนมัติ)
+- **ธีมตามฤดู/อากาศ/ช่วงเวลา** (`applyTheme()` ใน `js/app.js`):
+  - `<body data-theme-season="spring|summer|fall|winter" data-theme-weather="sunny|rainy" data-theme-tod="day|sunset|night">` — ใช้ชื่อ `data-theme-*` เพื่อไม่ชนกับ selector ของปุ่มใน Date Bar (`[data-season]`, `[data-weather]`, `[data-tod]`)
+  - CSS variables `--s-1`, `--s-2` (แสงเรืองพื้นหลัง), `--s-line` (เส้นขอบ), `--s-on-a/--s-on-b` (สีปุ่มฤดูที่เลือก) เปลี่ยนตาม `data-theme-season`; ฝนตกเปลี่ยนสี Date Bar และเส้นขอบเป็นโทนเย็น
+  - `<meta name="theme-color" id="theme-color">` อัปเดตตามฤดู/อากาศ
+  - `prefs.tod` (`day|sunset|night`, ค่าเริ่มต้น `day`) เก็บใน `localStorage` เดิม (ไม่ bump schema) — ปุ่ม ☀️/🌇/🌙 อยู่ในฉาก hero ของหน้า "วันนี้" (`[data-tod]`); กลางวัน = ภาพปกติ, อาทิตย์ตก = CSS filter sepia/warm + overlay ส้ม-ม่วง, กลางคืน = filter มืดลง + overlay น้ำเงินเข้ม
+- **ฉาก hero** (`js/dashboard.js`): `.hero > .hero-scene` (`.hero-bg` พื้นหลังตาม `body[data-theme-season]`, `.hero-tint`, `.hero-tod`, `.hero-plaque` ป้ายกระดาษ 9-slice ที่ยังคง `.hero-date`/`.hero-sub` ไว้ข้างใน) + `.hero-body` (`.hero-bar`, `.hero-stats .stat`) — selector เดิมทั้งหมดยังอยู่
+- **9-slice และ CSS**: ใช้ `border-image` (ไม่ใช้ `border-radius` ร่วมกัน) — `.card` ใช้ `frame-wood.png` ความหนา `--px` (18px มือถือ / 22px เดสก์ท็อป), `.btn` = ปุ่มไม้, `.btn.primary` = ปุ่มทอง, `.subnav-btn.active` = ริบบิ้น, `.step-btn.ico-*` = รูปปุ่มลูกศร (ซ่อนตัวอักษรด้วย `font-size: 0` แต่คง `aria-label`), `.check-btn`/`.box`/checkbox = `box.png` / `box-on.png`
+- **เอฟเฟกต์อนุภาค** (`js/fx.js`): `Fx.apply(season, weather, tod)` สร้าง `<span class="fx-p fx-*">` ภายใน `#fx` (`position: fixed; z-index: 35; pointer-events: none;` — อยู่ใต้ Date Bar 40 / Tab Bar 60) โดยใช้ตัวแปร CSS ต่ออนุภาค (`--x, --s, --dur, --delay, --wind, --sway, --rot`) และ keyframes `fx-drift` (ร่วง), `fx-rise` (หิ่งห้อยลอยขึ้น), `fx-rain` (ฝนเอียง) — จำนวน 15–28 อนุภาค, ฝนตกใช้เฉพาะเส้นฝน, สร้างใหม่เฉพาะเมื่อฤดู/อากาศเปลี่ยน, และ **ไม่สร้างเลยถ้า `prefers-reduced-motion: reduce`**
+- **ข้อควรระวัง**: อย่าตั้ง `data-season`/`data-weather`/`data-tod` บน `<body>` หรือ element ที่เป็นบรรพบุรุษของ Date Bar/หน้าเว็บ เพราะ handler ใช้ `e.target.closest('[data-season]')` — ให้ใช้ `data-theme-*` เท่านั้น

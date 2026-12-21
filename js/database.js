@@ -7,9 +7,9 @@
   let sub = 'fish';
 
   const SUBS = [
-    { id: 'fish', label: 'ปลาทั้งหมด', icon: '🐟' },
-    { id: 'npc', label: 'ชาวเมือง', icon: '🧑‍🌾' },
-    { id: 'settings', label: 'ตั้งค่า', icon: '⚙️' },
+    { id: 'fish', label: 'ปลาทั้งหมด', ic: 'fish' },
+    { id: 'npc', label: 'ชาวเมือง', ic: 'heart' },
+    { id: 'settings', label: 'ตั้งค่า', emoji: '⚙️' },
   ];
   const ui = { fishSeason: '', fishWeather: 'any', fishMissing: false, fishQuery: '', npcQuery: '' };
 
@@ -63,7 +63,7 @@
     }).join('');
 
     return '<section class="card summary-card">' +
-        '<div class="summary-top"><div><b>🐟 สมุดสะสมปลา</b><div class="muted small">ติ๊ก ✓ เพื่อบันทึกว่าจับแล้ว — ใช้ร่วมกับเป้าหมายรายวันและ Perfection</div></div>' +
+        '<div class="summary-top"><div><b>' + UI.ico('fish') + ' สมุดสะสมปลา</b><div class="muted small">ติ๊ก ✓ เพื่อบันทึกว่าจับแล้ว — ใช้ร่วมกับเป้าหมายรายวันและ Perfection</div></div>' +
         '<span class="big-frac">' + totalCaught + '/' + SDV.fish.length + '</span></div>' +
         UI.bar((totalCaught / SDV.fish.length) * 100, 'blue') +
       '</section>' +
@@ -146,7 +146,7 @@
   function paint() {
     if (!root) return;
     const subnav = '<div class="subnav scroll-x" role="tablist">' + SUBS.map((s) =>
-      '<button type="button" class="subnav-btn' + (sub === s.id ? ' active' : '') + '" data-sub="' + s.id + '" aria-pressed="' + (sub === s.id) + '">' + s.icon + ' ' + s.label + '</button>'
+      '<button type="button" class="subnav-btn' + (sub === s.id ? ' active' : '') + '" data-sub="' + s.id + '" aria-pressed="' + (sub === s.id) + '">' + (s.ic ? UI.ico(s.ic, 'subnav-ic') : '<span aria-hidden="true">' + s.emoji + '</span>') + '<span>' + s.label + '</span></button>'
     ).join('') + '</div>';
     let body = '';
     if (sub === 'fish') body = fishHtml();
