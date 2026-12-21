@@ -287,11 +287,12 @@ silverRoll = min(0.75, 2·goldRoll)
 - `manifest.webmanifest`: `start_url: "./"`, `scope: "./"`, `display: "standalone"`, `theme_color`/`background_color` `#0d1815`, ไอคอน 192/512 (any + maskable)
 - `index.html` มี `apple-touch-icon`, `theme-color`, `apple-mobile-web-app-*`
 - `sw.js`:
-  - `CACHE_VERSION` (ปัจจุบัน `v5`) → ชื่อ cache `sdv-companion-v5`, `ASSETS` มี 709 ไฟล์ (รวม `assets/**` ทั้งหมด รวม `assets/wiki/i/` 336 รูป, `assets/items/` 290 รูป); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v5` (ระบุเลขเวอร์ชันใหม่) เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน; สคริปต์จะไล่ไฟล์ใน `assets/{bg,ui,ic,wiki/i,items}/` ให้อัตโนมัติ
+  - `CACHE_VERSION` (ปัจจุบัน `v6`) → ชื่อ cache `sdv-companion-v6`, `ASSETS` มี 709 ไฟล์ (รวม `assets/**` ทั้งหมด รวม `assets/wiki/i/` 336 รูป, `assets/items/` 290 รูป); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v5` (ระบุเลขเวอร์ชันใหม่) เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน; สคริปต์จะไล่ไฟล์ใน `assets/{bg,ui,ic,wiki/i,items}/` ให้อัตโนมัติ
   - `install`: `cache.addAll(ASSETS)` (ทุกไฟล์ของแอปแบบ relative) → `skipWaiting()`
   - `activate`: ลบ cache เวอร์ชันเก่าที่ขึ้นต้น `sdv-companion-` → `clients.claim()`
   - `fetch`: cache-first (จับกับ `ignoreSearch`) → ถ้าไม่มีค่อย fetch แล้วเก็บเข้า cache; ถ้าออฟไลน์และเป็นการ navigate จะ fallback เป็น `index.html`
 - ลงทะเบียนใน `app.js` เฉพาะเมื่อ `location.protocol` เป็น `http:`/`https:` — เปิดผ่าน `file://` จะข้ามไปเงียบ ๆ
+- รูปใน `assets/` แยก cache ตาม `IMG_VERSION` (hash ที่ `update-sw.mjs` คำนวณให้) อัปเดตโค้ดจึงไม่ต้องโหลดรูปใหม่; เมื่อเวอร์ชันใหม่พร้อม แอปแสดงปุ่ม “มีเวอร์ชันใหม่” และเช็กอัปเดตทุกครั้งที่สลับกลับมา
 - **ข้อควรระวังเวลาแก้ไฟล์**: ต้อง bump `CACHE_VERSION` ไม่งั้นเครื่องเดิมจะใช้ไฟล์เก่าใน cache ต่อไป (cache-first)
 
 ## 8. การ deploy (GitHub Actions → Pages)

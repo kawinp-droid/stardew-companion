@@ -2,6 +2,7 @@
 // อัปเดตรายการ ASSETS ใน sw.js ให้ตรงกับไฟล์จริงในโปรเจกต์ + ตั้ง CACHE_VERSION ใหม่
 // วิธีใช้:  node tools/update-sw.mjs v3
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -42,5 +43,9 @@ if (!/const ASSETS = \[[\s\S]*?\];/.test(sw)) {
 }
 sw = sw.replace(/const ASSETS = \[[\s\S]*?\];/, list);
 sw = sw.replace(/const CACHE_VERSION = '[^']*';/, `const CACHE_VERSION = '${version}';`);
+// รหัสจากเนื้อรูปทั้งหมด: เปลี่ยนเองเมื่อมีรูปเปลี่ยน
+const imgHash = createHash('sha1');
+for (const a of assets.filter((x) => x.includes('/assets/'))) imgHash.update(a).update(readFileSync(new URL('../' + a.slice(2), import.meta.url)));
+sw = sw.replace(/const IMG_VERSION = '[^']*';/, `const IMG_VERSION = '${imgHash.digest('hex').slice(0, 8)}';`);
 writeFileSync(swPath, sw, 'utf8');
 console.log(`sw.js updated: cache ${version}, ${assets.length} assets`);

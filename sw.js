@@ -1,6 +1,8 @@
 /* Service Worker — แคชทุกไฟล์ไว้ใช้แบบออฟไลน์ (cache-first)
  * เวลาแก้ไขไฟล์ในแอป ให้เปลี่ยนเลข CACHE_VERSION ด้านล่างเพื่อให้เครื่องผู้ใช้โหลดเวอร์ชันใหม่ */
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
+const IMG_VERSION = '658170ee';
+const IMG_CACHE = 'sdv-companion-img-' + IMG_VERSION;
 const CACHE = 'sdv-companion-' + CACHE_VERSION;
 
 const ASSETS = [
@@ -715,16 +717,38 @@ const ASSETS = [
   './assets/items/worm-bin.png',
 ];
 
+const isImage = (url) => url.indexOf('/assets/') !== -1;
+
+// รูปแยก cache ตาม IMG_VERSION: อัปเดตแอปแล้วรูปไม่เปลี่ยนก็ไม่ต้องโหลดใหม่ และรูปที่โหลดพลาดไม่ทำให้อัปเดตล้ม
+async function cacheImages() {
+  const cache = await caches.open(IMG_CACHE);
+  const old = (await caches.keys()).filter((k) => /^sdv-companion-v/.test(k) && k !== CACHE);
+  await Promise.all(ASSETS.filter(isImage).map(async (url) => {
+    try {
+      if (await cache.match(url)) return;
+      for (const name of old) { // แบบเดิม (ถึง v5) เก็บรูปรวมกับโค้ด
+        const hit = await (await caches.open(name)).match(url);
+        if (hit) { await cache.put(url, hit); return; }
+      }
+      await cache.add(url);
+    } catch (e) { /* โหลดอีกครั้งตอนเปิดหน้าที่ใช้รูปนี้ */ }
+  }));
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    // reload: ข้าม HTTP cache ไม่งั้นอาจได้ไฟล์เก่าติดมาในเวอร์ชันใหม่
+    await cache.addAll(ASSETS.filter((u) => !isImage(u)).map((u) => new Request(u, { cache: 'reload' })));
+    await cacheImages();
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.indexOf('sdv-companion-') === 0 && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.indexOf('sdv-companion-') === 0 && k !== CACHE && k !== IMG_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -737,7 +761,7 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     (async () => {
-      const cache = await caches.open(CACHE);
+      const cache = await caches.open(isImage(url.pathname) ? IMG_CACHE : CACHE);
       const cached = await cache.match(req, { ignoreSearch: true });
       if (cached) return cached;
       try {

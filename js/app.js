@@ -206,8 +206,25 @@
 
   // service worker (ต้องเปิดผ่าน http/https — ถ้าเปิดไฟล์ตรง ๆ จะข้ามไปเงียบ ๆ)
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    const sw = navigator.serviceWorker;
+    const updating = !!sw.controller; // false = เปิดครั้งแรก ยังไม่มีเวอร์ชันเก่า
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('[sw] register failed', err));
+      sw.register('./sw.js').then((reg) => {
+        // แอปที่ติดตั้งไว้มักถูกสลับกลับมาโดยไม่โหลดหน้าใหม่ จึงต้องเช็กเอง
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') reg.update().catch(() => {});
+        });
+      }).catch((err) => console.warn('[sw] register failed', err));
+    });
+    sw.addEventListener('controllerchange', () => {
+      if (!updating || document.getElementById('update-btn')) return;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'update-btn';
+      b.className = 'btn primary update-btn';
+      b.textContent = '✨ มีเวอร์ชันใหม่ แตะเพื่ออัปเดต';
+      b.addEventListener('click', () => location.reload());
+      document.body.appendChild(b);
     });
   }
 })();

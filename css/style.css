@@ -91,6 +91,8 @@ h1, h2, h3, p { margin: 0; }
 .cloud-code { margin-top: 6px; font-size: 13px; color: var(--muted); }
 .cloud-code b { color: var(--gold); letter-spacing: 1px; user-select: all; -webkit-user-select: all; }
 
+.update-btn { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 60; white-space: nowrap; }
+
 /* ---------- date bar ---------- */
 .datebar {
   position: sticky; top: 0; z-index: 40;
