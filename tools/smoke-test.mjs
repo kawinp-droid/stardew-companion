@@ -1,0 +1,286 @@
+#!/usr/bin/env node
+/**
+ * ทดสอบตรรกะหลัก (data + logic + store) แบบไม่ต้องใช้เบราว์เซอร์
+ * วิธีใช้:  node tools/smoke-test.mjs
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DATA = ['meta', 'npcs', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'perfection', 'calendar'];
+
+// ---------- minimal browser-ish environment ----------
+const storage = new Map();
+const localStorage = {
+  getItem: (k) => (storage.has(k) ? storage.get(k) : null),
+  setItem: (k, v) => storage.set(k, String(v)),
+  removeItem: (k) => storage.delete(k),
+};
+const sandbox = { console, localStorage, setTimeout, clearTimeout };
+sandbox.window = sandbox;
+sandbox.globalThis = sandbox;
+vm.createContext(sandbox);
+
+function load(rel) {
+  const code = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  vm.runInContext(code, sandbox, { filename: rel });
+}
+
+DATA.forEach((n) => load('data/' + n + '.js'));
+// store.js อ้าง window.Logic.weekKey ตอนเรียกใช้จริง — โหลด logic ก่อน
+load('js/logic.js');
+load('js/store.js');
+load('js/ui.js');
+
+const { Logic: L, Store, SDV } = sandbox;
+const results = [];
+function check(name, cond, detail) {
+  results.push({ name, ok: !!cond, detail });
+  if (!cond) console.error('  ✗ ' + name + (detail !== undefined ? '  → ' + JSON.stringify(detail) : ''));
+}
+function near(a, b, eps = 1e-6) { return Math.abs(a - b) <= eps; }
+
+// ---------- data integrity ----------
+check('npcs = 34', SDV.npcs.length === 34, SDV.npcs.length);
+check('crops = 47', SDV.crops.length === 47, SDV.crops.length);
+check('fish = 72', SDV.fish.length === 72, SDV.fish.length);
+check('bundles = 31', SDV.bundles.list.length === 31, SDV.bundles.list.length);
+check('museum = 95', SDV.museum.artifacts.length + SDV.museum.minerals.length === 95);
+check('buildings = 25', SDV.buildings.length === 25, SDV.buildings.length);
+check('perfection weight sums to 100', SDV.perfection.categories.reduce((s, c) => s + c.weight, 0) === 100);
+check('all npc birthdays valid', SDV.npcs.every((n) => ['spring', 'summer', 'fall', 'winter'].includes(n.birthday.season) && n.birthday.day >= 1 && n.birthday.day <= 28));
+const bundleIds = new Set(SDV.bundles.list.map((b) => b.id));
+check('bundle ids unique', bundleIds.size === SDV.bundles.list.length);
+check('all bundles reference known rooms', SDV.bundles.list.every((b) => SDV.bundles.rooms.some((r) => r.id === b.room)));
+check('every room has at least 1 bundle', SDV.bundles.rooms.every((r) => SDV.bundles.list.some((b) => b.room === r.id)));
+check('bundle items <= itemsRequired? (required <= items)', SDV.bundles.list.every((b) => b.itemsRequired <= b.items.length && b.itemsRequired >= 1));
+const dupCheck = [];
+for (const b of SDV.bundles.list) { const s = new Set(b.items.map((i) => i.name)); if (s.size !== b.items.length) dupCheck.push(b.name); }
+check('no duplicate items inside a bundle', dupCheck.length === 0, dupCheck);
+check('fish seasons non-empty & valid', SDV.fish.every((f) => f.seasons.length > 0 && f.seasons.every((s) => ['spring', 'summer', 'fall', 'winter'].includes(s))));
+check('perf fish list matches fish count', L.perfNameList('fish').length === 72);
+check('perf cooking list = 81', L.perfNameList('cooking').length === 81);
+check('perf crafting list = 149', L.perfNameList('crafting').length === 149);
+
+// ---------- date logic ----------
+check('weekdayIndex day1 = Monday', L.weekdayIndex(1) === 0);
+check('weekdayIndex day7 = Sunday', L.weekdayIndex(7) === 6);
+check('weekdayName(day 7) = วันอาทิตย์', L.weekdayName({ day: 7 }) === 'วันอาทิตย์');
+check('plantDaysLeft(day 1) = 27', L.plantDaysLeft({ day: 1 }) === 27);
+check('plantDaysLeft(day 28) = 0', L.plantDaysLeft({ day: 28 }) === 0);
+// สัปดาห์ของขวัญเริ่มวันอาทิตย์ (day 7, 14, 21, 28) — วันจันทร์–เสาร์อยู่ในสัปดาห์เดียวกัน
+check('weekKey spring 1 (Mon) y1 = 0', L.weekKey({ year: 1, season: 'spring', day: 1 }) === 0);
+check('weekKey spring 6 (Sat) y1 = 0', L.weekKey({ year: 1, season: 'spring', day: 6 }) === 0);
+check('weekKey spring 7 (Sun) y1 = 1', L.weekKey({ year: 1, season: 'spring', day: 7 }) === 1);
+check('weekKey spring 7 and 8 same week', L.weekKey({ year: 1, season: 'spring', day: 7 }) === L.weekKey({ year: 1, season: 'spring', day: 8 }));
+check('weekKey spring 6→7 changes (Sunday reset)', L.weekKey({ year: 1, season: 'spring', day: 6 }) !== L.weekKey({ year: 1, season: 'spring', day: 7 }));
+check('weekKey spring 13→14 changes (Sunday reset)', L.weekKey({ year: 1, season: 'spring', day: 13 }) !== L.weekKey({ year: 1, season: 'spring', day: 14 }));
+check('weekKey summer 1 y1 = 4', L.weekKey({ year: 1, season: 'summer', day: 1 }) === 4);
+check('weekKey spring 28 (Sun) and summer 1 (Mon) same week', L.weekKey({ year: 1, season: 'spring', day: 28 }) === L.weekKey({ year: 1, season: 'summer', day: 1 }));
+check('weekKey summer 6→7 changes (Sunday reset)', L.weekKey({ year: 1, season: 'summer', day: 6 }) !== L.weekKey({ year: 1, season: 'summer', day: 7 }));
+check('weekKey spring 1 y2 = 16', L.weekKey({ year: 2, season: 'spring', day: 1 }) === 16);
+
+// ---------- birthdays ----------
+const abigail = SDV.npcs.find((n) => n.name === 'Abigail');
+check('Abigail birthday fall 13', abigail.birthday.season === 'fall' && abigail.birthday.day === 13);
+check('daysUntilBirthday same day = 0', L.daysUntilBirthday(abigail.birthday, abigail.birthday) === 0);
+check('daysUntilBirthday fall 12 = 1', L.daysUntilBirthday({ year: 1, season: 'fall', day: 12 }, abigail.birthday) === 1);
+check('daysUntilBirthday wrap: fall 14 → 111', L.daysUntilBirthday({ year: 1, season: 'fall', day: 14 }, abigail.birthday) === 111);
+const up = L.upcomingBirthdays({ year: 1, season: 'spring', day: 1 }, 3);
+check('upcomingBirthdays returns sorted 3', up.length === 3 && up.every((x, i) => i === 0 || up[i - 1].days <= x.days));
+
+// ---------- events ----------
+const evSun = L.eventsFor({ year: 1, season: 'spring', day: 7 });
+check('Sunday includes gift reset note', evSun.some((e) => /รีเซ็ตของขวัญ/.test(e.title)));
+check('Egg Festival on spring 13', L.eventsFor({ year: 1, season: 'spring', day: 13 }).some((e) => e.kind === 'festival' && /Egg Festival/.test(e.title)));
+check('Traveling Cart on Friday (spring 5)', L.eventsFor({ year: 1, season: 'spring', day: 5 }).some((e) => /Traveling Cart/.test(e.title)));
+check('no Traveling Cart on Monday (spring 1)', !L.eventsFor({ year: 1, season: 'spring', day: 1 }).some((e) => /Traveling Cart/.test(e.title)));
+check('Salmonberry season active spring 16', L.eventsFor({ year: 1, season: 'spring', day: 16 }).some((e) => /Salmonberry/.test(e.title)));
+check('Bookseller on spring 11', L.eventsFor({ year: 1, season: 'spring', day: 11 }).some((e) => /Bookseller/.test(e.title)));
+
+// ---------- fish ----------
+const puffer = SDV.fish.find((f) => f.name === 'Pufferfish');
+const pTimes = L.parseTimeWindows(puffer.time);
+check('Pufferfish time parses to 12:00–16:00', pTimes && pTimes.length === 1 && pTimes[0][0] === 720 && pTimes[0][1] === 960, pTimes);
+check('Pufferfish not in afternoon(12-18)? overlaps → yes', L.overlapsPeriod(puffer.time, 'afternoon'));
+check('Pufferfish not in evening(18-24)', !L.overlapsPeriod(puffer.time, 'evening'));
+const fishSummerRain = L.fishForDate({ year: 1, season: 'summer', day: 2, weather: 'rainy' });
+check('rainy summer excludes sunny-only fish (Pufferfish)', !fishSummerRain.some((f) => f.name === 'Pufferfish'));
+const fishSummerSunny = L.fishForDate({ year: 1, season: 'summer', day: 2, weather: 'sunny' });
+check('sunny summer includes Pufferfish', fishSummerSunny.some((f) => f.name === 'Pufferfish'));
+check('fishForDate all fish valid for date', fishSummerSunny.every((f) => f.seasons.includes('summer')));
+const fishWinter = L.fishForDate({ year: 1, season: 'winter', day: 1, weather: 'sunny' }, { period: 'morning' });
+check('winter morning has fish', fishWinter.length > 0, fishWinter.length);
+
+// ---------- crop math ----------
+const crops = Object.fromEntries(SDV.crops.map((c) => [c.name, c]));
+const parsnip = crops['Parsnip'];
+const d1 = { year: 1, season: 'spring', day: 1, weather: 'sunny' };
+let plan = L.planCrop(parsnip, d1, { fert: 'none', level: 0, tiller: false });
+check('Parsnip day1 Lv0: grow 4d, 1 harvest', plan.fits && plan.growDays === 4 && plan.harvests === 1, plan);
+// Lv0 ไม่ใส่ปุ๋ย: goldRoll = 0.01 → gold 1%, silver (0.99×0.02), base ที่เหลือ → mult = 1.00995
+const M00 = 0.01 * 1.5 + 0.99 * 0.02 * 1.25 + (0.99 - 0.99 * 0.02) * 1;
+check('Parsnip day1 Lv0: revenue 35×1.00995, seed 20', near(plan.revenue, 35 * M00) && plan.seedCost === 20 && near(plan.profit, 35 * M00 - 20), plan);
+check('Parsnip day1 Lv0: mult = 1.00995, perDay = profit/4', near(plan.qualityMult, M00, 1e-12) && near(plan.perDay, (35 * M00 - 20) / 4), { q: plan.qualityMult, pd: plan.perDay });
+check('Parsnip firstDay = 5, lastDay = 5', plan.firstDay === 5 && plan.lastDay === 5);
+
+const potato = crops['Potato'];
+plan = L.planCrop(potato, d1, { fert: 'none', level: 0, tiller: false });
+check('Potato expectedYield 1.2 & grow 6', potato.expectedYield === 1.2 && plan.growDays === 6 && plan.fits, { ey: potato.expectedYield, g: potato.growDays });
+// ขาย 80: ชิ้นแรกคิดคุณภาพ (80×M00) + ชิ้นเสริมเฉลี่ย 0.2 ชิ้นเป็นคุณภาพปกติ (0.2×80)
+check('Potato day1 Lv0: revenue = 80×(M00+0.2), profit −50', near(plan.revenue, 80 * (M00 + 0.2)) && near(plan.profit, 80 * (M00 + 0.2) - 50), plan);
+
+const strawberry = crops['Strawberry'];
+// Strawberry: grow 8, regrow 4, day 1 spring → harvests = 1 + floor((27-8)/4)= 1+4 = 5
+plan = L.planCrop(strawberry, d1, { fert: 'none', level: 0, tiller: false });
+check('Strawberry day1 regrow harvests = 5', plan.fits && plan.growDays === 8 && plan.harvests === 5 && plan.firstDay === 9 && plan.lastDay === 25, plan);
+
+// fitting boundary
+plan = L.planCrop(parsnip, { year: 1, season: 'spring', day: 24 }, {});
+check('Parsnip day24 (4 nights left) fits exactly', plan.fits && plan.growDays === 4, plan);
+plan = L.planCrop(parsnip, { year: 1, season: 'spring', day: 25 }, {});
+check('Parsnip day25 (3 nights left) does not fit', plan.fits === false);
+plan = L.planCrop(parsnip, d1, { fert: 'speedgro' });
+check('Parsnip day1 with Speed-Gro: grow = 4 - ceil(0.4) = 3', plan.growDays === 3, plan);
+plan = L.planCrop(strawberry, d1, { fert: 'speedgro' });
+check('Strawberry Speed-Gro: grow 8-1=7 → harvests 1+floor((27-7)/4)=6', plan.growDays === 7 && plan.harvests === 6, plan);
+plan = L.planCrop(strawberry, d1, { fert: 'deluxespeedgro' });
+check('Strawberry Deluxe SG: grow 8-2=6 → harvests 1+floor((27-6)/4)=6', plan.growDays === 6 && plan.harvests === 6, plan);
+
+// quality — เทียบค่าตาราง wiki (Farming 10 ไม่ใส่ปุ๋ย: base 45.8%, silver 33.2%, gold 21%, avg 1.18795)
+const q10 = L.qualityBreakdown(10, 0);
+check('Lv10 no fert: base .4582 silver .3318 gold .21', near(q10.base, 0.4582) && near(q10.silver, 0.3318) && near(q10.gold, 0.21) && q10.iridium === 0, q10);
+check('qualityMultiplier(10, 0) = 1.18795', near(L.qualityMultiplier(10, 0), 1.18795, 1e-9), L.qualityMultiplier(10, 0));
+check('qualityMultiplier(0, 0) = 1.00995', near(L.qualityMultiplier(0, 0), 1.00995, 1e-9), L.qualityMultiplier(0, 0));
+// Deluxe Lv0: ตาราง wiki 84.1% / 10.4% / 5.5% (avg 1.32), ไม่มี base
+const q0d = L.qualityBreakdown(0, 3);
+check('Deluxe at Lv0: iridium .055, gold .10395, silver rest, base 0', near(q0d.iridium, 0.055) && near(q0d.gold, 0.10395) && near(q0d.silver, 0.84105) && near(q0d.base, 0) && near(q0d.iridium + q0d.gold + q0d.silver + q0d.base, 1), q0d);
+check('qualityMultiplier(0, 3) ≈ 1.3172', near(L.qualityMultiplier(0, 3), 1.3172375, 1e-9), L.qualityMultiplier(0, 3));
+// Deluxe Lv10: ตาราง wiki 11.3% / 48.2% / 40.5% (avg 1.67)
+const qMax = L.qualityBreakdown(10, 3);
+check('Deluxe at Lv10: silver .11305, gold .48195, iridium .405, base 0', near(qMax.silver, 0.11305) && near(qMax.gold, 0.48195) && near(qMax.iridium, 0.405) && qMax.base === 0, qMax);
+check('qualityMultiplier(10, 3) = 1.6742375', near(L.qualityMultiplier(10, 3), 1.6742375, 1e-9), L.qualityMultiplier(10, 3));
+check('quality probabilities in [0,1]', [qMax.base, qMax.silver, qMax.gold, qMax.iridium].every((x) => x >= 0 && x <= 1));
+const q5 = L.qualityBreakdown(5, 2);
+check('quality(5, quality fert) sums to 1', near(q5.base + q5.silver + q5.gold + q5.iridium, 1));
+
+// tiller
+const pA = L.planCrop(parsnip, d1, { level: 5, tiller: false });
+const pB = L.planCrop(parsnip, d1, { level: 5, tiller: true });
+check('Tiller multiplies gross revenue by 1.1', near(pB.revenue, pA.revenue * 1.1) && near(pA.revenue, 35 * L.qualityMultiplier(5, 0)));
+check('cropsForDate only current season', L.cropsForDate(d1, {}).every((r) => r.crop.seasons.includes('spring')));
+check('cropsForDate spring day 1 has fitting crops', L.cropsForDate(d1, {}).filter((r) => r.plan.fits).length >= 5);
+// seed cost null behavior
+const noSeed = SDV.crops.filter((c) => c.seedCost == null);
+check('some crops have no seed cost (null)', noSeed.length > 0, noSeed.map((c) => c.name));
+for (const c of noSeed) {
+  const p = L.planCrop(c, { year: 1, season: c.seasons[0], day: 1 }, {});
+  check('no-seed crop ' + c.name + ' flagged hasSeedCost=false', p.hasSeedCost === false || !p.fits);
+}
+
+// ---------- store + progress ----------
+Store.setDate({ year: 1, season: 'spring', day: 1, weather: 'sunny' });
+const b0 = L.bundleProgress();
+check('bundleProgress 0/31 initially', b0.done === 0 && b0.total === 31, b0);
+const springForage = SDV.bundles.list.find((b) => b.name === 'Spring Foraging Bundle');
+for (const it of springForage.items) Store.toggle(L.keyBundle(springForage.id, it.name));
+check('bundle done after all items checked', L.isBundleDone(springForage));
+check('bundleProgress 1/31', L.bundleProgress().done === 1);
+Store.toggle(L.keyBundle(springForage.id, springForage.items[0].name));
+check('bundle undone after untick (4 required)', !L.isBundleDone(springForage));
+// choose-N bundle
+const crabPot = SDV.bundles.list.find((b) => b.name === 'Crab Pot Bundle');
+crabPot.items.slice(0, 5).forEach((it) => Store.toggle(L.keyBundle(crabPot.id, it.name)));
+check('Crab Pot bundle: 5 of 10 items → done', L.isBundleDone(crabPot), L.bundleCheckedCount(crabPot));
+crabPot.items.slice(0, 5).forEach((it) => Store.toggle(L.keyBundle(crabPot.id, it.name)));
+
+const mp0 = L.museumProgress();
+check('museumProgress 0/95 initially', mp0.done === 0 && mp0.total === 95);
+Store.toggle(L.keyMuseum(SDV.museum.artifacts[0]));
+Store.toggle(L.keyMuseum(SDV.museum.minerals[0]));
+check('museumProgress 2/95 after 2 donations', L.museumProgress().done === 2);
+
+// perfection
+let sum = L.perfectionSummary();
+check('perfection starts 0%', near(sum.percent, 0) && sum.total === 100, sum.percent);
+Store.setCounter('farmer-level', 50, 50);
+sum = L.perfectionSummary();
+check('farmer-level full → 5%', near(sum.percent, 5, 1e-9), sum.percent);
+Store.setCounter('farmer-level', 999, 50);
+check('counter clamps at max', Store.getCounter('farmer-level') === 50);
+Store.setCounter('farmer-level', 25, 50);
+sum = L.perfectionSummary();
+check('farmer-level half → 2.5%', near(sum.percent, 2.5, 1e-9), sum.percent);
+// fish list
+const firstFish = SDV.fish[0];
+Store.toggle(L.keyPerf('fish', firstFish.name));
+sum = L.perfectionSummary();
+check('1 fish caught → +10/72 %', near(sum.percent, 2.5 + (1 / 72) * 10, 1e-9), sum.percent);
+check('fish category counting', sum.per['fish-caught'].done === 1);
+// all 72 fish → 100% for that category
+for (const f of SDV.fish) Store.setChecked(L.keyPerf('fish', f.name), true);
+sum = L.perfectionSummary();
+check('all fish → fish category 100%', near(sum.per['fish-caught'].frac, 1));
+check('perfection percent = 2.5 + 10 = 12.5', near(sum.percent, 12.5, 1e-9), sum.percent);
+
+// gifts / week reset
+Store.setDate({ year: 1, season: 'spring', day: 1 });
+check('addGift 1 ok', Store.addGift('abigail', 'love') === true);
+check('addGift 2 ok', Store.addGift('abigail', 'like') === true);
+check('addGift 3 blocked', Store.addGift('abigail', 'love') === false);
+check('giftsFor = 2', Store.giftsFor('abigail').length === 2);
+Store.removeGift('abigail', 0);
+check('removeGift leaves 1', Store.giftsFor('abigail').length === 1 && Store.giftsFor('abigail')[0].reaction === 'like');
+// สัปดาห์ของขวัญเริ่มวันอาทิตย์: ของที่ให้วันจันทร์ (day 1) ยังอยู่ถึงเสาร์ (day 6) แล้วรีเซ็ตเช้าวันอาทิตย์ (day 7)
+Store.setDate({ day: 6 });
+check('gifts persist through Saturday (day 6)', Store.giftsFor('abigail').length === 1);
+Store.setDate({ day: 7 });
+check('gifts reset on Sunday morning (day 7)', Store.giftsFor('abigail').length === 0);
+check('addGift allowed again on Sunday', Store.addGift('abigail', 'neutral') === true);
+// ขอบสัปดาห์ถัดไป: เสาร์ day 13 → อาทิตย์ day 14
+Store.setDate({ day: 13 });
+const satCount = Store.giftsFor('abigail').length;
+Store.setDate({ day: 14 });
+check('week resets on Sunday day 14', satCount === 1 && Store.giftsFor('abigail').length === 0);
+// ข้ามฤดู: อาทิตย์ day 28 → จันทร์ day 1 ฤดูถัดไป ยังอยู่สัปดาห์เดียวกัน แล้วรีเซ็ตอาทิตย์ day 7 ของฤดูใหม่
+Store.setDate({ year: 1, season: 'spring', day: 28 });
+Store.addGift('abigail', 'love');
+Store.setDate({ season: 'summer', day: 1 });
+check('gift persists across season boundary within same week (spring 28 → summer 1)', Store.giftsFor('abigail').length === 1);
+Store.setDate({ season: 'summer', day: 6 });
+check('gift persists to summer 6 (Saturday)', Store.giftsFor('abigail').length === 1);
+Store.setDate({ season: 'summer', day: 7 });
+check('gift resets on summer 7 (Sunday)', Store.giftsFor('abigail').length === 0);
+Store.setDate({ year: 1, season: 'spring', day: 1 });
+Store.resetAll();
+
+// persistence round-trip
+Store.setPref('cropFert', 'quality');
+Store.setPref('builder', { coop: 2 });
+const exported = Store.exportJSON();
+Store.resetAll();
+check('resetAll clears state', Store.getPref('cropFert', 'none') === 'none' && L.perfectionSummary().percent === 0);
+Store.importJSON(exported);
+check('import restores prefs', Store.getPref('cropFert') === 'quality' && Store.getPref('builder').coop === 2);
+let threw = false;
+try { Store.importJSON('{bad json'); } catch (e) { threw = true; }
+check('importJSON rejects bad JSON', threw);
+threw = false;
+try { Store.importJSON('{"foo":1}'); } catch (e) { threw = true; }
+check('importJSON rejects wrong shape', threw);
+Store.resetAll();
+Store.setDate({ year: 1, season: 'spring', day: 1, weather: 'sunny' });
+
+// exportJSON string must not contain "</script"
+check('export JSON has no </script sequence', !/<\/script/i.test(Store.exportJSON()));
+
+// ---------- summary ----------
+const failed = results.filter((r) => !r.ok);
+console.log(`\n${results.length - failed.length}/${results.length} checks passed`);
+if (failed.length) {
+  console.error('FAILED:');
+  failed.forEach((f) => console.error('  - ' + f.name));
+  process.exit(1);
+}
