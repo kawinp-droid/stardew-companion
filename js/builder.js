@@ -74,7 +74,7 @@
       '</section>';
     });
 
-    root.innerHTML = summary + body +
+    root.innerHTML = summary + window.Farm.planCard() + body +
       '<p class="fine">ตัวเลขราคา/วัสดุอิงจากข้อมูลเกม 1.6 · บ้านอัปเกรดต้องทำตามลำดับ (1 → 2 → 3) · ถ้าอัปเกรดอาคารเดิม (เช่น Coop → Big Coop) ไม่ต้องนับวัสดุของหลังเดิมซ้ำ — ให้เลือกเฉพาะหลังที่ยังไม่มี</p>';
     bind();
   }
@@ -101,6 +101,7 @@
 
   function bind() {
     Guide.bindCards(root);
+    window.Farm.bindPlan(root);
     root.querySelectorAll('[data-b-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const sel = Object.assign({}, getSel());

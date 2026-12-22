@@ -125,7 +125,7 @@
           '<div class="row-main">' +
             '<div class="row-title"><b>' + E(f.name) + '</b> ' + tags.join('') + '</div>' +
             '<div class="row-meta">' + weatherIcon(f.weather) + ' ' + E(L.fishWeatherLabel(f)) + ' · ⏱ ' + E(f.time || 'ทั้งวัน') + ' · 💰 ' + L.fmt(f.sellPrice) + 'g' + (f.difficulty != null ? ' · 🎯 ' + f.difficulty : '') + '</div>' +
-            '<div class="row-meta">📍 ' + E(f.location) + '</div>' +
+            '<button type="button" class="row-meta map-link" data-map="' + E(f.name) + '" aria-haspopup="dialog">📍 ' + E(L.fishPlace(f)) + '</button>' +
           '</div>' +
         '</div>'
       );

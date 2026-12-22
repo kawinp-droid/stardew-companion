@@ -264,6 +264,14 @@
     });
   }
 
+  /** ที่ตกปลาเป็นชื่อไทยสั้น ๆ จากจุดในแผนที่ */
+  function fishPlace(f) {
+    const ids = (SDV.fishAt && SDV.fishAt[f.name]) || [];
+    const text = ids.map((id) => SDV.places[id].name + (id === 'mines' && SDV.fishFloors[f.name] ? ' ชั้น ' + SDV.fishFloors[f.name].join('/') : '')).join(', ');
+    const farm = typeof window !== 'undefined' && window.Farm && window.Farm.hasFish(f.name);
+    return (text || f.location) + (farm ? ', ฟาร์มของเรา' : '');
+  }
+
   // ---------- crops ----------
   function fertilizerById(id) {
     return FERTILIZERS.find((f) => f.id === id) || FERTILIZERS[0];
@@ -552,10 +560,10 @@
     if (f) {
       if (f.category === 'night-market') {
         const on = date.season === 'winter' && date.day <= 17;
-        return on ? { kind: 'fish', state: date.day >= 15 ? 'now' : 'wait', how: f.location, last: 17, wait: date.day < 15 ? 'Night Market วันที่ 15–17' : '' } : { kind: 'fish', state: 'later', how: f.location };
+        return on ? { kind: 'fish', state: date.day >= 15 ? 'now' : 'wait', how: fishPlace(f), last: 17, wait: date.day < 15 ? 'Night Market วันที่ 15–17' : '' } : { kind: 'fish', state: 'later', how: fishPlace(f) };
       }
       // ฤดูหนาวฝนไม่ตก ปลาที่ต้องรอฝนจึงถือว่าหาไม่ได้
-      const r = inSeason(f.weather === 'rainy' ? f.seasons.filter((s) => s !== 'winter') : f.seasons, 'fish', f.location + (f.time ? ' · ' + f.time : ''));
+      const r = inSeason(f.weather === 'rainy' ? f.seasons.filter((s) => s !== 'winter') : f.seasons, 'fish', fishPlace(f) + (f.time ? ' · ' + f.time : ''));
       if ((r.state === 'now' || r.state === 'always') && f.weather === 'rainy' && date.weather !== 'rainy') { r.state = 'wait'; r.wait = 'ต้องรอวันฝนตก'; }
       if ((r.state === 'now' || r.state === 'always') && f.weather === 'sunny' && date.weather === 'rainy') { r.state = 'wait'; r.wait = 'ต้องรอวันแดดออก'; }
       return r;
@@ -633,7 +641,7 @@
     booksellerInfo, toggleBookseller, upcomingEvents, dateAfter,
     daysUntilBirthday, upcomingBirthdays, birthdayText, countdownText,
     eventsFor,
-    parseClock, parseTimeWindows, overlapsPeriod, fishWeatherLabel, fishForDate,
+    parseClock, parseTimeWindows, overlapsPeriod, fishWeatherLabel, fishForDate, fishPlace,
     fertilizerById, qualityBreakdown, qualityMultiplier, effectiveGrowDays, planCrop, cropsForDate,
     FARM_PROFS, SELL_MODES, farmProf, cropPrefs, processOptions, planAnimal, HAY_COST,
     keyBundle, keyMuseum, keyPerf,

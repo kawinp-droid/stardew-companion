@@ -51,12 +51,12 @@
   }
 
   function html() {
-    if (!C.enabled) return UI.empty('☁️', 'เซฟบนคลาวด์ใช้ได้เมื่อเปิดผ่านเว็บเท่านั้น');
+    if (!C.enabled) return '<div class="stack">' + window.Farm.cardHtml() + UI.empty('☁️', 'เซฟบนคลาวด์ใช้ได้เมื่อเปิดผ่านเว็บเท่านั้น') + '</div>';
     const dis = ui.busy ? ' disabled' : '';
     const err = C.status === 'error'
       ? '<p class="cloud-err">' + E(C.message) + ' <button type="button" class="btn" id="cloud-retry"' + dis + '>ลองใหม่</button></p>' : '';
     const list = C.saves.map((s) => saveHtml(s, dis)).join('');
-    return '<div class="stack">' + err +
+    return '<div class="stack">' + err + window.Farm.cardHtml() +
       (C.active ? '' : '<p class="muted small">ยังไม่ได้เลือกเซฟ สร้างหรือเปิดเซฟก่อน แล้วแอปจะจำวันที่ในเกม เช็กลิสต์ ของขวัญ และการตั้งค่าให้อัตโนมัติ</p>') + list +
       '<section class="card summary-card"><b>เพิ่มเซฟ</b>' +
         '<input type="text" id="cloud-name" class="search-input cloud-name" maxlength="40" placeholder="ชื่อเซฟ เช่น ชื่อฟาร์ม" aria-label="ชื่อเซฟใหม่" value="' + E(ui.name) + '" data-focus-id="cloud-name" autocomplete="off">' +
@@ -106,6 +106,7 @@
   }
 
   function bind(root) {
+    window.Farm.bindCard(root);
     if (C.enabled && C.saves.length && !ui.asked) load();
     const on = (sel, fn) => root.querySelectorAll(sel).forEach((b) => b.addEventListener('click', () => fn(b)));
     const nameOf = (id) => (C.saves.find((s) => s.id === id) || {}).name || '';
@@ -122,6 +123,7 @@
       if (blank) { if (!await safeToReplace()) return false; } else await C.flush();
       await C.create(ui.name, blank);
       ui.name = '';
+      if (!window.Farm.current()) window.Farm.pick();
     }, 'สร้างเซฟแล้ว จากนี้บันทึกให้อัตโนมัติ'));
     on('[data-cloud-rename]', (b) => {
       const id = b.dataset.cloudRename;

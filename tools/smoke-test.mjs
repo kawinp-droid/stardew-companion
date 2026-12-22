@@ -9,7 +9,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA = ['meta', 'npcs', 'schedules', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'uses', 'shops', 'sources', 'names-th', 'perfection', 'calendar'];
+const DATA = ['meta', 'npcs', 'schedules', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'uses', 'shops', 'sources', 'places', 'zoom', 'farms', 'monsters', 'names-th', 'perfection', 'calendar'];
 
 // ---------- minimal browser-ish environment ----------
 const storage = new Map();
@@ -39,6 +39,8 @@ load('data/game-images.js');
 load('js/shops.js');
 load('js/schedule.js');
 load('js/search.js');
+load('js/farm.js');
+load('js/map.js');
 
 const { Logic: L, Store, SDV } = sandbox;
 const results = [];
@@ -557,6 +559,60 @@ Store.resetAll();
   check('gift: whereabouts text for everyone', SDV.npcs.every((n) => sandbox.Schedule.brief(n.id, Store.date).text));
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8').match(/CACHE_VERSION = '(v\d+)'/)[1];
   check('about: latest change matches the app version', fs.readFileSync(new URL('../js/database.js', import.meta.url), 'utf8').includes("CHANGES = [\n    ['" + sw + "'") || fs.readFileSync(new URL('../js/database.js', import.meta.url), 'utf8').includes("CHANGES = [\r\n    ['" + sw + "'"));
+}
+
+// ---------- v13: แผนที่ / มอนสเตอร์ ----------
+{
+  const M = sandbox.GameMap;
+  const F = sandbox.Search;
+  const P = SDV.places;
+  const uniq = (a) => Array.from(new Set(a));
+  const d = (season, day, weather = 'sunny', year = 1) => ({ season, day, weather, year });
+  const noPin = SDV.fish.filter((f) => !(SDV.fishAt[f.name] || []).length || !SDV.fishAt[f.name].every((id) => P[id])).map((f) => f.name);
+  check('map: every fish has a pin', !noPin.length, noPin);
+  const badPlace = Object.values(P).filter((p) => !(p.x > 0 && p.x < 300 && p.y > 0 && p.y < 180 && p.name && p.how && ['valley', 'island'].includes(p.map))).map((p) => p.id);
+  check('map: every place is on the map and says how to get there', !badPlace.length, badPlace);
+  const noZoom = Object.keys(P).filter((id) => id !== 'farm' && !(SDV.zoom[id] && fs.existsSync(new URL('../assets/zoom/' + id + '.webp', import.meta.url))));
+  check('map: every place has a close-up', !noZoom.length, noZoom);
+  const fishNames = new Set(SDV.fish.map((f) => f.name));
+  const badFarm = SDV.farms.filter((f) => !fs.existsSync(new URL('../assets/farm/' + f.id + '.webp', import.meta.url)) || !fs.existsSync(new URL('../assets/farm/' + f.id + '-plan.webp', import.meta.url)) || f.fish.some((n) => !fishNames.has(n)) || !f.fish.length !== !f.pins.length);
+  check('farm: 8 types with picture, pins and known fish', SDV.farms.length === 8 && !badFarm.length, badFarm.map((f) => f.id));
+  const farmBefore = Store.getPref('farm');
+  const atFarm = (n) => M.spotsOf(n, 'spring').some((s) => s.id === 'farm');
+  const none = atFarm('Woodskip');
+  Store.setPref('farm', 'forest');
+  check('farm: chosen type adds the farm to its fish only', !none && atFarm('Woodskip') && !atFarm('Tuna'));
+  const hit = (a, b) => a[1] < b[1] + b[3] - .15 && b[1] < a[1] + a[3] - .15 && a[2] < b[2] + b[4] - .15 && b[2] < a[2] + a[4] - .15;
+  const badPlan = SDV.farms.filter((f) => { const r = f.plan.at.concat([['house'].concat(f.plan.house)]); return f.plan.at.length < 6 || r.some((a, i) => a[1] < 0 || a[2] < 0 || a[1] + a[3] > 100 || a[2] + a[4] > 100 || r.some((b, j) => j > i && hit(a, b))) || f.plan.at.some((a) => !SDV.buildings.some((b) => b.id === a[0])); });
+  check('farm: building plan is inside the map and nothing overlaps', !badPlan.length, badPlan.map((f) => f.id));
+  check('farm: choice is part of the save', JSON.parse(Store.exportJSON()).prefs.farm === 'forest');
+  Store.setPref('farm', farmBefore);
+  const areas = uniq(Object.values(SDV.sources.forage).flatMap((x) => Object.values(x).flat()).concat(Object.values(SDV.sources.museum).flatMap((x) => x[0]))).filter((a) => !P[SDV.areaAt[a]]);
+  check('map: every forage and dig area has a pin', !areas.length, areas);
+  const badItem = Object.entries(SDV.itemAt).filter(([, r]) => !r.every((x) => P[x[0]])).map((x) => x[0]);
+  check('map: item places exist', !badItem.length, badItem);
+  const badShop = sandbox.Shops.list.filter((x) => M.shopSpots([x.id]).length !== 1).map((x) => x.id);
+  check('map: every shop has a pin', !badShop.length, badShop);
+  const noMus = SDV.museum.artifacts.concat(SDV.museum.minerals).filter((n) => n !== 'Skeletal Tail' && !M.spotsOf(n, 'spring').length); // Skeletal Tail มาจากหีบตกปลา ได้ทุกที่
+  check('map: every museum item has a pin', !noMus.length, noMus);
+  const badMon = SDV.monsters.filter((m) => !m.th || !m.at.length || !m.at.every((a) => P[a[0]]) || (!m.drops.length && m.id !== 'Skeleton Mage') || !fs.existsSync(new URL('../assets/monster/' + m.id.toLowerCase().replace(/ /g, '-') + '.png', import.meta.url))).map((m) => m.id);
+  check('monster: name, place, drops and picture', !badMon.length, badMon);
+  check('monster: slayer goals point at known monsters', SDV.slayer.length === 12 && SDV.slayer.every((g) => g.n > 0 && g.of.every((x) => SDV.monsters.some((m) => m.id === x))));
+  check('monster: searchable in Thai and English', SDV.monsters.every((m) => F.find(m.id).some((x) => x.type === 'monster' && x.id === m.id) && F.find(m.th).some((x) => x.type === 'monster' && x.id === m.id)));
+  const bad = [];
+  const clean = (n, h) => { if (/undefined|NaN|Infinity|\[object/.test(h)) bad.push(n); };
+  Store.setDate({ season: 'spring', day: 5, weather: 'sunny' });
+  SDV.monsters.forEach((m) => { clean(m.id, M.monsterHtml(m.id)); clean(m.id + ' map', M.mapHtml(M.monsterSpots(m), m.th, '', '')); });
+  SDV.fish.map((f) => f.name).concat(Object.keys(SDV.itemAt), Object.keys(SDV.sources.forage), Object.keys(SDV.sources.museum)).forEach((n) => { clean(n + ' item', F.itemHtml(n)); clean(n + ' map', M.mapHtml(M.spotsOf(n, 'spring'), n, '', '')); });
+  clean('goals', M.goalsHtml());
+  check('map: dialogs render cleanly', !bad.length, bad);
+  const st = (n, x) => (M.todayStatus(n, x) || {}).text || '';
+  check('today: fish status', /^✅.*6:00–/.test(st('Catfish', d('spring', 5, 'rainy'))) && /^⏳.*ฝน/.test(st('Catfish', d('spring', 5))) && /^⏳ รอ.*ฤดูใบไม้ผลิ/.test(st('Catfish', d('winter', 5))), [st('Catfish', d('spring', 5, 'rainy')), st('Catfish', d('spring', 5)), st('Catfish', d('winter', 5))]);
+  const noStatus = SDV.fish.filter((f) => ['spring', 'summer', 'fall', 'winter'].some((x) => !st(f.name, d(x, 5)))).map((f) => f.name);
+  check('today: every fish has a status in every season', !noStatus.length, noStatus);
+  const wrong = []; const today = d('spring', 5, 'sunny');
+  Object.keys(P).forEach((id) => M.lackingAt(id, today).forEach((n) => { const f = SDV.fish.find((x) => x.name === n); if (f && !['now', 'always'].includes(L.availability(n, today).state)) wrong.push(n); }));
+  check('map: "still missing here" lists only what can be had today', !wrong.length && M.lackingAt('beach', today).length > 0, wrong);
 }
 
 // ---------- summary ----------

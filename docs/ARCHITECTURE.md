@@ -291,7 +291,7 @@ silverRoll = min(0.75, 2·goldRoll)
 - `manifest.webmanifest`: `start_url: "./"`, `scope: "./"`, `display: "standalone"`, `theme_color`/`background_color` `#0d1815`, ไอคอน 192/512 (any + maskable)
 - `index.html` มี `apple-touch-icon`, `theme-color`, `apple-mobile-web-app-*`
 - `sw.js`:
-  - `CACHE_VERSION` (ปัจจุบัน `v12`) → ชื่อ cache `sdv-companion-v12`, `ASSETS` มี 997 ไฟล์ (รวม `assets/**` ทั้งหมด รวม `assets/wiki/i/` 336 รูป, `assets/items/` 516 รูป); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v5` (ระบุเลขเวอร์ชันใหม่) เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน; สคริปต์จะไล่ไฟล์ใน `assets/{bg,ui,ic,wiki/i,items}/` ให้อัตโนมัติ
+  - `CACHE_VERSION` (ปัจจุบัน `v13`) → ชื่อ cache `sdv-companion-v13`, `ASSETS` มี 1120 ไฟล์ (รวม `assets/**` ทั้งหมด รวม `assets/wiki/i/` 336 รูป, `assets/items/` 516 รูป); **เปลี่ยนเลขนี้ทุกครั้งที่แก้ไฟล์แอป** — ใช้ `node tools/update-sw.mjs v5` (ระบุเลขเวอร์ชันใหม่) เพื่อสร้างรายการ `ASSETS` ใหม่จากไฟล์จริงพร้อมเปลี่ยนเลขเวอร์ชัน; สคริปต์จะไล่ไฟล์ใน `assets/{bg,ui,ic,wiki/i,items}/` ให้อัตโนมัติ
   - `install`: `cache.addAll(ASSETS)` (ทุกไฟล์ของแอปแบบ relative) → `skipWaiting()`
   - `activate`: ลบ cache เวอร์ชันเก่าที่ขึ้นต้น `sdv-companion-` → `clients.claim()`
   - `fetch`: cache-first (จับกับ `ignoreSearch`) → ถ้าไม่มีค่อย fetch แล้วเก็บเข้า cache; ถ้าออฟไลน์และเป็นการ navigate จะ fallback เป็น `index.html`
@@ -358,3 +358,12 @@ silverRoll = min(0.75, 2·goldRoll)
   - ข้อมูล (`database.js`): ภาพปลาใน `.fish-row`, ภาพ NPC ใน `.npc-ref-card`, ข้อความเครดิตที่มาของภาพในหน้า `settings`
 - **CSS**: `.wiki-ic` เป็น `flex: none; object-fit: contain`; `.wiki-npc` 64×64 (`image-rendering: pixelated` เพราะภาพต้นฉบับ 128×128), `.wiki-fish`/`.wiki-crop` 48×48 (ตรง 1:1 กับไฟล์ 48×48), `.wiki-item` 30px (`.sm` 26px), `.wiki-tile` 32px, `.wiki-mini` 24px, `.wiki-bldg` 64px, `.wiki-mat` 24px, `.wiki-chip` 20px; `.npc-who` และ `.crop-name` เป็น flex แถวสำหรับรูป + ข้อความ
 - **ข้อควรระวัง**: อย่า hotlink URL ของ Wiki ในหน้าเว็บ (ติด Cloudflare/ต้องออนไลน์) — ต้องดาวน์โหลดมาไว้ใน `assets/wiki/i/` และเพิ่มเข้า `sw.js` ผ่าน `tools/update-sw.mjs` เสมอ; การรันสคริปต์ต้องมี Chrome + `playwright-core` (ตั้ง `PLAYWRIGHT_CORE` ถ้าไม่ได้ติดตั้งในโปรเจกต์) และไม่ควรลด delay ลงเพื่อไม่ให้รบกวนเซิร์ฟเวอร์ Wiki
+
+## แผนที่และมอนสเตอร์ (`js/map.js`)
+
+- `data/places.js` (เขียนมือ): `SDV.places[id]` = จุดบนแผนที่ พิกัดเป็นพิกเซลของภาพ 300×180 (`map`: `valley`/`island`), `fishAt` / `fishFloors` = ปลาแต่ละตัวอยู่จุดไหน, `areaAt` = ชื่อสถานที่ใน `sources.js` → id, `shopAt` = ร้าน → id, `itemAt` = ของอื่น ๆ `[จุด, ชั้นต่ำสุด, ชั้นสูงสุด]`
+- `data/farms.js` + `assets/farm/*.webp` สร้างด้วย `tools/build-farms.py`: ฟาร์ม 8 แบบ ปลาที่ตกได้ จุดตกปลา จุดแนะนำสร้างอาคาร (`plan` จาก `tools/farmplan.py`); แบบที่เลือกอยู่ใน `prefs.farm` จึงไปกับเซฟ (`js/farm.js`)
+- `data/zoom.js` + `assets/zoom/*.webp` สร้างด้วย `tools/build-zoom.py` (วาดแผนที่ tBIN ด้วย `tools/tbin.py`): ภาพใกล้ของแต่ละจุดกับตำแหน่งหมุดเป็น %; `[]` = เดินหาได้ทั้งโซน
+- `data/monsters.js` สร้างด้วย `tools/build-monsters.py`: `at` = `[จุด, min, max, หมายเหตุ]` โดย `max` 0 = ชั้น min ขึ้นไป และทั้งคู่ 0 = ไม่มีชั้น; `drops` เป็น % โดย 0 = ไม่ทราบโอกาส แอปแสดงว่า "บางครั้ง"
+- `GameMap.spotsOf(name, season)` รวมทุกแหล่งเป็นจุดเดียวต่อสถานที่; `lackingAt(id, date)` = ของที่ยังขาดและหาได้ที่จุดนั้นวันนี้
+- ปุ่มบนหน้าเว็บใช้ `data-map` / `data-map-shop` / `data-goals` (ฟังที่ document); ในหน้าต่างใช้ `data-dlg-*` ผ่าน `Search.wire`

@@ -14,15 +14,15 @@ const assets = [
   './index.html',
   './manifest.webmanifest',
   './css/style.css',
-  ...['logic', 'store', 'ui', 'cloud', 'cloud-ui', 'dashboard', 'checklists', 'crops', 'guide', 'shops', 'schedule', 'gifts', 'search', 'builder', 'database', 'fx', 'app'].map((n) => `./js/${n}.js`),
-  ...['meta', 'npcs', 'schedules', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'uses', 'shops', 'sources', 'names-th', 'perfection', 'calendar', 'wiki', 'item-images', 'game-images'].map((n) => `./data/${n}.js`),
+  ...['logic', 'store', 'ui', 'cloud', 'cloud-ui', 'dashboard', 'checklists', 'crops', 'guide', 'shops', 'schedule', 'gifts', 'search', 'farm', 'map', 'builder', 'database', 'fx', 'app'].map((n) => `./js/${n}.js`),
+  ...['meta', 'npcs', 'schedules', 'crops', 'fish', 'bundles', 'museum', 'buildings', 'animals', 'uses', 'shops', 'sources', 'places', 'zoom', 'farms', 'monsters', 'names-th', 'perfection', 'calendar', 'wiki', 'item-images', 'game-images'].map((n) => `./data/${n}.js`),
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/logo.jpg',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
 ];
-for (const sub of ['fonts', 'bg', 'ui', 'ic', 'wiki/i', 'items', 'game']) {
+for (const sub of ['fonts', 'bg', 'ui', 'ic', 'wiki/i', 'items', 'game', 'map', 'zoom', 'farm', 'monster']) {
   const dir = path.join(ROOT, 'assets', ...sub.split('/'));
   if (!existsSync(dir)) continue;
   for (const f of readdirSync(dir).sort()) assets.push(`./assets/${sub}/${f}`);

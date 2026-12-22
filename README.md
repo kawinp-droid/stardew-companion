@@ -69,6 +69,7 @@ js/
   checklists.js         หน้า "เช็กลิสต์" (bundles / museum / perfection)
   gifts.js              หน้า "ของขวัญ"
   search.js             ค้นหาทั้งแอป + หน้าต่างรายละเอียดไอเทม
+  map.js                แผนที่ในเกม + หน้ามอนสเตอร์ + เป้าล่าของกิลด์ + สถานะ "วันนี้หาได้ไหม"
   crops.js              หน้า "ปลูกพืช"
   guide.js              รายการ “ใช้ทำอะไร” แบบกางหุบ (หน้าข้อมูล) + modal ในการ์ดก่อสร้าง
   shops.js              ราคาสินค้าแต่ละร้าน (หน้าข้อมูล)
@@ -187,6 +188,9 @@ node tools/update-sw.mjs v5                # เพิ่ม/อัปรูป�
 ```bash
 node tools/fetch-dataset-images.mjs <source-dir>   # → assets/items/*.png + data/item-images.js
 python tools/build-schedules.py "<โฟลเดอร์เกม>"      # → data/schedules.js (อ่านไฟล์เกมอย่างเดียว)
+python tools/build-farms.py                           # → data/farms.js, assets/farm/ (จุดสร้างอาคารแก้ใน farmplan.py; อ่านไฟล์เกมอย่างเดียว)
+python tools/build-zoom.py                            # → data/zoom.js, assets/zoom/ (อ่านไฟล์เกมอย่างเดียว)
+python tools/build-monsters.py                        # → data/monsters.js, assets/map/, assets/monster/ (อ่านไฟล์เกมอย่างเดียว)
 python tools/build-font.py "<Silver.ttf>"           # → assets/fonts/*.woff2 (ต้องมี pip install fonttools brotli)
 python tools/extract-game-ui.py "<โฟลเดอร์เกม>"      # → assets/ui/*.png + assets/bg/ground-*.png
 python tools/extract-game-images.py "<โฟลเดอร์เกม>"  # → assets/game/*.png + data/game-images.js

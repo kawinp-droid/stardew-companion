@@ -35,6 +35,7 @@
       add('item', name, name, thaiOf(name), kind, TH[name]);
     };
     SDV.npcs.forEach((n) => add('npc', n.id, n.name, n.nameTh, 'ชาวเมือง'));
+    SDV.monsters.forEach((m) => add('monster', m.id, m.id, m.th, 'มอนสเตอร์'));
     SDV.buildings.forEach((b) => add('building', b.id, b.name, b.nameTh, 'สิ่งก่อสร้าง'));
     window.Shops.list.forEach((s) => add('shop', s.id, s.en || s.name, s.name, 'ร้านค้า'));
     SDV.crops.forEach((c) => item(c.name, 'พืช'));
@@ -78,7 +79,7 @@
     const S = SDV.sources;
     const f = SDV.fish.find((x) => x.name === name);
     if (f) {
-      out.push((f.catchType === 'crab-pot' ? 'ลอบดักปู' : 'ตกปลา') + ': ' + E(f.location));
+      out.push((f.catchType === 'crab-pot' ? 'ลอบดักปู' : 'ตกปลา') + ': ' + E(L.fishPlace(f)));
       out.push(E(seasons(f.seasons)) + ' · ' + E(L.fishWeatherLabel(f)) + ' · ' + E(f.time || 'ทั้งวัน'));
       out.push('ขายได้ ' + L.fmt(f.sellPrice) + 'g' + (f.difficulty ? ' · ความยาก ' + f.difficulty : ''));
     }
@@ -145,9 +146,12 @@
     const loves = who('loves');
     const likes = who('likes');
     const ticks = tickRows(name);
-    const body = section('ติ๊กเมื่อทำแล้ว', ticks) +
-      section('หาได้จาก', li(sourceLines(name))) +
-      section('ซื้อที่ไหน', shops && '<ul class="find-facts">' + shops + '</ul>') +
+    const M = window.GameMap;
+    const onMap = M.spotsOf(name, date.season).length;
+    const body = M.statusHtml(name, date) + section('ติ๊กเมื่อทำแล้ว', ticks) +
+      section('หาได้จาก', li(sourceLines(name)) + (onMap ? M.mapBtn('data-dlg-map') : '')) +
+      section('มอนสเตอร์ที่ดรอป', M.dropRows(name)) +
+      section('ซื้อที่ไหน', shops && '<ul class="find-facts">' + shops + '</ul>' + M.mapBtn('data-dlg-shopmap', 'ร้านอยู่ตรงไหน')) +
       section('ทุบแล้วมีโอกาสได้ (ของพิพิธภัณฑ์)', chips(Object.keys(SDV.sources.museum).filter((n) => SDV.sources.museum[n][1].includes(name)))) +
       section('ใช้ทำอะไร', (u ? window.Guide.bodyHtml(Object.assign({}, u, { get: '' })) : '') + li(made)) +
       section('❤️ คนที่ชอบที่สุด', loves && '<div class="chips">' + loves + '</div>') +
@@ -173,9 +177,17 @@
     });
     on('[data-dlg-npc]', (b) => openNpc(b.dataset.dlgNpc, self));
     on('[data-dlg-item]', (b) => openItem(b.dataset.dlgItem, self));
+    on('[data-dlg-mon]', (b) => window.GameMap.openMonster(b.dataset.dlgMon, self));
+    on('[data-dlg-goals]', () => window.GameMap.openGoals(self));
   }
   function openItem(name, back) {
-    wire(window.Guide.openDialog(itemHtml(name, back)), back, { label: name, go: () => openItem(name, back) });
+    const dlg = window.Guide.openDialog(itemHtml(name, back));
+    const self = { label: name, go: () => openItem(name, back) };
+    wire(dlg, back, self);
+    const map = dlg.querySelector('[data-dlg-map]');
+    if (map) map.addEventListener('click', () => window.GameMap.openFor(name, self));
+    const shop = dlg.querySelector('[data-dlg-shopmap]');
+    if (shop) shop.addEventListener('click', () => window.GameMap.openShops(window.Shops.sellersOf(name).map((x) => x.shop.id), name, self));
   }
   /** หน้าต่างของหน้าอื่น (ชาวเมือง/อาคาร) + ปุ่มย้อนกลับ */
   function openOther(html, back, more) {
@@ -199,12 +211,12 @@
     const list = find(query);
     if (!list.length) return '<p class="muted">ไม่พบ “' + E(query) + '” ลองพิมพ์ชื่ออังกฤษตามในเกม</p>';
     return list.slice(0, LIMIT).map((x, i) => '<button type="button" class="find-row" data-find="' + i + '">' +
-      (x.type === 'item' ? itemImg(x.id, 'use-img', 32) : (x.type !== 'shop' && UI.wimg(x.type, x.id, 'use-img', 32)) || emoji(x.type === 'shop' ? window.Shops.list.find((s) => s.id === x.id).emoji : '🏠', 'use-img')) +
+      (x.type === 'item' ? itemImg(x.id, 'use-img', 32) : x.type === 'monster' ? window.GameMap.monsterImg(x.id, 'use-img', 32) : (x.type !== 'shop' && UI.wimg(x.type, x.id, 'use-img', 32)) || emoji(x.type === 'shop' ? window.Shops.list.find((s) => s.id === x.id).emoji : '🏠', 'use-img')) +
       '<span class="use-title"><b>' + E(x.name) + '</b>' + (x.th && x.th !== x.name ? '<span class="muted small">' + E(x.th) + '</span>' : '') + '</span><span class="find-kind">' + x.kind + '</span></button>').join('') +
       (list.length > LIMIT ? '<p class="fine">แสดง ' + LIMIT + ' จาก ' + list.length + ' รายการ พิมพ์เพิ่มเพื่อให้แคบลง</p>' : '');
   }
   function open() {
-    const dlg = window.Guide.openDialog('<div class="use-dlg-in"><h2 id="use-dlg-title" class="find-label">ค้นหาทั้งแอป</h2><div class="use-dlg-head"><input type="search" id="find-input" class="search-input" placeholder="ค้นหาของ คน ร้าน อาคาร…" aria-label="ค้นหาทั้งแอป" autocomplete="off" value="' + E(query) + '">' +
+    const dlg = window.Guide.openDialog('<div class="use-dlg-in"><h2 id="use-dlg-title" class="find-label">ค้นหาทั้งแอป</h2><div class="use-dlg-head"><input type="search" id="find-input" class="search-input" placeholder="ค้นหาของ คน ร้าน มอนสเตอร์…" aria-label="ค้นหาทั้งแอป" autocomplete="off" value="' + E(query) + '">' +
       '<button type="button" class="use-dlg-x" data-dlg-close aria-label="ปิด">✕</button></div><div id="find-list"></div></div>');
     const input = dlg.querySelector('#find-input');
     const list = dlg.querySelector('#find-list');
@@ -212,6 +224,7 @@
     const pick = (x) => {
       if (x.type === 'item') openItem(x.id, back);
       else if (x.type === 'npc') openNpc(x.id, back);
+      else if (x.type === 'monster') window.GameMap.openMonster(x.id, back);
       else if (x.type === 'building') openBuilding(x.id, back);
       else { dlg.close(); window.Shops.show(x.id); }
     };
@@ -246,5 +259,5 @@
   /** ปุ่มที่มี data-item → เปิดรายละเอียดไอเทม */
   function bindItems(root) { root.querySelectorAll('[data-item]').forEach((b) => b.addEventListener('click', () => openItem(b.dataset.item))); }
 
-  window.Search = { open, find, openItem, openList, openLoves, bindItems, itemHtml, itemImg };
+  window.Search = { open, find, openItem, openBuilding, openList, openLoves, bindItems, itemHtml, itemImg, thaiOf, head, backBtn, section, li, wire };
 })();

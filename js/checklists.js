@@ -183,7 +183,7 @@
         '<input type="number" class="counter-input" inputmode="numeric" min="0" max="' + cat.count + '" value="' + v + '" data-counter-input="' + E(cat.id) + '" data-focus-id="ci-' + E(cat.id) + '" aria-label="' + E(cat.name) + '">' +
         '<span class="counter-of">/ ' + cat.count + ' ' + unit + '</span>' +
         '<button type="button" class="step-btn ico-up" data-counter-inc="' + E(cat.id) + '"' + (v >= cat.count ? ' disabled' : '') + ' aria-label="เพิ่ม">+</button>' +
-      '</div>';
+      '</div>' + (cat.id === 'monster-slayer-hero' ? '<button type="button" class="link-btn" data-goals>ดูเป้าล่าทั้ง ' + cat.count + ' ชุด</button>' : '');
     } else {
       const open = !!ui.perfOpen[cat.id];
       inner = '<div class="perf-head-row">' +

@@ -33,7 +33,7 @@
       if (season !== 'all' && !f.seasons.includes(season)) return false;
       if (ui.fishWeather === 'sunny' && f.weather === 'rainy') return false;
       if (ui.fishWeather === 'rainy' && f.weather === 'sunny') return false;
-      if (q && !f.name.toLowerCase().includes(q) && !f.location.toLowerCase().includes(q)) return false;
+      if (q && !f.name.toLowerCase().includes(q) && !(f.location + ' ' + L.fishPlace(f)).toLowerCase().includes(q)) return false;
       return true;
     });
     const totalCaught = SDV.fish.filter((f) => Store.isChecked(L.keyPerf('fish', f.name))).length;
@@ -61,7 +61,7 @@
         '<div class="row-main">' +
           '<div class="row-title"><b>' + E(f.name) + '</b> ' + tags.join('') + '</div>' +
           '<div class="row-meta">' + weatherIcon(f.weather) + ' ' + E(L.fishWeatherLabel(f)) + ' · ⏱ ' + E(f.time || 'ทั้งวัน') + ' · 💰 ' + L.fmt(f.sellPrice) + 'g' + (f.difficulty != null ? ' · 🎯 ' + f.difficulty : '') + '</div>' +
-          '<div class="row-meta">📍 ' + E(f.location) + ' · 🗓 ' + f.seasons.map((s) => L.seasonInfo(s).emoji).join(' ') + '</div>' +
+          '<button type="button" class="row-meta map-link" data-map="' + E(f.name) + '" aria-haspopup="dialog">📍 ' + E(L.fishPlace(f)) + '</button><div class="row-meta">🗓 ' + f.seasons.map((s) => L.seasonInfo(s).emoji).join(' ') + '</div>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -111,6 +111,7 @@
   // ============================================================
   /** ประวัติเวอร์ชัน (หน้า เกี่ยวกับแอป) — ตัวแรกต้องตรงกับ CACHE_VERSION ใน sw.js (smoke test ตรวจให้) */
   const CHANGES = [
+    ['v13', '2026-12-22', ['เลือกแบบฟาร์มไว้ในเซฟได้ แล้วแอปบอกจุดตกปลาในฟาร์ม ปลาที่ตกได้วันนี้ และจุดเด่นของฟาร์ม', 'แนะนำว่าควรสร้างอาคารไหนก่อน และวางตรงไหนของฟาร์มแต่ละแบบ', 'แผนที่ในเกม กด “ดูจุดในแผนที่” ในหน้าของแต่ละอย่าง มีภาพใกล้บอกว่ายืนตรงไหน ไปยังไง และที่นั่นวันนี้ยังมีอะไรที่ขาด', 'หน้ามอนสเตอร์ บอกชั้นที่เจอ ของที่ดรอปพร้อมโอกาส และเป้าล่าของกิลด์', 'เปิดของแต่ละอย่างแล้วเห็นเลยว่าวันนี้หาได้ไหม', 'บอกที่ตกปลาละเอียดขึ้นตามไฟล์เกม']],
     ['v12', '2026-12-22', ['เมนูใหม่ “ของขวัญ” บอกว่าวันนี้ควรให้ใคร อยู่ที่ไหน และชอบอะไร', 'ปุ่มแว่นขยายด้านบน ค้นหาของ คน ร้าน อาคาร ได้ทั้งชื่อไทยและอังกฤษ', 'หน้า “วันนี้” บอกของที่ยังขาดและหาได้วันนี้']],
     ['v11', '2026-12-22', ['หน้าตาใหม่ ใช้กรอบเมนูและพื้นหญ้าจากในเกม เปลี่ยนตามฤดู', 'ฟอนต์พิกเซล Silver']],
     ['v10', '2026-12-21', ['กดชาวเมืองเพื่อดูว่าเวลาไหนอยู่ที่ไหน', 'เติมรูปที่ยังขาด']],

@@ -637,3 +637,64 @@ button.chip { min-height: 36px; color: inherit; font-family: inherit; cursor: po
 .gift-given { margin: 10px 0 0; }
 .about-new { margin: 4px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.6; }
 .gift-log-btn, .gift-rest { width: 100%; margin-top: 10px; }
+
+/* ---------- แผนที่ในเกม + มอนสเตอร์ ---------- */
+.gmap { position: relative; max-width: 300px; margin: 8px auto 10px; line-height: 0; }
+.gmap > img { width: 100%; height: auto; image-rendering: pixelated; }
+.gmap-pin { position: absolute; display: grid; place-items: center; width: 40px; height: 40px; margin: -20px 0 0 -20px; padding: 0; border: 0; background: none; color: #fff; font: inherit; font-size: 15px; font-weight: 700; line-height: 1; cursor: pointer; }
+.gmap-pin::before { content: ""; position: absolute; inset: 8px; z-index: -1; background: var(--red); box-shadow: 0 0 0 2px #fff, 0 0 0 4px #3b1d0a; }
+.gmap-pin { z-index: 0; }
+.gmap-pin.on { z-index: 1; }
+.gmap-pin.on::before { inset: 5px; background: #1f6fb5; }
+.spot-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 6px 2px; border: 0; border-top: 1px solid var(--line-soft); background: none; color: var(--text); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.spot-row .use-title { flex: 1; min-width: 0; }
+.spot-row .use-title > * { display: block; }
+.spot-no { flex: none; display: grid; place-items: center; width: 26px; height: 26px; background: var(--red); color: #fff; font-size: 15px; }
+.spot-row.on .spot-no { background: #1f6fb5; }
+.spot-floor { color: var(--red); font-weight: 700; }
+.spot-body { padding: 0 2px 12px 38px; font-size: 15px; line-height: 1.5; }
+.spot-body p { margin: 0 0 4px; }
+.floor-bar { margin: 2px 0 8px; }
+.floor-track { position: relative; height: 14px; background: var(--inset); box-shadow: inset 0 0 0 2px var(--line-soft); }
+.floor-track i { position: absolute; top: 0; bottom: 0; background: var(--red); }
+.floor-nums { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.map-btn { width: 100%; margin-top: 10px; }
+.map-link { display: block; width: 100%; min-height: 32px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; text-align: left; text-decoration: underline; cursor: pointer; }
+.shop-map { min-height: 44px; }
+.mon-img { object-fit: contain; image-rendering: pixelated; }
+.mon-pct { flex: none; }
+.today-status { margin: 6px 0 0; padding: 8px 10px; background: var(--inset); font-size: 15px; font-weight: 700; line-height: 1.45; }
+.goal { padding: 10px 2px; border-top: 1px solid var(--line-soft); font-size: 15px; }
+.goal > .muted { display: block; margin-bottom: 6px; }
+.zoom { position: relative; margin: 2px 0 8px -38px; line-height: 0; box-shadow: 0 0 0 2px #3b1d0a; }
+.zoom img { width: 100%; height: auto; }
+.zoom-pin { position: absolute; width: 0; height: 0; }
+.zoom-pin::before { content: ""; position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border: 4px solid #fff; outline: 3px solid var(--red); box-shadow: inset 0 0 0 2px #3b1d0a; animation: zoom-pulse 1s steps(2) infinite; }
+@keyframes zoom-pulse { 50% { transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .zoom-pin::before { animation: none; } }
+.farm-thumb { flex: none; object-fit: cover; image-rendering: auto; box-shadow: 0 0 0 2px #3b1d0a; }
+.farm-map { margin: 2px auto 8px; max-width: 480px; }
+.spot-body .farm-map { margin-left: -38px; max-width: none; }
+.farm-pin { position: absolute; width: 0; height: 0; }
+.farm-pin::before { content: ""; position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border: 3px solid #fff; outline: 2px solid var(--red); animation: zoom-pulse 1s steps(2) infinite; }
+@media (prefers-reduced-motion: reduce) { .farm-pin::before { animation: none; } }
+.farm-p { margin: 0; font-size: 15px; line-height: 1.5; }
+ul.farm-p { padding-left: 20px; }
+.farm-card { display: flex; align-items: center; gap: 12px; }
+.farm-card .use-title { flex: 1; min-width: 0; }
+.farm-card .use-title > * { display: block; }
+.farm-card .btn { flex: none; }
+.farm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 8px; margin-top: 8px; }
+.farm-opt { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px; border: 2px solid var(--line-soft); background: var(--card-3); color: var(--text); font: inherit; font-size: 15px; text-align: center; cursor: pointer; }
+.farm-opt .farm-thumb { width: 100%; max-width: 112px; height: 84px; }
+.farm-opt.on { border-color: var(--red); }
+.plan-box { position: absolute; box-sizing: border-box; display: grid; place-items: center; background: rgba(255, 236, 180, .82); outline: 2px solid var(--red); font-style: normal; }
+.plan-box b { font-size: 15px; line-height: 1; color: #3b1d0a; text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff; }
+.plan-box.field { background: rgba(70, 150, 40, .45); outline: 2px dashed #fff; }
+.plan-box.home { background: rgba(120, 190, 235, .85); outline-color: #1d4f7a; }
+.plan-list { display: grid; gap: 6px; margin-bottom: 8px; }
+.plan-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border: 2px solid var(--line-soft); background: var(--card-3); color: var(--text); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.plan-row > span { flex: 1; min-width: 0; }
+.plan-row > span > * { display: block; }
+.plan-n { flex: none; width: 20px; text-align: center; color: var(--red); }
+.plan-img { flex: none; object-fit: contain; }

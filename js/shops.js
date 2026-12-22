@@ -105,7 +105,7 @@
       return '<details class="card use-group shop" data-shop="' + s.id + '"' + (q || open.has(s.id) ? ' open' : '') + '><summary>' +
         '<span class="use-group-ic" aria-hidden="true">' + s.emoji + '</span><span class="use-title"><b>' + E(s.name) + '</b><span class="muted small">' + E(s.en) + '</span></span>' +
         (shut ? '<span class="shop-shut">' + (s.away || 'วันนี้ปิด') + '</span>' : '') + '<span class="use-count">' + count + '</span></summary>' +
-        (info.length ? '<p class="fine tight shop-info">' + info.map(E).join('<br>') + '</p>' : '') + groups + '</details>';
+        (info.length ? '<p class="fine tight shop-info">' + info.map(E).join('<br>') + '</p>' : '') + '<button type="button" class="link-btn shop-map" data-map-shop="' + s.id + '">🗺️ ร้านอยู่ตรงไหน</button>' + groups + '</details>';
     }).join('');
     return html || '<p class="muted">ไม่พบ' + (query.trim() ? ' “' + E(query) + '” ลองพิมพ์ชื่ออังกฤษ เช่น Hay หรือ Bomb' : 'ของที่ขายวันนี้') + '</p>';
   }
